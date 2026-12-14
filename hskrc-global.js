@@ -232,7 +232,7 @@ ${navLink("imams","imams-ismaili.html",L.imams)}
     const L=LABELS[lang()];
     const map={
       entries:L.entries,home:L.home,knowledge:L.knowledge,fatimids:L.fatimids,library:L.library,articles:L.articles,
-      researchers:L.researchers,sources:L.sources,explorer:L.explorer,people:L.people,women:L.women,men:L.men,imams:L.imams,about:L.about,founder:L.founder,impact:L.impact,involved:L.involved,support:L.support,contact:L.contact
+      researchers:L.researchers,sources:L.sources,explorer:L.explorer,people:L.people,women:L.women,men:L.men,imams:L.imams,about:L.about,founder:L.founder,impact:L.impact,involved:L.involved,support:L.support,contact:L.contact,academic:lang()==="fa"?"اعتبار پژوهشی":"Research Integrity"
     };
     Object.entries(map).forEach(([k,v])=>{
       const el=document.querySelector(`.hskrc-global-nav [data-hskrc-key="${k}"]`);
@@ -249,9 +249,11 @@ ${navLink("imams","imams-ismaili.html",L.imams)}
     const nav=document.getElementById("hskrcPrimaryNav");
     if(nav){
       nav.dir=lang()==="fa"?"rtl":"ltr";
+      nav.closest(".hskrc-global-header").dir=nav.dir;
       nav.setAttribute("aria-label",lang()==="fa"?"منوی اصلی":"Primary navigation");
     }
     renderFooter();
+    document.querySelector(".hskrc-global-footer").dir=lang()==="fa"?"rtl":"ltr";
     syncAccount();
     syncThemeButton();
   }
@@ -377,6 +379,7 @@ ${navLink("imams","imams-ismaili.html",L.imams)}
   }
 
   function init(){
+    if(document.querySelector("body > .hskrc-global-header")) return;
     addPageClass();
     renderHeader();
     renderFooter();
@@ -386,6 +389,9 @@ ${navLink("imams","imams-ismaili.html",L.imams)}
     bindMobileMoreMenu();
     const menuToggle=document.getElementById("hskrcMenuToggle");
     const primaryNav=document.getElementById("hskrcPrimaryNav");
+    const closeMenu=()=>{menuToggle.setAttribute("aria-expanded","false");primaryNav.classList.remove("is-open");};
+    primaryNav.addEventListener("click",e=>{if(e.target.closest("a[href]")) closeMenu();});
+    window.matchMedia("(max-width: 760px)").addEventListener("change",closeMenu);
     menuToggle.addEventListener("click",()=>{
       const open=menuToggle.getAttribute("aria-expanded")!=="true";
       menuToggle.setAttribute("aria-expanded",String(open));primaryNav.classList.toggle("is-open",open);
