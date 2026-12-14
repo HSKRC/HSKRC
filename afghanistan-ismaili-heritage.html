@@ -24,7 +24,12 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 Inter,syst
 .heritage-wrap article{padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
 .heritage-wrap h3{margin-top:0}
 @media(max-width:680px){.heritage-wrap header,.heritage-cards{grid-template-columns:1fr}}
-</style>
+html[data-theme] .heritage-wrap{--paper:var(--r-bg);--panel:var(--r-surface);--ink:var(--r-ink);--line:var(--r-line);--accent:var(--r-accent)}
+.heritage-wrap .heritage-index{display:flex;flex-wrap:wrap;gap:12px;padding:18px 0;border-block:1px solid var(--line)}
+.heritage-wrap .heritage-index a{padding:8px 12px;border:1px solid var(--line);border-radius:4px}
+.heritage-wrap article{border-block-start:3px solid var(--accent)}
+.heritage-wrap section{scroll-margin-top:150px}
+</style><link rel="stylesheet" href="research-design.css?v=20261214-heritage">
 </head>
 <body class="hskrc-unified">
 <main class="heritage-wrap">
@@ -34,14 +39,15 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 Inter,syst
 <figure><img src="assets/heritage/lakhshom-field-wide.svg" alt="Earthen walls and towers of Lakhshom Qala in Bulula · دیوارها و برج‌های لخشم‌قلعه در بلوله" width="1400" height="1050"><figcaption data-en="Lakhshom Qala, Bulula, Bamyan. Photograph by Kamal Barlas." data-fa="لخشم‌قلعه، بلولهٔ بامیان. عکس از کمال برلاس.">Lakhshom Qala, Bulula, Bamyan. Photograph by Kamal Barlas.</figcaption></figure>
 </header>
 <p><a href="academic-register.html" data-en="Check evidence and review status" data-fa="بررسی شواهد و وضعیت داوری">Check evidence and review status</a></p>
-<section>
+<nav class="heritage-index" aria-label="Collection sections"><a href="#places" data-en="Historic places" data-fa="بناهای تاریخی">Historic places</a><a href="#people-records" data-en="People and memorials" data-fa="شخصیت‌ها و یادبودها">People and memorials</a><a href="#oral-history" data-en="Oral history and archives" data-fa="تاریخ شفاهی و آرشیف">Oral history and archives</a><a href="#contribute" data-en="Contribute" data-fa="مشارکت">Contribute</a></nav>
+<section id="places">
 <h2 data-en="Historic places" data-fa="بناهای تاریخی">Historic places</h2>
 <div class="heritage-cards">
 <article><h3 data-en="Lakhshom Qala · Bulula, Bamyan" data-fa="لخشم‌قلعه · بلوله، بامیان">Lakhshom Qala · Bulula, Bamyan</h3><p data-en="Local accounts call it the Fortress of the Ismailis. The banknote identification remains unverified." data-fa="در روایت‌های محلی به نام قلعهٔ اسماعیلیان شناخته می‌شود. انتساب تصویر اسکناس به این قلعه هنوز تأیید نشده است.">Local accounts call it the Fortress of the Ismailis. The banknote identification remains unverified.</p><a href="lakhshom-qala.html" data-en="View the fortress record" data-fa="دیدن پروندهٔ قلعه">View the fortress record</a></article>
 <article id="shanbal"><h3 data-en="Fort behind the shrine in Shanbal" data-fa="قلعهٔ پشت مزار در شنبل">Fort behind the shrine in Shanbal</h3><p data-en="Kamal Barlas reports a very old fort behind the shrine in Shanbal that resembles Lakhshom Qala. Its construction date and any historical connection to Lakhshom Qala remain undocumented." data-fa="به روایت کمال برلاس، قلعه‌ای بسیار قدیمی و شبیه لخشم‌قلعه در پشت مزار در شنبل قرار دارد. تاریخ ساخت و پیوند تاریخی احتمالی آن با لخشم‌قلعه هنوز مستند نشده است.">Kamal Barlas reports a very old fort behind the shrine in Shanbal that resembles Lakhshom Qala. Its construction date and any historical connection to Lakhshom Qala remain undocumented.</p><a href="lakhshom-qala.html" data-en="Read the recorded local account" data-fa="خواندن روایت ثبت‌شده">Read the recorded local account</a></article>
 </div>
 </section>
-<section>
+<section id="people-records">
 <h2 data-en="People and memorial records" data-fa="شخصیت‌ها و یادبودها">People and memorial records</h2>
 <div class="heritage-cards">
 <article><h3 data-en="Sayed Nuruddin Ronaq Naderi" data-fa="سید نورالدین رونق نادری">Sayed Nuruddin Ronaq Naderi</h3><p data-en="Biographical and literary record." data-fa="پروندهٔ زندگی‌نامه و آثار ادبی.">Biographical and literary record.</p><a href="sayed-nuruddin-ronaq-naderi.html" data-en="Read the biography" data-fa="خواندن زندگی‌نامه">Read the biography</a></article>
@@ -49,7 +55,8 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 Inter,syst
 </div>
 <p><a href="firqah-80-001.html" data-en="Read the profile of Colonel Shad Mohammad" data-fa="خواندن پروندهٔ دگروال شاد محمد">Read the profile of Colonel Shad Mohammad</a></p>
 </section>
-<section>
+<section id="oral-history"><h2 data-en="Oral history and documentary archive" data-fa="تاریخ شفاهی و آرشیف اسناد">Oral history and documentary archive</h2><p data-en="Collection initiative: HSKRC invites historical photographs, manuscripts, correspondence and oral testimony for review. This is a call for contributions, not a claim that these collections are already complete." data-fa="طرح گردآوری: مرکز از عکس‌های تاریخی، نسخه‌های خطی، مکاتبات و روایت‌های شفاهی برای بررسی استقبال می‌کند. این فراخوان به معنای تکمیل مجموعه‌ها نیست.">Collection initiative: HSKRC invites historical photographs, manuscripts, correspondence and oral testimony for review. This is a call for contributions, not a claim that these collections are already complete.</p><p data-en="Do not submit sensitive personal information or identifying details of people at risk. Obtain informed consent before sharing interviews and publication permission for photographs and documents." data-fa="اطلاعات حساس یا مشخصات افراد در معرض خطر را نفرستید. پیش از ارسال مصاحبه رضایت آگاهانه و برای عکس‌ها و اسناد اجازه نشر بگیرید.">Do not submit sensitive personal information or identifying details of people at risk. Obtain informed consent before sharing interviews and publication permission for photographs and documents.</p><a href="editorial-policy.html" data-en="Editorial policy" data-fa="سیاست نشر">Editorial policy</a> · <a href="sources.html" data-en="Source registry" data-fa="دفتر منابع">Source registry</a></section>
+<section id="contribute">
 <h2 data-en="Share a photograph or local account" data-fa="فرستادن عکس یا روایت محلی">Share a photograph or local account</h2>
 <p data-en="Include the place, the date if known, the photographer or narrator, and any permission to publish." data-fa="نام محل، تاریخ در صورت دسترسی، نام عکاس یا راوی و اجازهٔ نشر را بنویسید.">Include the place, the date if known, the photographer or narrator, and any permission to publish.</p>
 <a href="contact.html" data-en="Contact HSKRC" data-fa="تماس با HSKRC">Contact HSKRC</a>
