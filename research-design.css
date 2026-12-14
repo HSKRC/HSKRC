@@ -440,3 +440,32 @@ html[data-theme="dark"] body.hskrc-unified > .hskrc-global-header .hskrc-global-
  html:root[data-theme] body.hskrc-unified > .hskrc-global-header .hskrc-global-actions :is(a,button){min-height:38px!important;padding:7px 9px!important;border-radius:9px!important;font-size:11px!important}
 }
 @media(max-width:390px){html:root[data-theme] body.hskrc-unified > .hskrc-global-header .hskrc-global-brandcopy{display:none!important}}
+
+/* Academic & Cultural Heritage — institutional editorial design, Dec 2026. */
+html[data-theme="light"]{--r-bg:#f8f6f0;--r-surface:#fffefa;--r-soft:#eeeae0;--r-ink:#20372f;--r-muted:#505d55;--r-line:#d9d5c9;--r-accent:#805521;--r-tint:#f1e7d4;--r-shadow:0 5px 20px #20372f09}
+html[data-theme="dark"]{--r-bg:#18241f;--r-surface:#22312a;--r-soft:#2b3b32;--r-ink:#f3eee1;--r-muted:#bdc9bd;--r-line:#435448;--r-accent:#e4bd78;--r-tint:#3d382b}
+html:root[data-theme][dir="ltr"] body.hskrc-unified main :is(h1,h2,h3){font-family:Georgia,"Times New Roman",serif!important;font-weight:600!important;letter-spacing:-.025em!important}
+html:root[data-theme][dir="rtl"] body.hskrc-unified main :is(h1,h2,h3){font-family:Tahoma,"Segoe UI",Arial,sans-serif!important;letter-spacing:0!important;line-height:1.65!important}
+html:root[data-theme] body.hskrc-unified > .hskrc-global-header{background:var(--r-surface)!important;border-top:4px solid var(--r-accent)!important;border-bottom:1px solid var(--r-line)!important;backdrop-filter:none!important}
+html:root[data-theme] body.hskrc-unified > .hskrc-global-footer{background:var(--r-soft)!important;border-top:3px solid var(--r-accent)!important}
+html:root[data-theme] body.hskrc-unified > .hskrc-global-header .hskrc-global-actions :is(a,button){min-height:44px!important}
+html:root[data-theme] body.hskrc-research-home .catalog-hero{gap:clamp(28px,5vw,76px);padding-block:clamp(38px,6vw,88px);border-bottom:1px solid var(--r-line)}
+html:root[data-theme] body.hskrc-research-home .catalog-hero h1{font-size:clamp(38px,5.4vw,76px);line-height:1.12!important}
+html:root[data-theme][dir="rtl"] body.hskrc-research-home .catalog-hero h1{font-size:clamp(32px,4.5vw,60px);line-height:1.6!important}
+html:root[data-theme] body.hskrc-research-home .catalog-hero-feature{border:1px solid var(--r-line);border-top:4px solid var(--r-accent);border-radius:4px;background:var(--r-surface);max-width:440px}
+html:root[data-theme] body.hskrc-research-home .catalog-hero-footnote{margin-top:14px;font-size:13px}
+html:root[data-theme] body.hskrc-research-home .catalog-section-heading{border-bottom:1px solid var(--r-line);padding-bottom:18px}
+html:root[data-theme] body.hskrc-unified main :is(.research-entry-card,.catalog-subject,.article-card,.research-link){border-radius:4px!important;border-block-start:3px solid var(--r-accent)!important;min-width:0;overflow-wrap:anywhere}
+html:root[data-theme] body.hskrc-unified main :is(.research-entry-card,.article-card) p{font-size:15px;line-height:1.8}
+html:root[data-theme] body.hskrc-unified main :is(.research-entry-card,.catalog-subject,.article-card,.research-link):hover{border-color:var(--r-accent)!important}
+html:root[data-theme] body.hskrc-modern-library main .book{border:1px solid var(--r-line)!important;border-radius:4px!important;background:var(--r-surface)!important;box-shadow:var(--r-shadow)!important;min-width:0}
+html:root[data-theme] body.hskrc-modern-library main .catalog-book-jacket{background:var(--r-soft)!important;border-inline-start:5px solid var(--r-accent);color:var(--r-ink)!important}
+html:root[data-theme] body.hskrc-modern-library main .book-title{font-size:19px!important;line-height:1.6!important;overflow-wrap:anywhere}
+html:root[data-theme] body.hskrc-modern-library main .library-tools{border-block:1px solid var(--r-line);padding-block:18px}
+html:root[data-theme] body.hskrc-unified main .toolbar{border-block:1px solid var(--r-line);padding-block:18px}
+html:root[data-theme] body.hskrc-unified main .page-hero{border-bottom:2px solid var(--r-accent)!important}
+@media(max-width:760px){
+ html:root[data-theme] body.hskrc-research-home .catalog-hero{grid-template-columns:minmax(0,1fr);gap:26px}
+ html:root[data-theme] body.hskrc-research-home .catalog-hero-feature{justify-self:stretch;max-width:none}
+ html:root[data-theme] body.hskrc-unified main :is(.research-entry-card,.article-card){padding:18px!important}
+}
