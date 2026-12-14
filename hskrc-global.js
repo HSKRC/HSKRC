@@ -84,6 +84,7 @@
     if(location.pathname.includes("/generated-articles/")) return "articles";
     const f=fileName();
     if(f.startsWith("firqah-80-")) return "people";
+    if(f==="afghanistan-ismaili-heritage.html") return "afghanistan";
     if(f==="entries.html") return "entries";
     if(f==="index.html" || f==="hskrc") return "home";
     if(f==="library.html" || f==="book.html") return "library";
@@ -148,6 +149,7 @@
           <details class="hskrc-global-more">
             <summary>${L.more}</summary>
             <div class="hskrc-global-more-menu">
+${navLink("afghanistan","afghanistan-ismaili-heritage.html",lang()==="fa"?"میراث افغانستان":"Afghanistan Heritage")}
 ${navLink("knowledge","alamut-knowledge-base.html",L.knowledge)}
 ${navLink("fatimids","fatimids.html",L.fatimids)}
 ${navLink("researchers","researchers.html",L.researchers)}
@@ -195,7 +197,7 @@ ${navLink("imams","imams-ismaili.html",L.imams)}
     if(!footer){footer=document.createElement("footer");footer.className="hskrc-global-footer";document.body.appendChild(footer);}
     const links=[
       ["entries.html","Encyclopaedic entries","مدخل‌های دانشنامه‌ای"],["library.html","Digital library","کتابخانه دیجیتال"],["articles.html","Articles & research","مقالات و پژوهش"],
-      ["people.html","Historical figures","شخصیت‌های تاریخی"],["sources.html","Sources","منابع"],
+      ["afghanistan-ismaili-heritage.html","Afghanistan Heritage","میراث افغانستان"],["people.html","Historical figures","شخصیت‌های تاریخی"],["sources.html","Sources","منابع"],
       ["about.html","About HSKRC","درباره HSKRC"],["project-overview.html","Project overview","نمای کلی پروژه"],
       ["get-involved.html","Contribute","مشارکت"],["contact.html","Contact & feedback","تماس و بازخورد"],
       ["academic-register.html","Research status","اعتبار پژوهشی"],["academic-standards.html","Research standards","معیارهای علمی"],["editorial-policy.html","Editorial policy","سیاست نشر"],["privacy.html","Privacy","حریم خصوصی"],["terms.html","Terms","شرایط استفاده"]
@@ -231,7 +233,7 @@ ${navLink("imams","imams-ismaili.html",L.imams)}
   function syncGlobalLabels(){
     const L=LABELS[lang()];
     const map={
-      entries:L.entries,home:L.home,knowledge:L.knowledge,fatimids:L.fatimids,library:L.library,articles:L.articles,
+      afghanistan:lang()==="fa"?"میراث افغانستان":"Afghanistan Heritage",entries:L.entries,home:L.home,knowledge:L.knowledge,fatimids:L.fatimids,library:L.library,articles:L.articles,
       researchers:L.researchers,sources:L.sources,explorer:L.explorer,people:L.people,women:L.women,men:L.men,imams:L.imams,about:L.about,founder:L.founder,impact:L.impact,involved:L.involved,support:L.support,contact:L.contact,academic:lang()==="fa"?"اعتبار پژوهشی":"Research Integrity"
     };
     Object.entries(map).forEach(([k,v])=>{
