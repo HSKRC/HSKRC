@@ -4,12 +4,12 @@
 
   const LABELS = {
     en:{
-      entries:"Entries", home:"Home", knowledge:"Knowledge Base", fatimids:"Fatimid era", library:"Library", articles:"Articles",
+      archives:"Archives", museum:"Digital museum", heritage:"Map & timeline", community:"Research community", participation:"Contribute", entries:"Entries", home:"Home", knowledge:"Knowledge Base", fatimids:"Fatimid era", library:"Library", articles:"Articles",
       researchers:"Researchers", sources:"Sources", explorer:"Explorer", people:"People", women:"Women", men:"Men", imams:"Imams", about:"About", founder:"Founder & CEO",
       impact:"Community Impact", sustainability:"Sustainability & Learning", involved:"Get Involved", support:"Support", contact:"Feedback", account:"Account", myAccount:"My Account", more:"More", lang:"فارسی", themeOn:"Dark", themeOff:"Light"
     },
     fa:{
-      entries:"مدخل‌ها", home:"خانه", knowledge:"پایگاه دانش", fatimids:"فاطمیان", library:"کتابخانه", articles:"مقالات",
+      archives:"آرشیف", museum:"موزیم دیجیتال", heritage:"نقشه و خط زمانی", community:"جامعه پژوهشی", participation:"مشارکت عمومی", entries:"مدخل‌ها", home:"خانه", knowledge:"پایگاه دانش", fatimids:"فاطمیان", library:"کتابخانه", articles:"مقالات",
       researchers:"پژوهشگران", sources:"منابع", explorer:"کاوشگر", people:"شخصیت‌ها", women:"زنان", men:"مردان", imams:"امامان", about:"درباره", founder:"بنیان‌گذار و مدیرعامل",
       impact:"تأثیر اجتماعی", sustainability:"پایداری و آموزش", involved:"مشارکت", support:"حمایت", contact:"بازخورد", account:"حساب کاربری", myAccount:"حساب من", more:"بیشتر", lang:"English", themeOn:"تاریک", themeOff:"روشن"
     }
@@ -85,6 +85,11 @@
     const f=fileName();
     if(f.startsWith("firqah-80-")) return "people";
     if(f==="afghanistan-ismaili-heritage.html") return "afghanistan";
+    if(f==="archives.html") return "archives";
+    if(f==="museum.html") return "museum";
+    if(f==="heritage-map.html") return "heritage";
+    if(f==="research-community.html") return "community";
+    if(f==="contribute.html") return "participation";
     if(f==="entries.html") return "entries";
     if(f==="index.html" || f==="hskrc") return "home";
     if(f==="library.html" || f==="book.html") return "library";
@@ -144,11 +149,16 @@
           ${navLink("people","people.html",L.people)}
           ${navLink("entries","entries.html",L.entries)}
           ${navLink("library","library.html",L.library)}
-          ${navLink("sources","sources.html",L.sources)}
+          ${navLink("archives","archives.html",L.archives)}
           ${navLink("articles","articles.html",L.articles)}
           <details class="hskrc-global-more">
             <summary>${L.more}</summary>
             <div class="hskrc-global-more-menu">
+              ${navLink("museum","museum.html",L.museum)}
+              ${navLink("heritage","heritage-map.html",L.heritage)}
+              ${navLink("community","research-community.html",L.community)}
+              ${navLink("participation","contribute.html",L.participation)}
+              ${navLink("sources","sources.html",L.sources)}
 ${navLink("afghanistan","afghanistan-ismaili-heritage.html",lang()==="fa"?"میراث افغانستان":"Afghanistan Heritage")}
 ${navLink("knowledge","alamut-knowledge-base.html",L.knowledge)}
 ${navLink("fatimids","fatimids.html",L.fatimids)}
@@ -196,6 +206,7 @@ ${navLink("imams","imams-ismaili.html",L.imams)}
     let footer=document.querySelector(".hskrc-global-footer");
     if(!footer){footer=document.createElement("footer");footer.className="hskrc-global-footer";document.body.appendChild(footer);}
     const links=[
+      ["archives.html","Digital archive","آرشیف دیجیتال"],["museum.html","Digital museum","موزیم دیجیتال"],["heritage-map.html","Map and timeline","نقشه و خط زمانی"],["research-community.html","Research community","جامعه پژوهشی"],["contribute.html","Public contribution","مشارکت عمومی"],
       ["entries.html","Encyclopaedic entries","مدخل‌های دانشنامه‌ای"],["library.html","Digital library","کتابخانه دیجیتال"],["articles.html","Articles & research","مقالات و پژوهش"],
       ["afghanistan-ismaili-heritage.html","Afghanistan Heritage","میراث افغانستان"],["people.html","Historical figures","شخصیت‌های تاریخی"],["sources.html","Sources","منابع"],
       ["about.html","About HSKRC","درباره HSKRC"],["project-overview.html","Project overview","نمای کلی پروژه"],
@@ -233,6 +244,7 @@ ${navLink("imams","imams-ismaili.html",L.imams)}
   function syncGlobalLabels(){
     const L=LABELS[lang()];
     const map={
+      archives:L.archives,museum:L.museum,heritage:L.heritage,community:L.community,participation:L.participation,
       afghanistan:lang()==="fa"?"میراث افغانستان":"Afghanistan Heritage",entries:L.entries,home:L.home,knowledge:L.knowledge,fatimids:L.fatimids,library:L.library,articles:L.articles,
       researchers:L.researchers,sources:L.sources,explorer:L.explorer,people:L.people,women:L.women,men:L.men,imams:L.imams,about:L.about,founder:L.founder,impact:L.impact,involved:L.involved,support:L.support,contact:L.contact,academic:lang()==="fa"?"اعتبار پژوهشی":"Research Integrity"
     };

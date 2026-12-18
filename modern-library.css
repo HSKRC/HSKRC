@@ -272,3 +272,37 @@ body.hskrc-modern-library main :is(a,button,input,select):focus-visible{
   body.hskrc-research-home .research-pillars{gap:8px}
   body.hskrc-research-home .research-pillars>a{padding:16px}
 }
+
+/* Production redesign: preserve the complete content and controls, adopt preview hero and collection hierarchy. */
+html[data-theme] body.hskrc-research-home #mainContent > .catalog-hero{
+  margin-block:26px 22px!important;padding:clamp(22px,4vw,52px)!important;
+  background:#20392f!important;color:#fffefa!important;
+  border-radius:24px!important;gap:clamp(24px,4vw,58px)!important;
+  grid-template-columns:minmax(0,1.15fr) minmax(250px,.85fr)!important;
+  box-shadow:0 14px 34px rgba(25,47,36,.13)!important;
+}
+html[data-theme] body.hskrc-research-home #mainContent > .catalog-hero h1{font-size:clamp(34px,4.2vw,60px)!important;color:#fffefa!important;line-height:1.27!important}
+html[data-theme] body.hskrc-research-home #mainContent > .catalog-hero h1 .catalog-title-muted{color:#e6d5ab!important}
+html[dir="rtl"][data-theme] body.hskrc-research-home #mainContent > .catalog-hero h1{line-height:1.5!important}
+html[data-theme] body.hskrc-research-home #mainContent > .catalog-hero :is(.catalog-kicker,.catalog-hero-description,.catalog-hero-footnote,.catalog-popular){color:#e4ebdf!important}
+html[data-theme] body.hskrc-research-home #mainContent > .catalog-hero .catalog-hero-copy a{color:#f4e5ba!important;text-decoration:underline;text-underline-offset:3px}
+html[data-theme] body.hskrc-research-home #mainContent > .catalog-hero .catalog-popular a{border-color:#749386!important;background:transparent!important}
+html[data-theme] body.hskrc-research-home #mainContent > .catalog-hero .catalog-hero-footnote{margin-top:12px!important;font-size:12px!important}
+html[data-theme] body.hskrc-research-home #mainContent > .catalog-hero .catalog-search{background:#fffefa!important;border-color:#dcd7cb!important;margin-top:24px!important}
+html[data-theme] body.hskrc-research-home #mainContent > .catalog-hero .catalog-search :is(input,.catalog-search-icon){color:#24312b!important}
+html[data-theme] body.hskrc-research-home #mainContent > .catalog-hero .catalog-search button{background:#e6d5ab!important;color:#20392f!important}
+html[data-theme] body.hskrc-research-home #mainContent > .catalog-hero .catalog-hero-feature{max-width:none!important;align-self:stretch;justify-self:stretch;display:flex!important;flex-direction:column;justify-content:center;padding:20px!important;border-radius:16px!important;background:var(--catalog-surface)!important;color:var(--catalog-ink)!important;min-width:0}
+html[data-theme] body.hskrc-research-home #mainContent > .catalog-hero .research-feature-image{height:clamp(190px,26vw,340px)!important;border-radius:12px!important;margin-top:12px}
+html[data-theme] body.hskrc-research-home #mainContent > .catalog-hero .research-feature-image img{filter:none!important}
+html[data-theme] body.hskrc-research-home #mainContent > .catalog-hero .catalog-feature-caption h2{color:var(--catalog-ink)!important}
+html[data-theme] body.hskrc-research-home .hskrc-workspace-home{margin-block:16px 40px!important;background:var(--catalog-soft)!important;border:1px solid var(--catalog-line)!important;border-radius:20px!important;padding:clamp(18px,3vw,34px)!important}
+body.hskrc-research-home .hskrc-workspace-home .research-pillars{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))!important;gap:10px!important;padding:0!important}
+body.hskrc-research-home .hskrc-workspace-home .research-pillars>a{min-height:116px;padding:18px!important;border-radius:12px!important;border-inline-start:3px solid var(--hskrc-preview-accent)!important;overflow-wrap:anywhere}
+body.hskrc-research-home .hskrc-workspace-home .research-pillars>a strong{font-size:17px!important;color:var(--catalog-ink)!important}
+body.hskrc-research-home .hskrc-workspace-home .research-pillars>a span{font-size:13px!important;line-height:1.6}
+@media(max-width:760px){
+html[data-theme] body.hskrc-research-home #mainContent > .catalog-hero{grid-template-columns:minmax(0,1fr)!important;margin-top:16px!important;width:calc(100% - 24px)!important}
+html[data-theme] body.hskrc-research-home #mainContent > .catalog-hero h1{font-size:clamp(30px,8vw,44px)!important}
+html[data-theme] body.hskrc-research-home #mainContent > .catalog-hero .catalog-hero-feature{display:block!important}
+html[data-theme] body.hskrc-research-home .hskrc-workspace-home{width:calc(100% - 24px)!important}
+}
