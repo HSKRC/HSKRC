@@ -1,0 +1,39 @@
+/* HSKRC production phase 2: isolated public workspace styles. */
+html[data-theme="light"] body.hskrc-v2{--v2-bg:#f6f3eb;--v2-paper:#fffefa;--v2-ink:#24312b;--v2-muted:#54635b;--v2-line:#dcd7cb;--v2-accent:#20392f;--v2-on:#fffefa;--v2-soft:#e8e5da}
+html[data-theme="dark"] body.hskrc-v2{--v2-bg:#151e19;--v2-paper:#202b24;--v2-ink:#f0eee5;--v2-muted:#b6c3b9;--v2-line:#3e4f43;--v2-accent:#d1e4d2;--v2-on:#20392f;--v2-soft:#29382e}
+body.hskrc-v2{margin:0!important;background:var(--v2-bg)!important;color:var(--v2-ink)!important;font:16px/1.7 "Segoe UI",Tahoma,Arial,sans-serif!important}
+.hskrc-v2 *{box-sizing:border-box}
+.hskrc-v2 .v2-wrap{width:min(1200px,calc(100% - 36px));max-width:none!important;margin:0 auto!important;padding:24px 0 64px!important;color:var(--v2-ink)}
+.v2-nav,.v2-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-block:12px}
+.v2-nav a,.v2-actions a,.v2-save,.v2-link{display:inline-flex;align-items:center;min-height:44px;gap:6px;padding:8px 13px;border:1px solid var(--v2-line);border-radius:9px;color:var(--v2-ink)!important;background:var(--v2-paper);text-decoration:none!important;font:inherit}
+.v2-nav a[aria-current=page],.v2-save[aria-pressed=true]{background:var(--v2-accent);color:var(--v2-on)!important}
+.v2-link{background:var(--v2-accent);color:var(--v2-on)!important;border-color:transparent}
+.hskrc-v2 .v2-hero{padding:clamp(24px,5vw,58px);border-radius:18px;background:var(--v2-paper);border:1px solid var(--v2-line);margin:24px 0}
+.hskrc-v2 h1,.hskrc-v2 h2,.hskrc-v2 h3{color:var(--v2-ink)!important;line-height:1.35!important;font-family:inherit!important;letter-spacing:0!important}
+.hskrc-v2 h1{font-size:clamp(30px,5vw,52px);margin:0 0 12px}
+.hskrc-v2 h2{font-size:clamp(22px,3vw,30px);margin:0 0 12px}
+.hskrc-v2 h3{font-size:19px;margin:0 0 10px}
+.hskrc-v2 p{color:var(--v2-muted);margin:0 0 15px;overflow-wrap:anywhere}
+.v2-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:16px}
+.v2-card,.v2-panel,.v2-feature{background:var(--v2-paper);border:1px solid var(--v2-line);border-radius:14px;padding:22px;min-width:0}
+.v2-panel,.v2-feature{margin-block:20px}
+.v2-card{display:flex;flex-direction:column;align-items:flex-start}
+.v2-card p{flex:1}
+.v2-card[hidden]{display:none!important}
+.v2-card h3 a{color:inherit!important;text-decoration:none}
+.v2-card h3 a:hover{text-decoration:underline}
+.v2-controls{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.v2-controls label{display:grid;gap:5px;flex:1 1 220px;font-weight:600}
+.v2-controls :is(input,select){width:100%;min-height:46px;border:1px solid var(--v2-line);background:var(--v2-bg);color:var(--v2-ink);border-radius:8px;padding:10px;font:inherit}
+.v2-note{font-size:14px}
+.v2-feature{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+.v2-feature img{width:100%;max-height:340px;object-fit:cover;border-radius:10px}
+.v2-map{position:relative;aspect-ratio:2/1;min-height:210px;border:1px solid var(--v2-line);border-radius:12px;background:repeating-linear-gradient(0deg,transparent 0 39px,var(--v2-line) 40px),repeating-linear-gradient(90deg,var(--v2-soft) 0 39px,var(--v2-line) 40px)}
+.v2-map a{position:absolute;transform:translate(-50%,-50%);min-width:44px;min-height:44px;text-decoration:none;color:var(--v2-ink);font-weight:700;text-align:center;font-size:clamp(12px,2vw,16px);white-space:nowrap;display:grid;place-items:center}
+.v2-map i{display:block;width:14px;height:14px;border:3px solid var(--v2-paper);background:var(--v2-accent);border-radius:50%;box-shadow:0 0 0 1px var(--v2-accent)}
+.v2-timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.v2-timeline a{display:flex;flex-direction:column;gap:8px;min-height:100px;padding:15px;border-inline-start:4px solid var(--v2-accent);background:var(--v2-soft);color:var(--v2-ink);text-decoration:none}
+.v2-timeline strong{font-size:19px;text-align:start}
+.hskrc-v2 :is(a,button,input,select):focus-visible{outline:2px solid var(--v2-ink)!important;outline-offset:3px!important}
+.v2-fallback{padding:18px;display:flex;gap:12px}
+@media(max-width:640px){.v2-feature{grid-template-columns:1fr}.v2-card,.v2-panel{padding:16px}.v2-nav a{flex:1 1 130px;justify-content:center}.v2-map{min-height:190px}.v2-wrap{width:calc(100% - 24px)!important}}
