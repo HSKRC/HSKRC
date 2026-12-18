@@ -241,3 +241,34 @@ html[data-theme] body.hskrc-research-explorer main :is(.stat,.tab,select){backgr
 html[data-theme] body.hskrc-research-explorer main .tab.active{background:var(--catalog-ink)!important;color:var(--catalog-bg)!important}
 html[data-theme] body.hskrc-research-explorer main .card h2{font-size:20px!important;line-height:1.65!important}
 html[data-theme] body.hskrc-research-explorer main .card :is(.small,.type){color:var(--catalog-muted)!important}
+
+
+/* Approved redesign: migration pilot — apply the preview's institutional palette
+   to the existing catalogue components without replacing the production DOM,
+   URLs, translation attributes, analytics, authentication or data scripts. */
+html[data-theme="light"] body.hskrc-modern-library{
+  --catalog-bg:#f6f3eb;--catalog-surface:#fffefa;--catalog-ink:#24312b;
+  --catalog-muted:#54635b;--catalog-line:#dcd7cb;--catalog-soft:#e8e5da;
+  --catalog-tile:#dee6da;--hskrc-preview-accent:#20392f;--hskrc-preview-on-accent:#fffefa;
+}
+html[data-theme="dark"] body.hskrc-modern-library{
+  --catalog-bg:#151e19;--catalog-surface:#202b24;--catalog-ink:#f0eee5;
+  --catalog-muted:#b6c3b9;--catalog-line:#3e4f43;--catalog-soft:#29382e;
+  --catalog-tile:#354839;--hskrc-preview-accent:#d1e4d2;--hskrc-preview-on-accent:#20392f;
+}
+html[data-theme] body.hskrc-modern-library .catalog-search button{
+  background:var(--hskrc-preview-accent)!important;
+  color:var(--hskrc-preview-on-accent)!important;
+}
+body.hskrc-modern-library :is(.catalog-search,.research-pillars>a,.research-entry-card,.catalog-community){
+  border-radius:12px!important;
+}
+body.hskrc-research-home .research-pillars{gap:12px}
+body.hskrc-research-home .research-pillars>a{min-width:0;overflow-wrap:anywhere}
+body.hskrc-modern-library main :is(a,button,input,select):focus-visible{
+  outline:2px solid var(--catalog-ink)!important;outline-offset:3px!important;
+}
+@media(max-width:480px){
+  body.hskrc-research-home .research-pillars{gap:8px}
+  body.hskrc-research-home .research-pillars>a{padding:16px}
+}
