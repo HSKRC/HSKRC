@@ -47,3 +47,10 @@ body.hskrc-v2{margin:0!important;background:var(--v2-bg)!important;color:var(--v
 #account-bookmark-list,#workspace-my-submissions,#workspace-admin-submissions,#workspace-admin-exhibits{display:grid;gap:12px;margin-block:14px}
 #workspace-admin .v2-card{gap:8px;overflow-wrap:anywhere}
 #workspace-status{font-weight:600;overflow-wrap:anywhere}
+
+/* Secure intake and assigned-review panels */
+#private-intake[hidden],#reviewer-administration[hidden],#assigned-reviewer-panel[hidden]{display:none!important}
+#private-own-files,#workspace-role-list,#workspace-assignment-list,#workspace-peer-review-list,#workspace-admin-attachments,#assigned-reviewer-list{display:grid;gap:12px;margin-block:14px}
+#assigned-reviewer-list .v2-form{width:100%}
+#private-intake input[type=file]{max-width:100%;overflow-wrap:anywhere}
+#private-intake-status,#reviewer-admin-status,#assigned-reviewer-status{overflow-wrap:anywhere;font-weight:600}
