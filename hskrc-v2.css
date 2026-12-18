@@ -37,3 +37,13 @@ body.hskrc-v2{margin:0!important;background:var(--v2-bg)!important;color:var(--v
 .hskrc-v2 :is(a,button,input,select):focus-visible{outline:2px solid var(--v2-ink)!important;outline-offset:3px!important}
 .v2-fallback{padding:18px;display:flex;gap:12px}
 @media(max-width:640px){.v2-feature{grid-template-columns:1fr}.v2-card,.v2-panel{padding:16px}.v2-nav a{flex:1 1 130px;justify-content:center}.v2-map{min-height:190px}.v2-wrap{width:calc(100% - 24px)!important}}
+
+.v2-form{display:grid;gap:14px;max-width:850px;margin-block:16px}
+.v2-form label{display:grid;gap:5px;font-weight:600;color:var(--v2-ink)}
+.v2-form :is(input:not([type=checkbox]),textarea,select),#workspace-admin :is(textarea,select){width:100%;min-height:44px;border:1px solid var(--v2-line);background:var(--v2-bg);color:var(--v2-ink);border-radius:8px;padding:10px;font:inherit}
+.v2-form .v2-check{display:flex;gap:12px;align-items:flex-start;font-weight:400}
+.v2-form .v2-check input{margin-top:6px;min-width:18px;min-height:18px}
+.v2-form[hidden],#workspace-admin[hidden],#workspace-login[hidden]{display:none!important}
+#account-bookmark-list,#workspace-my-submissions,#workspace-admin-submissions,#workspace-admin-exhibits{display:grid;gap:12px;margin-block:14px}
+#workspace-admin .v2-card{gap:8px;overflow-wrap:anywhere}
+#workspace-status{font-weight:600;overflow-wrap:anywhere}
