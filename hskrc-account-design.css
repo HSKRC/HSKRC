@@ -1,0 +1,69 @@
+/* HSKRC account pages: scoped, accessible light and dark themes. */
+html body:is(.hskrc-auth,.hskrc-account){
+  --ac-bg:#f6f3eb;--ac-surface:#fffefa;--ac-soft:#f0f3ed;--ac-text:#20332a;
+  --ac-muted:#4f6256;--ac-border:#c6cfc4;--ac-accent:#28573f;
+  --ac-action:#28573f;--ac-action-text:#fffefa;--ac-danger:#9b2530;--ac-danger-bg:#fceced;
+  background:var(--ac-bg)!important;color:var(--ac-text)!important;
+}
+html[data-theme="dark"] body:is(.hskrc-auth,.hskrc-account){
+  --ac-bg:#151e19;--ac-surface:#202c25;--ac-soft:#19251e;--ac-text:#f5f4ec;
+  --ac-muted:#c0cec4;--ac-border:#53695b;--ac-accent:#c0e5ca;
+  --ac-action:#c0e5ca;--ac-action-text:#183023;--ac-danger:#ffc2c5;--ac-danger-bg:#43252a;
+}
+html body.hskrc-auth .auth-main{display:block!important;min-height:0!important;padding:40px 20px 56px!important}
+html body.hskrc-auth .auth-shell{max-width:1120px!important;grid-template-columns:minmax(0, .85fr) minmax(0,1fr)!important;gap:26px!important;align-items:start!important}
+html body.hskrc-auth .auth-card{align-self:start!important;margin:0!important;padding:32px!important;border-radius:20px!important;background:var(--ac-surface)!important;border:1px solid var(--ac-border)!important;box-shadow:0 8px 24px #17291b0d!important;color:var(--ac-text)!important}
+html body.hskrc-auth .auth-intro{min-height:0!important;margin:0!important;padding:36px!important;border-radius:20px!important;background:#20392f!important;border:1px solid #395d4a!important;box-shadow:none!important;color:#fffefa!important}
+html[data-theme] body.hskrc-auth .auth-intro #introTitle{font-size:clamp(32px,4vw,48px)!important;line-height:1.18!important;color:#fffefa!important;-webkit-text-fill-color:#fffefa!important;letter-spacing:normal!important}
+html[data-theme] body.hskrc-auth .auth-intro #introTitle span{color:#ecd9a9!important;-webkit-text-fill-color:#ecd9a9!important}
+html[data-theme] body.hskrc-auth .auth-intro :is(.intro-kicker,.trust-card small){color:#ecd9a9!important;-webkit-text-fill-color:#ecd9a9!important;font-size:12px!important}
+html[data-theme] body.hskrc-auth .auth-intro :is(.intro-lead,.trust-card p,.intro-note){color:#e0e9df!important;-webkit-text-fill-color:#e0e9df!important}
+html[data-theme] body.hskrc-auth .auth-intro .trust-card strong{color:#fffefa!important;-webkit-text-fill-color:#fffefa!important;font-size:15px!important}
+html body.hskrc-auth .auth-intro .intro-lead{margin-top:16px!important;font-size:15px!important;line-height:1.7!important}
+html body.hskrc-auth .trust-grid{margin-top:26px!important;gap:10px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html body.hskrc-auth .trust-card{min-width:0;padding:16px!important;background:#2c4a3b!important;border:1px solid #688274!important;box-shadow:none!important;border-radius:12px!important}
+html body.hskrc-auth .trust-card p{font-size:13px!important;line-height:1.65!important}
+html body.hskrc-auth .intro-note{position:static!important;margin-top:22px!important;padding-top:16px!important;border-color:#688274!important;font-size:12px!important}
+html body.hskrc-auth .auth-card-head{align-items:center!important;gap:12px!important;margin-bottom:20px!important}
+html[data-theme] body.hskrc-auth .auth-card :is(h2,label){color:var(--ac-text)!important}
+html[data-theme] body.hskrc-auth .auth-card :is(.auth-title-wrap p,.optional,.checkbox,.security-note){color:var(--ac-muted)!important}
+html[data-theme] body.hskrc-auth .auth-card :is(.auth-title-wrap small,.forgot,.back,.security-icon,.password-toggle){color:var(--ac-accent)!important}
+html body.hskrc-auth .auth-title-wrap h2{font-size:28px!important;line-height:1.3!important}
+html body.hskrc-auth .auth-card .tabs{background:var(--ac-soft)!important;border:1px solid var(--ac-border)!important;margin-bottom:20px!important}
+html[data-theme] body.hskrc-auth .auth-card .tab{background:transparent!important;color:var(--ac-text)!important;min-height:44px!important;box-shadow:none!important}
+html[data-theme] body.hskrc-auth .auth-card :is(.tab.active,.submit){background:var(--ac-action)!important;color:var(--ac-action-text)!important;border-color:var(--ac-action)!important;box-shadow:none!important}
+html[data-theme] body.hskrc-auth .auth-card .auth-lang{background:var(--ac-soft)!important;color:var(--ac-accent)!important;border-color:var(--ac-border)!important;min-height:44px!important}
+html body:is(.hskrc-auth,.hskrc-account) main input:not([type="checkbox"]){background:var(--ac-surface)!important;color:var(--ac-text)!important;border:1px solid var(--ac-border)!important;min-height:48px!important;font-size:16px!important}
+html body:is(.hskrc-auth,.hskrc-account) main input::placeholder{color:var(--ac-muted)!important;opacity:1!important}
+html body:is(.hskrc-auth,.hskrc-account) main :is(input,button,a):focus-visible{outline:2px solid var(--ac-accent)!important;outline-offset:3px!important}
+html body.hskrc-auth .auth-card .checkbox input{accent-color:var(--ac-accent)!important}
+html body.hskrc-auth .auth-card .checkbox{font-size:13px!important}
+html body.hskrc-auth .auth-tools :is(.forgot,.back){display:inline-flex!important;align-items:center!important;min-height:44px!important;font-size:13px!important}
+html body.hskrc-auth .security-note{border-color:var(--ac-border)!important;font-size:12px!important}
+html body:is(.hskrc-auth,.hskrc-account) main .message.success{background:var(--ac-soft)!important;border-color:var(--ac-border)!important;color:var(--ac-accent)!important}
+html body:is(.hskrc-auth,.hskrc-account) main .message.error{background:var(--ac-danger-bg)!important;border-color:var(--ac-danger)!important;color:var(--ac-danger)!important}
+html body.hskrc-account .page{max-width:1100px!important}
+html[data-theme] body.hskrc-account .page :is(.section,.account-hero,.favorite-card,.favorites-empty,.favorites-loading,.favorites-error){background:var(--ac-surface)!important;border-color:var(--ac-border)!important;box-shadow:none!important;color:var(--ac-text)!important}
+html[data-theme] body.hskrc-account .page :is(.page-title,.section-title,.hero-name,.profile-value,.form-label,.favorites-heading h2){color:var(--ac-text)!important}
+html[data-theme] body.hskrc-account .page :is(.page-description,.section-description,.hero-email,.profile-label,.profile-value.empty,.password-note,.favorite-author,.favorites-count,.loading){color:var(--ac-muted)!important}
+html[data-theme] body.hskrc-account .page :is(.eyebrow,.favorites-kicker,.favorite-title,.account-badge){color:var(--ac-accent)!important}
+html body.hskrc-account .page :is(.section-header,.profile-row,.favorites-section){border-color:var(--ac-border)!important}
+html body.hskrc-account .page :is(.avatar,.primary,.library){background:var(--ac-action)!important;color:var(--ac-action-text)!important;border-color:var(--ac-action)!important;box-shadow:none!important}
+html body.hskrc-account .page :is(.button.secondary,.button.home,.favorite-view,.favorite-remove,.account-badge,.section-icon){background:var(--ac-soft)!important;color:var(--ac-accent)!important;border-color:var(--ac-border)!important}
+html body.hskrc-account .page .logout{background:var(--ac-danger-bg)!important;color:var(--ac-danger)!important;border-color:var(--ac-danger)!important}
+html body.hskrc-account .page .favorite-cover{background:var(--ac-soft)!important}
+html body.hskrc-account .page :is(.favorite-view,.favorite-remove){min-height:44px!important;font-size:12px!important}
+@media(max-width:980px){
+ html body.hskrc-auth .auth-shell{grid-template-columns:minmax(0,1fr)!important;max-width:680px!important;gap:18px!important}
+ html body.hskrc-auth .auth-main{padding:20px 14px 40px!important}
+}
+@media(max-width:620px){
+ html body.hskrc-auth .auth-card,html body.hskrc-auth .auth-intro{padding:22px 18px!important;border-radius:16px!important}
+ html body.hskrc-auth .auth-card .form-row{grid-template-columns:1fr!important;gap:0!important}
+ html body.hskrc-auth .trust-grid{grid-template-columns:1fr!important;gap:8px!important}
+ html[data-theme] body.hskrc-auth .auth-intro #introTitle{font-size:32px!important}
+ html body.hskrc-auth .auth-title-wrap h2{font-size:24px!important}
+ html body.hskrc-auth .auth-tools{flex-wrap:wrap!important}
+ html body.hskrc-account .page{padding:22px 14px 40px!important}
+ html body.hskrc-account .page .section{padding:18px!important}
+}
