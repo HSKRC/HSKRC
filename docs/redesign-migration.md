@@ -1,6 +1,6 @@
-# HSKRC redesign migration — draft, not ready to merge
+# HSKRC redesign migration — visual pilot release; full migration pending
 
-The approved first and second previews are independent of production. This branch begins an additive visual pilot using the existing catalogue components. It does not deploy the preview's independent backend, modify Supabase, or replace any live content.
+The approved first and second previews are independent of production. This release begins an additive visual pilot using the existing catalogue components. It does not deploy the preview's independent backend, modify Supabase, or replace any live content.
 
 ## Migration sequence
 1. Port design tokens, layout and navigation to current pages while preserving their markup, links, bilingual controls, accessibility, SEO and existing scripts.
@@ -11,4 +11,4 @@ The approved first and second previews are independent of production. This branc
 6. Release in phases after validation, with explicit rollback plan. Keep production scripts and the original source as the authoritative baseline.
 
 ## This commit
-Only the existing catalogue stylesheet receives preview-derived colours and component styling. No HTML, JavaScript, database, deployment or DNS changes. Browser and cross-page regression checks are still required. This branch is not a complete port and must not be merged as a complete redesign.
+Only the existing catalogue stylesheet receives preview-derived colours and component styling. No HTML, JavaScript, database, deployment or DNS changes. Browser and cross-page regression checks are still required. The visual pilot is authorized for production release. It is not a complete port; the remaining backend and design work must be tested independently before release.
