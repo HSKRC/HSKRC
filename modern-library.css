@@ -306,3 +306,7 @@ html[data-theme] body.hskrc-research-home #mainContent > .catalog-hero h1{font-s
 html[data-theme] body.hskrc-research-home #mainContent > .catalog-hero .catalog-hero-feature{display:block!important}
 html[data-theme] body.hskrc-research-home .hskrc-workspace-home{width:calc(100% - 24px)!important}
 }
+
+/* Homepage title: explicit foregrounds override shared bilingual span styles. */
+html[data-theme] body.hskrc-research-home #mainContent #catalogHeroTitle > span:not(.catalog-title-muted){color:#fffefa!important;-webkit-text-fill-color:#fffefa!important}
+html[data-theme] body.hskrc-research-home #mainContent #catalogHeroTitle > span.catalog-title-muted{color:#e6d5ab!important;-webkit-text-fill-color:#e6d5ab!important}
