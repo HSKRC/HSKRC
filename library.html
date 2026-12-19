@@ -1435,7 +1435,7 @@ footer{background:#050505!important;border-top-color:rgba(255,255,255,.055)!impo
 header nav a.nav-active{color:#e2c47f!important;background:rgba(199,161,90,.10)!important;border-color:rgba(199,161,90,.22)!important}
 </style>
 <link href="hskrc-global.css?v=20261028-collection-tabs2" rel="stylesheet"/>
-<script defer="" src="hskrc-global.js?v=20261218-redesign3"></script>
+<script defer="" src="hskrc-global.js?v=20261219-audit1"></script>
 <style id="library-no-empty-cover-v7">
 /* Never reserve a cover area when there is no real displayable book cover. */
 body.hskrc-page-library .book.no-cover-image .cover{display:none!important}
@@ -1786,6 +1786,7 @@ html[data-theme="dark"] body.hskrc-page-library .book.no-cover-image{background:
 </div>
 </div>
 </div>
+<section class="hskrc-related-resources" aria-labelledby="englishReadingTitle"><div class="container"><h2 id="englishReadingTitle" data-en="English-language research references" data-fa="منابع پژوهشی انگلیسی">English-language research references</h2><p data-en="Selected English-language reference records from the HSKRC source registry. These are bibliographic links, not local PDF downloads or additional catalogue holdings." data-fa="منابع منتخب انگلیسی از بانک منابع HSKRC. این پیوندها شناسنامه کتاب‌شناسی‌اند، نه فایل PDF محلی یا کتاب تازه در فهرست کتابخانه.">Selected English-language reference records from the HSKRC source registry. These are bibliographic links, not local PDF downloads or additional catalogue holdings.</p><div class="hskrc-related-grid"><a href="source.html?id=a307f973-d817-4773-bdc2-7a72cef45396"><strong lang="en" dir="ltr">The Isma’ilis: Their History and Doctrines</strong><span dir="auto">Farhad Daftary · 2007</span></a><a href="source.html?id=3bc543be-505a-4f04-857b-f9caf155510d"><strong lang="en" dir="ltr">Eagle’s Nest: Ismaili Castles in Iran and Syria</strong><span dir="auto">Peter Willey · 2005</span></a><a href="source.html?id=86f03bb0-7ac1-4127-a0d5-57936dd0a88d"><strong lang="en" dir="ltr">Ismaili Literature: A Bibliography of Sources and Studies</strong><span dir="auto">Farhad Daftary · 2004</span></a><a href="source.html?id=9e4a58cc-ddd2-4aa2-9e20-fab9ee77e7ff"><strong lang="en" dir="ltr">The Early Nizari Ismailis and their Neighbouring Powers</strong><span dir="auto">Miklós Sárközy · 2024</span></a><a href="source.html?id=6759216d-3863-4fa7-b36b-4400753b5c0e"><strong lang="en" dir="ltr">Paradise of Submission: A Medieval Treatise on Ismaili Thought</strong><span dir="auto">Naṣīr al-Dīn al-Ṭūsī · 2004</span></a></div></div></section>
 <section class="hskrc-related-resources" aria-labelledby="relatedLibraryTitle">
   <div class="container">
     <div class="hskrc-related-kicker">Continue exploring</div>
@@ -2269,6 +2270,9 @@ html[data-theme="dark"] body.hskrc-page-library .book.no-cover-image{background:
      CATEGORY FILTER
   ========================================= */
 
+
+  const CATEGORY_EN = {"اسماعیلیه، فقه و معارف اسلامی":"Ismailism, jurisprudence and Islamic studies","تاریخ اسماعیلیه / تاریخ اسلام / مطالعات مذهبی":"Ismaili history / Islamic history / Religious studies","تاریخ اسماعیلیه / خواجه نصیرالدین طوسی / مطالعات تاریخی":"Ismaili history / Nasir al-Din Tusi / Historical studies","تاریخ اسماعیلیه / قلعه‌های اسماعیلی / تاریخ و جغرافیای ایران":"Ismaili history / Ismaili fortresses / Iranian history and geography","تاریخ اسماعیلیه / مطالعات اسماعیلی / تاریخ اسلام":"Ismaili history / Ismaili studies / Islamic history","تاریخ اسماعیلیه / منابع تاریخی / مطالعات اسماعیلی":"Ismaili history / Historical sources / Ismaili studies","تاریخ اسماعیلیه / نزاریان / الموت":"Ismaili history / Nizaris / Alamut","تاریخ، حسن صباح و اسماعیلیه":"History, Hassan Sabbah and Ismailism","تاریخ، حسن صباح، الموت و اسماعیلیه":"History, Hassan Sabbah, Alamut and Ismailism","حسن صباح / تاریخ اسماعیلیه / الموت / رمان تاریخی":"Hassan Sabbah / Ismaili history / Alamut / Historical novel","رمان تاریخی / روایت داستانی درباره الموت":"Historical novel / Fictional narrative of Alamut","مطالعات اسماعیلی / ادبیات فارسی / تاریخ و اندیشه":"Ismaili studies / Persian literature / History and thought"};
+  function categoryLabel(value, language){return language==="en" ? (CATEGORY_EN[value] || value) : value;}
   function updateCategories() {
 
     const select =
@@ -2339,8 +2343,7 @@ html[data-theme="dark"] body.hskrc-page-library .book.no-cover-image{background:
           category;
 
 
-        option.textContent =
-          category;
+        option.textContent = categoryLabel(category,currentLanguage);
 
 
         select.appendChild(
@@ -2432,7 +2435,7 @@ html[data-theme="dark"] body.hskrc-page-library .book.no-cover-image{background:
             title.includes(search) ||
             author.includes(search) ||
             description.includes(search) ||
-            String(book.category || "").toLowerCase().includes(search);
+            String(book.category || "").toLowerCase().includes(search) || String(categoryLabel(book.category,"en") || "").toLowerCase().includes(search);
 
 
           return (
@@ -2708,7 +2711,7 @@ html[data-theme="dark"] body.hskrc-page-library .book.no-cover-image{background:
           : "No description available.");
       const year = book.publication_year || "";
       const language = book.language || "";
-      const category = book.category || (currentLanguage === "fa" ? "نوع اثر ثبت نشده" : "Type unlisted");
+      const category = categoryLabel(book.category,currentLanguage) || (currentLanguage === "fa" ? "نوع اثر ثبت نشده" : "Type unlisted");
       const pdfPath = book.pdf_path || "";
       const canUseLocalPdf = localPdfAllowed(book);
       const externalAccess = String(book.access_url || "").trim();
