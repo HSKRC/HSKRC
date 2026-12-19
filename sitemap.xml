@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://hskrc.org/</loc>
     <lastmod>2026-12-18</lastmod>
@@ -386,62 +386,152 @@
 
   <url>
     <loc>https://hskrc.org/generated-articles/a-legacy-of-faith-knowledge-and-hope-the-55th-birthday-of-mawlana-shah-rahim-al-hussaini-0dfd3c06.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hskrc.org/generated-articles/a-legacy-of-faith-knowledge-and-hope-the-55th-birthday-of-mawlana-shah-rahim-al-hussaini-0dfd3c06.html"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://hskrc.org/generated-articles/فروغ-امامت-و-افق-های-امید-پنجاه-وپنجمین-زادروز-حضرت-مولانا-شاه-رحیم-الحسینی-f035b1f5.html"/>
     <lastmod>2026-10-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://hskrc.org/generated-articles/فروغ-امامت-و-افق-های-امید-پنجاه-وپنجمین-زادروز-حضرت-مولانا-شاه-رحیم-الحسینی-f035b1f5.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hskrc.org/generated-articles/a-legacy-of-faith-knowledge-and-hope-the-55th-birthday-of-mawlana-shah-rahim-al-hussaini-0dfd3c06.html"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://hskrc.org/generated-articles/فروغ-امامت-و-افق-های-امید-پنجاه-وپنجمین-زادروز-حضرت-مولانا-شاه-رحیم-الحسینی-f035b1f5.html"/>
     <lastmod>2026-10-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://hskrc.org/generated-articles/alamut-and-the-preservation-of-knowledge-from-medieval-manuscripts-to-digital-heritage-90ed5861.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hskrc.org/generated-articles/alamut-and-the-preservation-of-knowledge-from-medieval-manuscripts-to-digital-heritage-90ed5861.html"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://hskrc.org/generated-articles/الموت-و-پاسداری-از-دانش-از-نسخه-های-خطی-قرون-وسطی-تا-میراث-دیجیتال-78eec163.html"/>
     <lastmod>2026-10-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://hskrc.org/generated-articles/الموت-و-پاسداری-از-دانش-از-نسخه-های-خطی-قرون-وسطی-تا-میراث-دیجیتال-78eec163.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hskrc.org/generated-articles/alamut-and-the-preservation-of-knowledge-from-medieval-manuscripts-to-digital-heritage-90ed5861.html"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://hskrc.org/generated-articles/الموت-و-پاسداری-از-دانش-از-نسخه-های-خطی-قرون-وسطی-تا-میراث-دیجیتال-78eec163.html"/>
     <lastmod>2026-10-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://hskrc.org/generated-articles/alamut-beyond-the-legend-a-historical-and-research-guide-to-the-nizari-ismaili-centre-1e190925.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hskrc.org/generated-articles/alamut-beyond-the-legend-a-historical-and-research-guide-to-the-nizari-ismaili-centre-1e190925.html"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://hskrc.org/generated-articles/الموت-فراتر-از-افسانه-راهنمای-تاریخی-و-پژوهشی-مرکز-نزاری-اسماعیلی-1d995dd2.html"/>
     <lastmod>2026-10-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://hskrc.org/generated-articles/الموت-فراتر-از-افسانه-راهنمای-تاریخی-و-پژوهشی-مرکز-نزاری-اسماعیلی-1d995dd2.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hskrc.org/generated-articles/alamut-beyond-the-legend-a-historical-and-research-guide-to-the-nizari-ismaili-centre-1e190925.html"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://hskrc.org/generated-articles/الموت-فراتر-از-افسانه-راهنمای-تاریخی-و-پژوهشی-مرکز-نزاری-اسماعیلی-1d995dd2.html"/>
     <lastmod>2026-10-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://hskrc.org/generated-articles/alamut-s-unesco-world-heritage-inscription-from-the-legacy-of-hassan-sabbah-to-the-global--4437a1cb.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hskrc.org/generated-articles/alamut-s-unesco-world-heritage-inscription-from-the-legacy-of-hassan-sabbah-to-the-global--4437a1cb.html"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://hskrc.org/generated-articles/ثبت-جهانی-الموت-در-یونسکو-از-میراث-حسن-صباح-تا-ارزش-جهانی-فرهنگ-نزاری-اسماعیلی-64250aa0.html"/>
     <lastmod>2026-10-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://hskrc.org/generated-articles/ثبت-جهانی-الموت-در-یونسکو-از-میراث-حسن-صباح-تا-ارزش-جهانی-فرهنگ-نزاری-اسماعیلی-64250aa0.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hskrc.org/generated-articles/alamut-s-unesco-world-heritage-inscription-from-the-legacy-of-hassan-sabbah-to-the-global--4437a1cb.html"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://hskrc.org/generated-articles/ثبت-جهانی-الموت-در-یونسکو-از-میراث-حسن-صباح-تا-ارزش-جهانی-فرهنگ-نزاری-اسماعیلی-64250aa0.html"/>
     <lastmod>2026-10-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://hskrc.org/generated-articles/hassan-sabbah-alamut-and-nizari-ismaili-culture-a-historical-and-cultural-study-eceadf27.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hskrc.org/generated-articles/hassan-sabbah-alamut-and-nizari-ismaili-culture-a-historical-and-cultural-study-eceadf27.html"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://hskrc.org/generated-articles/حسن-صباح-الموت-و-فرهنگ-ن-زاری-اسماعیلی-مطالعه-ای-تاریخی-و-فرهنگی-23a5fc79.html"/>
     <lastmod>2026-10-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://hskrc.org/generated-articles/حسن-صباح-الموت-و-فرهنگ-ن-زاری-اسماعیلی-مطالعه-ای-تاریخی-و-فرهنگی-23a5fc79.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hskrc.org/generated-articles/hassan-sabbah-alamut-and-nizari-ismaili-culture-a-historical-and-cultural-study-eceadf27.html"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://hskrc.org/generated-articles/حسن-صباح-الموت-و-فرهنگ-ن-زاری-اسماعیلی-مطالعه-ای-تاریخی-و-فرهنگی-23a5fc79.html"/>
     <lastmod>2026-10-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hskrc.org/book.html?id=edf92545-91db-4705-ae39-b4acdb1b2a76</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hskrc.org/book.html?id=c3017f8b-793e-41a4-8995-90f1833ccc2c</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hskrc.org/book.html?id=420485bc-47c2-4d17-94aa-36dd490c562d</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hskrc.org/book.html?id=46ca75d0-8099-46bf-961c-7ef0886f5032</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hskrc.org/book.html?id=93d10047-8c5c-4454-85d8-c78ae648ee51</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hskrc.org/book.html?id=64b9c5b8-2552-4b6b-b676-6780dcbe6086</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hskrc.org/book.html?id=338e1b26-fe67-4994-b81a-78c6171d3e8c</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hskrc.org/book.html?id=84ad6b41-affd-4d1e-950d-917a31e999d4</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hskrc.org/book.html?id=803e14a1-4007-4908-85fc-d22dfcca1a37</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hskrc.org/book.html?id=3ee2fae7-17b7-48a2-a7fc-b36008e8d857</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hskrc.org/book.html?id=b432c1fd-7a05-45ef-b124-460b62f0b4a7</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hskrc.org/book.html?id=c73536a6-3f77-421f-b906-1a9239a810fc</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hskrc.org/book.html?id=c2fb96e1-84c0-4edc-8def-ee65ee072137</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://hskrc.org/book.html?id=48bfb7b3-fa22-4d1e-85b4-336199af5a22</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>
