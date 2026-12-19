@@ -396,6 +396,7 @@ ${navLink("imams","imams-ismaili.html",L.imams)}
     if(document.querySelector("body > .hskrc-global-header")) return;
     addPageClass();
     renderHeader();
+    if(!legacyLanguageButton() && document.querySelector("main [data-en][data-fa]")) fallbackApplyLanguage(lang());
     renderFooter();
     syncGlobalLabels();
     bindLanguage();
@@ -419,6 +420,8 @@ ${navLink("imams","imams-ismaili.html",L.imams)}
 
     window.addEventListener("storage",(e)=>{
       if(e.key==="hskrc_language"){
+        if(!legacyLanguageButton()) fallbackApplyLanguage(lang());
+        else if(document.documentElement.lang!==lang()) return;
         syncGlobalLabels();
         syncAccount();
       }
