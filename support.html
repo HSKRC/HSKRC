@@ -287,15 +287,16 @@ textarea{
 
 <main class="page">
 
-<div class="eyebrow">
+<div class="eyebrow" data-en="Support HSKRC" data-fa="حمایت از HSKRC">
 Support HSKRC
 </div>
 
-<h1>
+<h1 data-en="Support independent research and preservation" data-fa="حمایت از پژوهش مستقل و حفاظت از میراث">
 Support independent research and preservation
 </h1>
 
-<p class="lead">
+<p class="lead" data-en="Use this form to record your support or contribution interest.
+All fields marked with * are required." data-fa="برای ثبت علاقه‌مندی به حمایت از HSKRC از این فرم استفاده کنید. تمام بخش‌های دارای علامت * ضروری‌اند.">
 Use this form to record your support or contribution interest.
 All fields marked with * are required.
 </p>
@@ -309,7 +310,7 @@ All fields marked with * are required.
 <div class="field">
 
 <label for="donor">
-Name <span class="required">*</span>
+<span data-en="Name" data-fa="نام">Name</span> <span class="required">*</span>
 </label>
 
 <input
@@ -324,24 +325,24 @@ Name <span class="required">*</span>
 <div class="field">
 
 <label for="method">
-Method <span class="required">*</span>
+<span data-en="Method" data-fa="روش">Method</span> <span class="required">*</span>
 </label>
 
 <select id="method" required>
 
-<option value="">
+<option value="" data-en="Select method" data-fa="روش را انتخاب کنید">
 Select method
 </option>
 
-<option value="Bank transfer">
+<option value="Bank transfer" data-en="Bank transfer" data-fa="انتقال بانکی">
 Bank transfer
 </option>
 
-<option value="Cash">
+<option value="Cash" data-en="Cash" data-fa="نقدی">
 Cash
 </option>
 
-<option value="Other">
+<option value="Other" data-en="Other" data-fa="سایر">
 Other
 </option>
 
@@ -352,7 +353,7 @@ Other
 <div class="field full">
 
 <label for="amount">
-Contribution amount <span class="required">*</span>
+<span data-en="Contribution amount" data-fa="مبلغ حمایت">Contribution amount</span> <span class="required">*</span>
 </label>
 
 <div class="amount-row">
@@ -380,13 +381,13 @@ Contribution amount <span class="required">*</span>
 <div class="field full">
 
 <label for="message">
-Message <span class="required">*</span>
+<span data-en="Message" data-fa="پیام">Message</span> <span class="required">*</span>
 </label>
 
 <textarea
   id="message"
   maxlength="2000"
-  placeholder="Tell us how you would like to support HSKRC."
+  placeholder="Tell us how you would like to support HSKRC." data-placeholder-en="Tell us how you would like to support HSKRC." data-placeholder-fa="بنویسید چگونه می‌خواهید از HSKRC حمایت کنید."
   required
 ></textarea>
 
@@ -401,7 +402,7 @@ Message <span class="required">*</span>
   type="checkbox"
  aria-label="Display">
 
-<span>
+<span data-en="I would be happy for HSKRC to consider displaying my support publicly after administrator approval." data-fa="مایلم HSKRC پس از تأیید مدیر، امکان نمایش عمومی حمایت مرا بررسی کند.">
 I would be happy for HSKRC to consider displaying my support publicly after administrator approval.
 </span>
 
@@ -415,7 +416,7 @@ I would be happy for HSKRC to consider displaying my support publicly after admi
   class="btn"
   id="submitBtn"
   type="submit"
->
+ data-en="Submit support record" data-fa="ارسال درخواست ثبت حمایت">
 Submit support record
 </button>
 
@@ -426,12 +427,13 @@ Submit support record
   aria-live="polite"
 ></div>
 
-<p class="note">
+<p class="note" data-en="Your submission is private by default. Public display is optional.
+If you select the public-display option, an HSKRC administrator must approve it before it becomes public." data-fa="اطلاعات ارسالی به‌طور پیش‌فرض خصوصی است. نمایش عمومی اختیاری است و پیش از نشر نیاز به تأیید مدیر HSKRC دارد.">
 Your submission is private by default. Public display is optional.
 If you select the public-display option, an HSKRC administrator must approve it before it becomes public.
 </p>
 
-<p class="privacy-note">Information submitted here is handled according to the <a href="privacy.html">HSKRC Privacy Policy</a>.</p>
+<p class="privacy-note"><span data-en="Information submitted here is handled according to the " data-fa="اطلاعات ارسالی مطابق ">Information submitted here is handled according to the </span><a href="privacy.html"><span data-en="HSKRC Privacy Policy" data-fa="سیاست حریم خصوصی HSKRC">HSKRC Privacy Policy</span></a><span data-en="." data-fa=" مدیریت می‌شود.">.</span></p>
 </form>
 
 </section>
@@ -542,7 +544,7 @@ form.addEventListener("submit",async event=>{
 
 </script>
 
-<script src="hskrc-global.js?v=20261028-collection-tabs1"></script>
+<script src="hskrc-global.js?v=20261219-audit1"></script>
 
 </body>
 </html>
