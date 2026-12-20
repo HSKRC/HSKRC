@@ -97,7 +97,7 @@ function sections(){
  if(!doc||!key||doc.size>8000000||!/\.txt$/i.test(doc.name))return output.textContent=L('Enter a phrase and choose a .txt file up to 8 MB.','عبارت و یک فایل txt تا ۸ مگابایت انتخاب کنید.')
  try{let n=0;for(let [i,line] of (await doc.text()).split('\n').entries()){let x=norm(line),j=x.indexOf(key);if(j>=0&&++n<=40)add(output,'p',(i+1)+' · '+x.slice(Math.max(0,j-65),j+key.length+80),{dir:'auto'})}
  add(output,'strong',n+L(' matching lines · first 40 shown',' سطر یافت شد · نمایش تا ۴۰ سطر'))}catch{output.textContent=L('Cannot read file','فایل خوانده نشد')}})
- const review=$('review')
+ link($('review'),L('Review assignments and decisions','تعیین داور و تصمیم نهایی'),'management.html');link($('quick'),L('Audiovisual archive','آرشیف چندرسانه‌ای'),'collections.html');const review=$('review')
  add(review,'p',L('Working form for reviewers. Declare conflicts before accepting. Use a record ID, omit private details and return your report to the assigning editor. Editorial decisions require separate confirmation.','فرم کاری داوران. پیش از پذیرش، تضاد منافع را اعلام کنید. شناسه اثر را بنویسید، اطلاعات خصوصی را حذف کنید و گزارش را به ویراستار مسئول برگردانید. تصمیم نهایی نیاز به تأیید جداگانه دارد.'))
  const form=add(review,'form','',{className:'panel'})
  const fields=['Record ID|شناسه اثر','Conflicts of interest|تضاد منافع','Methods and evidence|روش و شواهد','Sources and page references|منابع و شماره صفحه','Required revisions|اصلاحات لازم'].map((s,i)=>{const l=add(form,'label',s.split('|')[+fa()]);return add(l,i?'textarea':'input','',{required:true,maxLength:1500})})
@@ -112,9 +112,9 @@ function sections(){
  ['University & library partnerships','همکاری دانشگاه‌ها و کتابخانه‌ها','Institution, collection and proposed joint project','نهاد، مجموعه و پروژهٔ مشترک پیشنهادی'],
  ['Review an article','درخواست داوری مقاله','Article link, discipline and conflicts','پیوند مقاله، رشته و تضاد منافع'],
  ['DOI / ORCID','شناسهٔ DOI یا ORCID','Record URL and existing public identifier for verification','پیوند اثر یا پروفایل و شناسهٔ عمومی موجود برای بررسی'],
- ['Monthly newsletter request','درخواست خبرنامهٔ ماهانه','Include email, language and consent to monthly updates. Manual request only.','ایمیل، زبان و رضایت برای دریافت خبرنامه را بنویسید. درخواست دستی است.'],
+ ['Monthly digest','خبرنامهٔ ماهانه','Sign in to subscribe or unsubscribe.','برای عضویت یا لغو آن وارد حساب شوید.'],
  ['Manuscripts, images, audio & video','نسخه‌های خطی، تصاویر، صدا و ویدیو','Describe origin, permission and access limits. Do not send sensitive material.','منشأ، اجازه و حدود دسترسی را شرح دهید. اسناد حساس نفرستید.']]
- choices.forEach(([a,b,c,d],i)=>{let p=add(join,'article');add(p,'h3',L(a,b));add(p,'p',L(c,d));link(p,L('Open request form','باز کردن فرم درخواست'),'contact.html?desk='+i)})
+ choices.forEach(([a,b,c,d],i)=>{let p=add(join,'article');add(p,'h3',L(a,b));add(p,'p',L(c,d));link(p,i===5?L('Manage subscription','مدیریت عضویت'):L('Open request form','باز کردن فرم درخواست'),i===5?'collections.html#monthly':'contact.html?desk='+i)})
  link($('join'),L('RSS · published articles','خوراک RSS مقالات منتشرشده'),'research-feed.xml')
  const ids=add($('join'),'details')
  add(ids,'summary',L('Open an ORCID or DOI','باز کردن شناسهٔ پژوهشگر یا اثر'))

@@ -156,6 +156,7 @@
             <div class="hskrc-global-more-menu">
               ${navLink("museum","museum.html",L.museum)}
               ${navLink("heritage","heritage-map.html",L.heritage)}
+              ${navLink("collections","collections.html",lang()==="fa"?"آرشیف و خبرنامه":"Media & newsletter")}
               ${navLink("desk","desk.html",lang()==="fa"?"میز پژوهش":"Research desk")}
               ${navLink("community","research-community.html",L.community)}
               ${navLink("participation","contribute.html",L.participation)}
@@ -207,7 +208,7 @@ ${navLink("imams","imams-ismaili.html",L.imams)}
     let footer=document.querySelector(".hskrc-global-footer");
     if(!footer){footer=document.createElement("footer");footer.className="hskrc-global-footer";document.body.appendChild(footer);}
     const links=[
-      ["desk.html","Research desk","میز پژوهش"],["archives.html","Digital archive","آرشیف دیجیتال"],["museum.html","Digital museum","موزیم دیجیتال"],["heritage-map.html","Map and timeline","نقشه و خط زمانی"],["research-community.html","Research community","جامعه پژوهشی"],["contribute.html","Public contribution","مشارکت عمومی"],
+      ["collections.html","Media & public records","رسانه و اسناد عمومی"],["desk.html","Research desk","میز پژوهش"],["archives.html","Digital archive","آرشیف دیجیتال"],["museum.html","Digital museum","موزیم دیجیتال"],["heritage-map.html","Map and timeline","نقشه و خط زمانی"],["research-community.html","Research community","جامعه پژوهشی"],["contribute.html","Public contribution","مشارکت عمومی"],
       ["entries.html","Encyclopaedic entries","مدخل‌های دانشنامه‌ای"],["library.html","Digital library","کتابخانه دیجیتال"],["articles.html","Articles & research","مقالات و پژوهش"],
       ["afghanistan-ismaili-heritage.html","Afghanistan Heritage","میراث افغانستان"],["people.html","Historical figures","شخصیت‌های تاریخی"],["sources.html","Sources","منابع"],
       ["about.html","About HSKRC","درباره HSKRC"],["project-overview.html","Project overview","نمای کلی پروژه"],
