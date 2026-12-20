@@ -5,6 +5,7 @@ function el(parent,tag,label,values={}){const n=document.createElement(tag);n.te
 const a=(p,t,href)=>el(p,'a',t,{href}),btn=(p,t,onclick)=>el(p,'button',t,{onclick,type:'button'})
 const labels=()=>({audio:L('Audio','صدا'),video:L('Video','ویدیو'),image:L('Photography','تصاویر'),manuscript:L('Manuscripts','نسخه‌های خطی'),board:L('Academic board','هیئت علمی'),finance:L('Financial reports','گزارش‌های مالی'),doi:'DOI',orcid:'ORCID'})
 let data=[],error=false,user=null,admin=false,sub=false
+let selectedFormat=new URLSearchParams(location.search).get('format')||'',searchTerm='';
 function card(p,r){const c=el(p,'article');el(c,'small',labels()[r.kind]);el(c,'h3',L(r.title,r.title_fa));el(c,'p',L(r.description,r.description_fa));if(/^https:\/\//i.test(r.url))a(c,L('Open source ↗','مشاهدهٔ منبع ↗'),r.url)
 if(admin)btn(c,r.approved?L('Withdraw','توقف نشر'):L('Publish','نشر'),async e=>{if(!confirm(L('Confirm rights, consent and accuracy before changing publication.','پیش از تغییر وضعیت نشر، اجازه، حقوق و صحت معلومات را تأیید کنید.')))return;e.target.disabled=true
 const result=await db.from('hskrc_public_register').update({approved:!r.approved}).eq('id',r.id).select('id').single()
@@ -15,11 +16,12 @@ function render(){
  for(const [path,title] of [['#media',L('Archive','آرشیف')],['#monthly',L('Monthly digest','خبرنامه')],['#board',names.board],['#finance',names.finance],['#ids','DOI / ORCID'],['management.html',L('Editorial workflow','مدیریت داوری')],['contribute.html',L('Submit','ارسال اثر')]])a($('links'),title,path)
  const input=el($('filters'),'input','',{type:'search',placeholder:L('Title or description','عنوان یا توضیح')});input.setAttribute('aria-label',input.placeholder)
  const kind=el($('filters'),'select');kind.setAttribute('aria-label',L('Format','نوع اثر'));el(kind,'option',L('All formats','همهٔ آثار'),{value:''});for(const k of media)el(kind,'option',names[k],{value:k})
+ kind.value=media.includes(selectedFormat)?selectedFormat:'';input.value=searchTerm;
  const norm=x=>x.toLowerCase().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/‌/g,' ')
  function draw(){const rows=data.filter(r=>r.approved&&media.includes(r.kind)&&(!kind.value||r.kind===kind.value)&&norm([r.title,r.title_fa,r.description,r.description_fa].join(' ')).includes(norm(input.value.trim())))
  $('items').textContent='';$('state').textContent=error?L('Could not load records. Please retry.','بارگذاری انجام نشد. دوباره تلاش کنید.'):L('Records · ','تعداد آثار · ')+rows.length
- rows.forEach(r=>card($('items'),r))}
- input.oninput=kind.onchange=draw;draw()
+ if(!error&&!rows.length)el($('items'),'p',L('No matching approved records are listed. You may contribute a source for review.','اثر تأییدشده مطابق این فیلتر درج نشده است؛ می‌توانید منبعی برای بررسی بفرستید.'));rows.forEach(r=>card($('items'),r))}
+ input.oninput=()=>{searchTerm=input.value;draw()};kind.onchange=()=>{selectedFormat=kind.value;draw()};draw()
  for(const key of ['board','finance','ids']){const p=$(key);el(p,'h2',names[key]||'DOI / ORCID')
  const rows=data.filter(r=>r.approved&&(key==='ids'?['doi','orcid'].includes(r.kind):r.kind===key))
  if(!rows.length)el(p,'p',error?$('state').textContent:key==='board'?L('No appointments with confirmed publication consent are listed.','هنوز عضوی با تأیید انتصاب و اجازهٔ نشر معرفی نشده است.'):key==='finance'?L('No approved public financial statement is available.','هنوز گزارش مالی تأییدشده برای نشر موجود نیست.'):L('No verified identifiers are listed.','شناسهٔ تأییدشده‌ای درج نشده است.'))
