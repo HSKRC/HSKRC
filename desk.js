@@ -67,7 +67,7 @@ function init(){
  function draw(){
  const found=rows.filter(r=>(!kind.value||r.k===+kind.value)&&(!who.value||r.author===authors[who.value])&&(!country.value||r.tags.includes(countries[country.value]))&&(!lang.value||Number(!/[\u0600-\u06ff]/.test(r.title))===+lang.value)&&(!century.value||Math.ceil(+r.year/100)===centuries[century.value])&&norm(q.value).split(' ').every(w=>r.search.includes(w)))
  if(order.value)found.sort((a,b)=>(b.date||b.year).localeCompare(a.date||a.year))
- $('hits').replaceChildren();$('statusText').textContent=L('Public catalogue snapshot · ','فهرست عمومی · ')+found.length+' / '+rows.length+(errors.length?L(' · Failed to load ',' · بارگذاری نشد ')+errors.join(', '):'')
+ $('hits').textContent='';$('statusText').textContent=L('Public catalogue snapshot · ','فهرست عمومی · ')+found.length+' / '+rows.length+(errors.length?L(' · Failed to load ',' · بارگذاری نشد ')+errors.join(', '):'')
  for(const r of found){
  const p=add($('hits'),'article');add(p,'small',[names()[r.k],r.meta].filter(Boolean).join(' · '));link(add(p,'h3','',{dir:'auto'}),fa()&&r.alt?r.alt:r.title,r.url)
  if(r.author)add(p,'p',r.author,{dir:'auto'})
@@ -93,7 +93,7 @@ function sections(){
  file.setAttribute('aria-label',L('Text file','فایل متنی'));term.setAttribute('aria-label',term.placeholder)
  const output=add(f,'div','');output.setAttribute('role','status')
  button(f,L('Search file','جست‌وجوی فایل'),async()=>{
- const doc=file.files[0],key=norm(term.value);output.replaceChildren()
+ const doc=file.files[0],key=norm(term.value);output.textContent=''
  if(!doc||!key||doc.size>8000000||!/\.txt$/i.test(doc.name))return output.textContent=L('Enter a phrase and choose a .txt file up to 8 MB.','عبارت و یک فایل txt تا ۸ مگابایت انتخاب کنید.')
  try{let n=0;for(let [i,line] of (await doc.text()).split('\n').entries()){let x=norm(line),j=x.indexOf(key);if(j>=0&&++n<=40)add(output,'p',(i+1)+' · '+x.slice(Math.max(0,j-65),j+key.length+80),{dir:'auto'})}
  add(output,'strong',n+L(' matching lines · first 40 shown',' سطر یافت شد · نمایش تا ۴۰ سطر'))}catch{output.textContent=L('Cannot read file','فایل خوانده نشد')}})
@@ -121,7 +121,7 @@ function sections(){
  const id=add(ids,'input','',{placeholder:'0000-0000-0000-000X / 10.…'});id.setAttribute('aria-label','ORCID / DOI')
  const dest=add(ids,'span')
  id.oninput=()=>{
- dest.replaceChildren()
+ dest.textContent=''
  const s=id.value.trim().replace(/^https?:\/\/(?:orcid.org|doi.org)\//i,'')
  if(/^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/.test(s))link(dest,' ORCID ↗','https://orcid.org/'+s)
  else if(/^10\.\d{4,9}\/\S+$/.test(s))link(dest,' DOI ↗','https://doi.org/'+s.split('/').map(encodeURIComponent).join('/'))
