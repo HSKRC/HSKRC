@@ -49,7 +49,7 @@ footer{border-top:1px solid var(--soft);background:#050505;padding:34px;text-ali
 .rights-note{margin-top:14px;color:var(--muted);font-size:12px;line-height:1.65;max-width:760px}.actions a.primary{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 </style>
 <link href="hskrc-global.css?v=20261028-collection-tabs2" rel="stylesheet"/>
-<script defer="" src="hskrc-global.js?v=20261219-audit1"></script>
+<script defer="" src="hskrc-global.js?v=desk1"></script>
 <style id="book-v7-fix">
 /* HSKRC Book Details — same institutional light system as Founder/Researchers/Knowledge Base */
 html[data-theme="light"] body.hskrc-page-library main{color:#161616!important}
@@ -270,7 +270,7 @@ function render(b){document.getElementById("state").hidden=true;document.getElem
         "inLanguage":b.language||undefined,
         "datePublished":b.publication_year?String(b.publication_year):undefined
       }
-    });document.getElementById("title").textContent=title;document.getElementById("author").textContent=b.author||(lang==="fa"?"نویسنده نامشخص":"Unknown author");document.getElementById("category").textContent=categoryLabel(b.category,lang)||"—";document.getElementById("bookLang").textContent=b.language||"—";document.getElementById("year").textContent=b.publication_year||"—";document.getElementById("description").textContent=b.description||(lang==="fa"?"توضیحی برای این کتاب ثبت نشده است.":"No description available.");const detailsEl=document.getElementById("details"),c=document.getElementById("cover");c.hidden=true;c.innerHTML="";detailsEl.classList.add("no-cover-image");if(localCoverAllowed(b)){if(b.cover_url)setCover(b.cover_url,title);else if(b.cover_path)supabaseClient.storage.from("Books").createSignedUrl(b.cover_path,3600).then(({data})=>{if(data?.signedUrl)setCover(data.signedUrl,title)}).catch(()=>removeMainCover())}refreshBookAccess();loadFavoriteState(b.id);loadBookResearchNetwork(b.id);loadRelatedBooks(b)}
+    });document.getElementById("title").textContent=title;document.getElementById("author").textContent=b.author||(lang==="fa"?"نویسنده نامشخص":"Unknown author");document.getElementById("category").textContent=categoryLabel(b.category,lang)||"—";document.getElementById("bookLang").textContent=(lang==="fa"&&({persian:"فارسی",english:"انگلیسی",arabic:"عربی",dari:"دری"})[String(b.language).toLowerCase()])||b.language||"—";document.getElementById("year").textContent=b.publication_year||"—";document.getElementById("description").textContent=b.description||(lang==="fa"?"توضیحی برای این کتاب ثبت نشده است.":"No description available.");const detailsEl=document.getElementById("details"),c=document.getElementById("cover");c.hidden=true;c.innerHTML="";detailsEl.classList.add("no-cover-image");if(localCoverAllowed(b)){if(b.cover_url)setCover(b.cover_url,title);else if(b.cover_path)supabaseClient.storage.from("Books").createSignedUrl(b.cover_path,3600).then(({data})=>{if(data?.signedUrl)setCover(data.signedUrl,title)}).catch(()=>removeMainCover())}refreshBookAccess();loadFavoriteState(b.id);loadBookResearchNetwork(b.id);loadRelatedBooks(b)}
 async function loadFavoriteState(bookId){
   const btn=document.getElementById("favoriteBtn");
   if(!btn)return;
