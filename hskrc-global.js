@@ -86,6 +86,7 @@
     if(f.startsWith("firqah-80-")) return "people";
     if(f==="afghanistan-ismaili-heritage.html") return "afghanistan";
     if(f==="archives.html") return "archives";
+    if(f==="audiovisual.html") return "av";
     if(f==="museum.html") return "museum";
     if(f==="heritage-map.html") return "heritage";
     if(f==="research-community.html") return "community";
@@ -155,6 +156,7 @@
             <summary>${L.more}</summary>
             <div class="hskrc-global-more-menu">
               ${navLink("museum","museum.html",L.museum)}
+              ${navLink("av","audiovisual.html",lang()==="fa"?"آرشیف صوتی و تصویری":"Audiovisual archive")}
               ${navLink("heritage","heritage-map.html",L.heritage)}
               ${navLink("collections","collections.html",lang()==="fa"?"آرشیف و خبرنامه":"Media & newsletter")}
               ${navLink("desk","desk.html",lang()==="fa"?"میز پژوهش":"Research desk")}
@@ -246,7 +248,7 @@ ${navLink("imams","imams-ismaili.html",L.imams)}
   function syncGlobalLabels(){
     const L=LABELS[lang()];
     const map={
-      archives:L.archives,museum:L.museum,heritage:L.heritage,community:L.community,participation:L.participation,
+      av:lang()==="fa"?"آرشیف صوتی و تصویری":"Audiovisual archive",archives:L.archives,museum:L.museum,heritage:L.heritage,community:L.community,participation:L.participation,
       afghanistan:lang()==="fa"?"میراث افغانستان":"Afghanistan Heritage",entries:L.entries,home:L.home,knowledge:L.knowledge,fatimids:L.fatimids,library:L.library,articles:L.articles,
       researchers:L.researchers,sources:L.sources,explorer:L.explorer,people:L.people,women:L.women,men:L.men,imams:L.imams,about:L.about,founder:L.founder,impact:L.impact,involved:L.involved,support:L.support,contact:L.contact,academic:lang()==="fa"?"اعتبار پژوهشی":"Research Integrity"
     };
@@ -613,4 +615,5 @@ document.addEventListener("click", function(event) {
     }
   };
 })();
+
 
