@@ -1,23 +1,20 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Audiovisual Archive · آرشیف صوتی و تصویری | HSKRC</title><link rel="canonical" href="https://hskrc.org/audiovisual.html"><link rel="stylesheet" href="hskrc-global.css?v=20261220b"><script defer src="hskrc-global.js?v=av1"></script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Audiovisual Archive · آرشیف صوتی و ویدیویی | HSKRC</title><link rel="canonical" href="https://hskrc.org/audiovisual.html"><link rel="stylesheet" href="hskrc-global.css?v=20261220b"><script defer src="hskrc-global.js?v=av1"></script>
 <style>
 body{margin:0;background:#f6f4ed;color:#173e36;font:16px/1.75 system-ui,Tahoma}#av{max-width:1170px;padding:26px 4%;margin:auto}#av *{box-sizing:border-box}#av header{background:#0c3832;color:white;border-radius:20px;padding:clamp(20px,4vw,50px)}#av h1{font-size:clamp(28px,4vw,48px);line-height:1.4;color:white;margin:10px 0}#av header a,#av header small{color:#ffda96}#av a{text-underline-offset:4px;color:#116653}#av nav,#tools{display:flex;gap:12px 22px;flex-wrap:wrap}#tools{margin-top:24px}#av :is(input,select,button){min-width:0;max-width:100%;padding:9px 14px;font:inherit;border:1px solid #92a89d;border-radius:10px;background:white;color:#153d33}#tools input{flex:2 1 225px}#tools select{flex:1 1 150px}#av button{background:#125649;color:white;cursor:pointer}#results{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}#av article{border:1px solid #d6ddd6;border-radius:16px;overflow:hidden;background:white;display:flex;flex-direction:column;max-width:550px}#av article>div{padding:18px;display:flex;flex-direction:column;flex:1}#av .cover{aspect-ratio:16/9;display:grid;place-items:center;background:linear-gradient(130deg,#0b413b,#206256);color:#ffe1aa;font-size:24px;text-decoration:none;position:relative}#av img{width:100%;height:100%;object-fit:cover;position:absolute}#av bdi{position:absolute;bottom:10px;right:12px;background:#08221de6;color:white;padding:3px 10px;border-radius:6px;font-size:14px}#av h2{font-size:21px;line-height:1.5;color:inherit;margin:9px 0}#av p{margin:12px 0 20px}#av small{font-weight:600}#av footer{margin-top:auto;border-top:1px solid #c8d5ce;padding-top:12px;font-size:14px}#av footer a{display:inline-block;margin-inline-end:16px}#av [hidden]{display:none}html[data-theme=dark] body,html[data-theme=dark] #av article{background:#142d28;color:#faf7ea}html[data-theme=dark] #av a{color:#ade8db}#av :focus-visible{outline:3px solid #d69d44;outline-offset:2px}
-</style></head><body><main id="av"><header><small>HSKRC　 /　 AUDIOVISUAL</small><h1 data-en="Audiovisual Archive" data-fa="آرشیف صوتی و تصویری">Audiovisual Archive</h1><p data-en="Explore Ismaili life through historical films, photographs and recorded voices. Open each item at its source. The source’s terms govern reuse." data-fa="زندگی اسماعیلیان را از دریچهٔ فیلم‌های تاریخی، عکس‌ها و روایت‌های ضبط‌شده بشناسید. هر اثر را در منبع اصلی ببینید یا بشنوید. استفادهٔ دوباره تابع شرایط همان منبع است."></p><nav><a href="contribute.html?archive=video#workspace-contributions" data-en="Submit for review" data-fa="ارسال اثر برای بررسی"></a><a href="archives.html" data-en="All archives" data-fa="همهٔ آرشیف‌ها"></a><a href="museum.html" data-en="Digital museum" data-fa="موزیم دیجیتال"></a></nav></header>
+</style></head><body><main id="av"><header><small>HSKRC　 /　 AUDIOVISUAL</small><h1 data-en="Audiovisual Archive" data-fa="آرشیف صوتی و ویدیویی">Audiovisual Archive</h1><p data-en="Explore Ismaili life through historical films and recorded voices. Open each item at its source. The source’s terms govern reuse." data-fa="زندگی اسماعیلیان را از دریچهٔ فیلم‌های تاریخی و روایت‌های ضبط‌شده بشناسید. هر اثر را در منبع اصلی ببینید یا بشنوید. استفادهٔ دوباره تابع شرایط همان منبع است."></p><nav><a href="contribute.html?archive=video#workspace-contributions" data-en="Submit for review" data-fa="ارسال اثر برای بررسی"></a><a href="archives.html" data-en="All archives" data-fa="همهٔ آرشیف‌ها"></a><a href="museum.html" data-en="Digital museum" data-fa="موزیم دیجیتال"></a></nav></header>
 <div id="tools"><input type="search" id="search"><select id="topic"></select><select id="format"></select><button id="clear" data-en="Reset" data-fa="پاک‌کردن"></button></div><p id="count" role="status"></p><div id="results"></div><p id="notice"></p></main>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
 const $=s=>document.getElementById(s),fa=()=>document.documentElement.lang==='fa',l=s=>s.split('|')[+fa()]||s.split('|')[0];
-const topics=['All topics|همهٔ بخش‌ها','Historical films|ویدیوهای تاریخی','Visits of the Imams|دیدارهای امامان','Documentaries|مستندها','Oral history|تاریخ شفاهی','Lectures and seminars|سخنرانی‌ها و سمینارها','Culture and traditions|فرهنگ و سنت‌ها','Photographs|آرشیف عکس‌ها','Sound archive|آرشیف صوتی'];
-const kinds={video:'Video|ویدیو',audio:'Audio|صدا',image:'Photography|عکس'};
+const topics=['All topics|همهٔ بخش‌ها','Historical films|ویدیوهای تاریخی','Visits of the Imams|دیدارهای امامان','Documentaries|مستندها','Oral history|تاریخ شفاهی','Lectures and seminars|سخنرانی‌ها و سمینارها','Culture and traditions|فرهنگ و سنت‌ها','Sound archive|آرشیف صوتی'];
+const kinds={video:'Video|ویدیو',audio:'Audio|صدا'};
 const iis='https://www.iis.ac.uk/multimedia/',yt='https://www.youtube.com/watch?v=',p='British Pathé',m='Kamal Barlas · HSKRC|کمال برلاس · HSKRC';
 const rows=[
 ['video','12','Platinum Jubilee of Aga Khan III|جشن پلاتینی آقاخان سوم','Karachi · 1954|کراچی · ۱۹۵۴','A newsreel follows the arrival of Sultan Muhammad Shah and the crowds gathered for the ceremony.|این فیلم خبری ورود سلطان محمد شاه و گردهمایی مردم را در مراسم جشن نشان می‌دهد.',p,yt+'y_jTj5qk6lY','y_jTj5qk6lY','1:35'],
 ['video','346','Mountains of Resilience|کوه‌های استقامت','Hunza, Pakistan · 2025|هنزه، پاکستان · ۲۰۲۵','Bibi Afroze and Siramdam Begum recall life in Hunza in their own language, Burushaski.|بی‌بی افروز و سیرامدم بیگم از زندگی در هنزه به زبان مادری‌شان، بروشسکی، روایت می‌کنند.','IIS',iis+'the-voices-of-history-episode-3/','CLMUy89v_LI','26:49'],
-['image','7','A doorway at al-Azhar|دروازه‌ای در الازهر','Cairo · 1870s|قاهره · دههٔ ۱۸۷۰','Bonfils photographed the entrance centuries after the Fatimid foundation of al-Azhar.|بونفیس این دروازه را قرن‌ها پس از بنیان‌گذاری الازهر به دست فاطمیان عکاسی کرد.','The Met · CC0','museum.html#architecture','assets/museum/263133.webp'],
 ['video','16','Preparing for the Diamond Jubilee|آمادگی برای جشن الماسی آقاخان سوم','Bombay · 1940s|بمبئی · دههٔ ۱۹۴۰','Archival footage of the organising committee preparing for the jubilee of Aga Khan III.|تصاویر تاریخی از فعالیت کمیتهٔ برگزاری جشن الماسی آقاخان سوم در بمبئی.',p,yt+'5K410IY_VUU','5K410IY_VUU','0:31'],
-['image','27','Diamond Jubilee visit to Pakistan|سفر آقاخان چهارم به پاکستان','Pakistan · December 2017|پاکستان · دسامبر ۲۰۱۷','A photographic account of the Imam’s meetings with Ismaili communities in Pakistan.|گزارش تصویری دیدار امام با جماعت‌های اسماعیلی در پاکستان.','The Ismaili','https://the.ismaili/us/en/news/gallery-diamond-jubilee-visit-pakistan'],
 ['video','5','Elemental conference recordings|ویدیوهای کنفرانس Elemental','2026|۲۰۲۶','The programme includes traditional ecological knowledge in Ismaili religious education in Gilgit-Baltistan.|از موضوعات این نشست، جایگاه دانش بومی محیط زیست در آموزش دینی اسماعیلیان گلگت‌بلتستان است.','IIS',iis+'elemental-conference-2026-recording/'],
-['image','7','Lakhshom Qala|لخشم‌قلعه','Shibar, Bamyan|شیبر، بامیان','A view of the fortress in Bulula. Local oral accounts associate it with the Ismaili community.|نمایی از قلعه در بلوله که روایت‌های محلی آن را به جامعهٔ اسماعیلی نسبت می‌دهند.',m,'museum.html#afghanistan','assets/heritage/lakhshom-field-wide.svg'],
-['audio','8','Voices of IIS · Farhad Daftary|صدای مؤسسهٔ مطالعات اسماعیلی · فرهاد دفتری','IIS','Farhad Daftary discusses his path into Ismaili studies and his research on manuscripts.|فرهاد دفتری از مسیر پژوهش خود در مطالعات اسماعیلی و نسخه‌های خطی سخن می‌گوید.','IIS',iis+'voices-of-iis-with-farhad-daftary/']
+['audio','7','Voices of IIS · Farhad Daftary|صدای مؤسسهٔ مطالعات اسماعیلی · فرهاد دفتری','IIS','Farhad Daftary discusses his path into Ismaili studies and his research on manuscripts.|فرهاد دفتری از مسیر پژوهش خود در مطالعات اسماعیلی و نسخه‌های خطی سخن می‌گوید.','IIS',iis+'voices-of-iis-with-farhad-daftary/']
 ];
 const q=$('search'),cat=$('topic'),fmt=$('format'),list=$('results');
 function node(parent,tag,text,props={}){let x=document.createElement(tag);x.textContent=text;Object.assign(x,props);parent.append(x);return x}
@@ -25,7 +22,7 @@ function setup(){
  const a=cat.value||location.hash.slice(1),b=fmt.value||new URLSearchParams(location.search).get('format');
  cat.replaceChildren();fmt.replaceChildren();topics.forEach((v,i)=>cat.add(new Option(l(v),String(i))));
  fmt.add(new Option(l('All formats|همهٔ قالب‌ها'),'all'));for(let k in kinds)fmt.add(new Option(l(kinds[k]),k));
- cat.value=/^[1-8]$/.test(a)?a:'0';fmt.value=Object.hasOwn(kinds,b)?b:'all';
+ cat.value=/^[1-7]$/.test(a)?a:'0';fmt.value=Object.hasOwn(kinds,b)?b:'all';
  q.placeholder=l('Search title, place or source|جست‌وجوی عنوان، مکان یا منبع');for(let x of [q,cat,fmt])x.setAttribute('aria-label',x.placeholder||x.options[0].text);
  draw()
 }
@@ -35,24 +32,24 @@ function draw(){
  for(const [kind,tags,title,place,desc,source,url,img,time] of rows){
  if((fmt.value!='all'&&fmt.value!==kind)||(cat.value!='0'&&!tags.includes(cat.value))||!norm([title,desc,place,source,kinds[kind],...[...tags].map(i=>topics[i])].join(' ')).includes(norm(q.value)))continue;
  let card=node(list,'article',''),href=time?yt+img:url;
- let cover=node(card,'a',img?l(kinds[kind]):({video:'▶  ',audio:'♫  ',image:'▧  '})[kind]+l(source),{href,className:'cover'});cover.setAttribute('aria-label',l(title));
+ let cover=node(card,'a',img?l(kinds[kind]):({video:'▶  ',audio:'♫  '})[kind]+l(source),{href,className:'cover'});cover.setAttribute('aria-label',l(title));
  if(img){let photo=node(cover,'img','',{alt:'',loading:'lazy',referrerPolicy:'no-referrer',src:time?'https://i.ytimg.com/vi/'+img+'/hqdefault.jpg':img});photo.onerror=()=>photo.remove()}
  if(time)node(cover,'bdi','▶ '+time,{dir:'ltr'});
  let c=node(card,'div','');node(c,'small',l(kinds[kind])+' · '+l(place));node(c,'h2',l(title));node(c,'p',l(desc));
  let f=node(c,'footer','');node(f,'div',l(source)+(source.includes('CC0')?'':l(' · Rights with the respective holders| · حقوق متعلق به صاحبان اثر')));
- node(f,'a',l(({video:'Watch|تماشا',audio:'Listen|شنیدن',image:'View|دیدن'})[kind])+' ↗',{href});
+ node(f,'a',l(({video:'Watch|تماشا',audio:'Listen|شنیدن'})[kind])+' ↗',{href});
  if(href!==url)node(f,'a',l('Source|منبع'),{href:url})
  }
  $('count').textContent=list.childElementCount?list.childElementCount.toLocaleString(fa()?'fa':'en')+l(' records| اثر'):l('No matches. Try resetting the filters.|اثری یافت نشد. فیلترها را پاک کنید.')
 }
 q.oninput=cat.onchange=fmt.onchange=draw;$('clear').onclick=()=>{cat.value='0';fmt.value='all';q.value='';draw()};
 setup();new MutationObserver(setup).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-fetch('https://uwuklryzxexpofcxrbnm.supabase.co/rest/v1/hskrc_public_register?approved=eq.true&kind=in.(audio,video,image)&select=kind,title,title_fa,description,description_fa,url',{headers:{apikey:'sb_publishable_pC4zCrTiZLb0hW0oXqt0tg_i1vjIoW2'}})
+fetch('https://uwuklryzxexpofcxrbnm.supabase.co/rest/v1/hskrc_public_register?approved=eq.true&kind=in.(audio,video)&select=kind,title,title_fa,description,description_fa,url',{headers:{apikey:'sb_publishable_pC4zCrTiZLb0hW0oXqt0tg_i1vjIoW2'}})
 .then(r=>r.json()).then(data=>{
  if(!Array.isArray(data))throw Error();
  for(let x of data){
- if(!/^https:\/\//i.test(x.url)||rows.some(row=>row[6]===x.url))continue;
- rows.push([x.kind,x.kind==='audio'?'8':x.kind==='image'?'7':'',x.title+'|'+(x.title_fa||x.title),new URL(x.url).hostname,(x.description||'')+'|'+(x.description_fa||x.description||''),new URL(x.url).hostname,x.url])
+ if(!Object.hasOwn(kinds,x.kind)||!/^https:\/\//i.test(x.url)||rows.some(row=>row[6]===x.url))continue;
+ rows.push([x.kind,x.kind==='audio'?'7':'',x.title+'|'+(x.title_fa||x.title),new URL(x.url).hostname,(x.description||'')+'|'+(x.description_fa||x.description||''),new URL(x.url).hostname,x.url])
  }draw()
 }).catch(()=>{let a=$('notice');a.dataset.en='Additional catalogue records could not be loaded.';a.dataset.fa='مدخل‌های اضافی فهرست بارگذاری نشدند.';a.textContent=fa()?a.dataset.fa:a.dataset.en})
 })

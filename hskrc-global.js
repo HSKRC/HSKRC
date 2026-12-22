@@ -156,7 +156,7 @@
             <summary>${L.more}</summary>
             <div class="hskrc-global-more-menu">
               ${navLink("museum","museum.html",L.museum)}
-              ${navLink("av","audiovisual.html",lang()==="fa"?"آرشیف صوتی و تصویری":"Audiovisual archive")}
+              ${navLink("av","audiovisual.html",lang()==="fa"?"آرشیف صوتی و ویدیویی":"Audiovisual archive")}
               ${navLink("heritage","heritage-map.html",L.heritage)}
               ${navLink("collections","collections.html",lang()==="fa"?"آرشیف و خبرنامه":"Media & newsletter")}
               ${navLink("desk","desk.html",lang()==="fa"?"میز پژوهش":"Research desk")}
@@ -248,7 +248,7 @@ ${navLink("imams","imams-ismaili.html",L.imams)}
   function syncGlobalLabels(){
     const L=LABELS[lang()];
     const map={
-      av:lang()==="fa"?"آرشیف صوتی و تصویری":"Audiovisual archive",archives:L.archives,museum:L.museum,heritage:L.heritage,community:L.community,participation:L.participation,
+      av:lang()==="fa"?"آرشیف صوتی و ویدیویی":"Audiovisual archive",archives:L.archives,museum:L.museum,heritage:L.heritage,community:L.community,participation:L.participation,
       afghanistan:lang()==="fa"?"میراث افغانستان":"Afghanistan Heritage",entries:L.entries,home:L.home,knowledge:L.knowledge,fatimids:L.fatimids,library:L.library,articles:L.articles,
       researchers:L.researchers,sources:L.sources,explorer:L.explorer,people:L.people,women:L.women,men:L.men,imams:L.imams,about:L.about,founder:L.founder,impact:L.impact,involved:L.involved,support:L.support,contact:L.contact,academic:lang()==="fa"?"اعتبار پژوهشی":"Research Integrity"
     };
