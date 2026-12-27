@@ -84,6 +84,18 @@
     if(location.pathname.includes("/generated-articles/")) return "articles";
     const f=fileName();
     if(f.startsWith("firqah-80-")) return "people";
+    if(f==="official-statements.html" || f.startsWith("statement-")) return "statements";
+    if(f==="collections.html"){
+      const key=location.hash.slice(1);
+      return ["monthly","board","finance"].includes(key)?key:"media";
+    }
+    if(f==="desk.html"){
+      const key=location.hash.slice(1);
+      return ["review","join"].includes(key)?key:"desk";
+    }
+    if(f==="management.html") return "management";
+    if(f==="editorial-policy.html") return "standards";
+    if(f==="research-transparency.html") return "transparency";
     if(f==="afghanistan-ismaili-heritage.html") return "afghanistan";
     if(f==="archives.html") return "archives";
     if(f==="audiovisual.html") return "av";
@@ -122,9 +134,83 @@
     return "";
   }
 
+  // One shared, bilingual information architecture for all public pages.
+  const NAV_GROUPS = [
+    {key:"collections", en:"Collections", fa:"مجموعه‌ها", links:[
+      ["library","library.html","Digital library","کتابخانه دیجیتال"],
+      ["archives","archives.html","Digital archive","آرشیف دیجیتال"],
+      ["av","audiovisual.html","Audiovisual archive","آرشیف صوتی و ویدیویی"],
+      ["media","collections.html#media","Media & manuscripts","رسانه و نسخه‌های خطی"],
+      ["museum","museum.html","Digital museum","موزیم دیجیتال"],
+      ["heritage","heritage-map.html","Map & timeline","نقشه و خط زمانی"],
+      ["afghanistan","afghanistan-ismaili-heritage.html","Afghanistan heritage","میراث افغانستان"],
+      ["entries","entries.html","Encyclopaedic entries","مدخل‌های دانشنامه‌ای"],
+      ["people","people.html","Historical figures","شخصیت‌های تاریخی"],
+      ["women","women-ismaili.html","Women","زنان"],
+      ["men","men-ismaili.html","Men","مردان"],
+      ["imams","imams-ismaili.html","Imams","امامان"],
+      ["knowledge","alamut-knowledge-base.html","Alamut knowledge base","پایگاه دانش الموت"],
+      ["fatimids","fatimids.html","Fatimid era","دورهٔ فاطمیان"]
+    ]},
+    {key:"research", en:"Research", fa:"پژوهش", links:[
+      ["articles","articles.html","Articles & publications","مقالات و انتشارات"],
+      ["desk","desk.html","Research desk","میز پژوهش"],
+      ["explorer","research-explorer.html","Research explorer","کاوشگر پژوهش"],
+      ["sources","sources.html","Source registry","بانک منابع"],
+      ["researchers","researchers.html","Researchers","پژوهشگران"],
+      ["review","desk.html#review","Peer review & submissions","داوری علمی و ارسال مقاله"],
+      ["academic","academic-register.html","Research integrity","اعتبار پژوهشی"],
+      ["management","management.html","Editorial workspace","محیط مدیریت و نشر"]
+    ]},
+    {key:"news", en:"News & statements", fa:"اخبار و بیانیه‌ها", links:[
+      ["statements","official-statements.html","Official statements","بیانیه‌های رسمی"],
+      ["monthly","collections.html#monthly","Monthly digest","خبرنامهٔ ماهانه"]
+    ]},
+    {key:"about", en:"About", fa:"درباره مرکز", links:[
+      ["about","about.html","Mission & about HSKRC","مأموریت و معرفی مرکز"],
+      ["founder","founder.html","Founder & CEO","بنیان‌گذار و مدیرعامل"],
+      ["board","collections.html#board","Academic board","هیئت علمی"],
+      ["finance","collections.html#finance","Public reports","گزارش‌های عمومی"],
+      ["standards","editorial-policy.html","Editorial standards","معیارهای نشر"],
+      ["transparency","research-transparency.html","Research transparency","شفافیت پژوهشی"],
+      ["impact","community-impact.html","Community impact","تأثیر اجتماعی"],
+      ["sustainability","sustainability-learning.html","Sustainability & learning","پایداری و آموزش"]
+    ]},
+    {key:"involved", en:"Get involved", fa:"مشارکت", links:[
+      ["involved","get-involved.html","Ways to participate","راه‌های مشارکت"],
+      ["participation","contribute.html","Contribute a source","ارسال منبع"],
+      ["community","research-community.html","Research community","جامعه پژوهشی"],
+      ["join","desk.html#join","Research collaboration","همکاری پژوهشی"],
+      ["support","support.html","Support","حمایت"],
+      ["contact","contact.html","Contact & feedback","تماس و بازخورد"]
+    ]}
+  ];
+
   function navLink(key, href, label){
-    const active=activeSection()===key ? " is-active" : "";
-    return `<a ${active ? 'aria-current="page"' : ""} class="hskrc-global-navlink${active}" data-hskrc-key="${key}" href="${sitePath(href)}">${label}</a>`;
+    const active=activeSection()===key;
+    return `<a ${active ? 'aria-current="page"' : ""} class="hskrc-global-navlink${active ? " is-active" : ""}" data-hskrc-key="${key}" href="${sitePath(href)}">${label}</a>`;
+  }
+
+  function renderNavGroup(group){
+    const language=lang();
+    const selected=group.links.some(([key])=>activeSection()===key);
+    return `<details class="hskrc-nav-group${selected?" is-current":""}" data-nav-group="${group.key}" name="hskrc-navigation">
+      <summary>${group[language]}</summary>
+      <div class="hskrc-nav-panel">${group.links.map(([key,href,en,fa])=>navLink(key,href,language==="fa"?fa:en)).join("")}</div>
+    </details>`;
+  }
+
+  function syncNavState(){
+    const active=activeSection();
+    document.querySelectorAll("#hskrcPrimaryNav [data-hskrc-key]").forEach(link=>{
+      const on=link.dataset.hskrcKey===active;
+      link.classList.toggle("is-active",on);
+      if(on) link.setAttribute("aria-current","page");
+      else link.removeAttribute("aria-current");
+    });
+    document.querySelectorAll("#hskrcPrimaryNav .hskrc-nav-group").forEach(group=>{
+      group.classList.toggle("is-current",Boolean(group.querySelector(".is-active")));
+    });
   }
 
   function renderHeader(){
@@ -145,42 +231,9 @@
         </a>
 
         <button class="hskrc-menu-toggle" id="hskrcMenuToggle" aria-expanded="false" aria-controls="hskrcPrimaryNav" type="button">${lang()==="fa"?"منو":"Menu"} <span aria-hidden="true">☰</span></button>
-        <nav id="hskrcPrimaryNav" class="hskrc-global-nav" dir="${lang()==="fa"?"rtl":"ltr"}" aria-label="${lang()==="fa"?"منوی اصلی":"Primary navigation"}">
+        <nav id="hskrcPrimaryNav" class="hskrc-global-nav hskrc-grouped-nav" dir="${lang()==="fa"?"rtl":"ltr"}" aria-label="${lang()==="fa"?"منوی اصلی":"Primary navigation"}">
           ${navLink("home","index.html",L.home)}
-          ${navLink("people","people.html",L.people)}
-          ${navLink("entries","entries.html",L.entries)}
-          ${navLink("library","library.html",L.library)}
-          ${navLink("archives","archives.html",L.archives)}
-          ${navLink("articles","articles.html",L.articles)}
-          <details class="hskrc-global-more">
-            <summary>${L.more}</summary>
-            <div class="hskrc-global-more-menu">
-              ${navLink("museum","museum.html",L.museum)}
-              ${navLink("av","audiovisual.html",lang()==="fa"?"آرشیف صوتی و ویدیویی":"Audiovisual archive")}
-              ${navLink("heritage","heritage-map.html",L.heritage)}
-              ${navLink("collections","collections.html",lang()==="fa"?"آرشیف و خبرنامه":"Media & newsletter")}
-              ${navLink("desk","desk.html",lang()==="fa"?"میز پژوهش":"Research desk")}
-              ${navLink("community","research-community.html",L.community)}
-              ${navLink("participation","contribute.html",L.participation)}
-              ${navLink("sources","sources.html",L.sources)}
-${navLink("afghanistan","afghanistan-ismaili-heritage.html",lang()==="fa"?"میراث افغانستان":"Afghanistan Heritage")}
-${navLink("knowledge","alamut-knowledge-base.html",L.knowledge)}
-${navLink("fatimids","fatimids.html",L.fatimids)}
-${navLink("researchers","researchers.html",L.researchers)}
-${navLink("explorer","research-explorer.html",L.explorer)}
-              ${navLink("academic","academic-register.html",lang()==="fa"?"اعتبار پژوهشی":"Research Integrity")}
-${navLink("women","women-ismaili.html",L.women)}
-${navLink("men","men-ismaili.html",L.men)}
-${navLink("imams","imams-ismaili.html",L.imams)}
-              ${navLink("sustainability","sustainability-learning.html",L.sustainability)}
-              ${navLink("about","about.html",L.about)}
-              ${navLink("founder","founder.html",L.founder)}
-              ${navLink("impact","community-impact.html",L.impact)}
-              ${navLink("involved","get-involved.html",L.involved)}
-              ${navLink("support","support.html",L.support)}
-              ${navLink("contact","contact.html",L.contact)}
-            </div>
-          </details>
+          ${NAV_GROUPS.map(renderNavGroup).join("")}
         </nav>
 
         <div class="hskrc-global-actions">
@@ -202,7 +255,7 @@ ${navLink("imams","imams-ismaili.html",L.imams)}
       skip.textContent=lang()==="fa"?"رفتن به محتوا":"Skip to content";
       document.body.insertBefore(skip,header);
     }
-    document.body.classList.add("hskrc-shared-ready");
+    document.body.classList.add("hskrc-shared-ready","hskrc-nav-grouped");
   }
 
   function renderFooter(){
@@ -247,16 +300,18 @@ ${navLink("imams","imams-ismaili.html",L.imams)}
 
   function syncGlobalLabels(){
     const L=LABELS[lang()];
-    const map={
-      av:lang()==="fa"?"آرشیف صوتی و ویدیویی":"Audiovisual archive",archives:L.archives,museum:L.museum,heritage:L.heritage,community:L.community,participation:L.participation,
-      afghanistan:lang()==="fa"?"میراث افغانستان":"Afghanistan Heritage",entries:L.entries,home:L.home,knowledge:L.knowledge,fatimids:L.fatimids,library:L.library,articles:L.articles,
-      researchers:L.researchers,sources:L.sources,explorer:L.explorer,people:L.people,women:L.women,men:L.men,imams:L.imams,about:L.about,founder:L.founder,impact:L.impact,involved:L.involved,support:L.support,contact:L.contact,academic:lang()==="fa"?"اعتبار پژوهشی":"Research Integrity"
-    };
-    Object.entries(map).forEach(([k,v])=>{
-      const el=document.querySelector(`.hskrc-global-nav [data-hskrc-key="${k}"]`);
-      if(el) el.textContent=v;
+    const language=lang();
+    const home=document.querySelector('#hskrcPrimaryNav [data-hskrc-key="home"]');
+    if(home) home.textContent=L.home;
+    NAV_GROUPS.forEach(group=>{
+      const details=document.querySelector(`#hskrcPrimaryNav [data-nav-group="${group.key}"]`);
+      if(!details) return;
+      details.querySelector("summary").textContent=group[language];
+      group.links.forEach(([key,href,en,fa])=>{
+        const link=details.querySelector(`[data-hskrc-key="${key}"]`);
+        if(link) link.textContent=language==="fa"?fa:en;
+      });
     });
-    const more=document.querySelector(".hskrc-global-more > summary"); if(more) more.textContent=L.more;
     const b=document.getElementById("hskrcGlobalLang");
     if(b) b.textContent=L.lang;
     const menu=document.getElementById("hskrcMenuToggle");
@@ -315,60 +370,28 @@ ${navLink("imams","imams-ismaili.html",L.imams)}
     });
   }
 
-  function bindMobileMoreMenu(){
-    const details=document.querySelector(".hskrc-global-more");
-    const summary=details?.querySelector(":scope > summary");
-    const menu=details?.querySelector(".hskrc-global-more-menu");
-    if(!details || !summary || !menu) return;
-
-    // The phone disclosure sits inside the scrolling navigation grid.
-    const mq=window.matchMedia("(min-width: 761px) and (max-width: 900px)");
-
-    function clearMobilePosition(){
-      ["position","top","left","right","width","max-height","overflow-y"].forEach(p=>menu.style.removeProperty(p));
-    }
-
-    function positionMobileMenu(){
-      if(!details.open || !mq.matches){
-        clearMobilePosition();
-        return;
-      }
-
-      const rect=summary.getBoundingClientRect();
-      const gutter=13;
-      const width=Math.min(320,window.innerWidth-(gutter*2));
-      const left=Math.max(gutter,Math.min(rect.left,window.innerWidth-width-gutter));
-      const top=Math.min(rect.bottom+2,window.innerHeight-120);
-
-      menu.style.setProperty("position","fixed","important");
-      menu.style.setProperty("top",top+"px","important");
-      menu.style.setProperty("left",left+"px","important");
-      menu.style.setProperty("right","auto","important");
-      menu.style.setProperty("width",width+"px","important");
-      menu.style.setProperty("max-height",Math.max(110,window.innerHeight-top-gutter)+"px","important");
-      menu.style.setProperty("overflow-y","auto","important");
-    }
-
-    details.addEventListener("toggle",()=>{
-      if(details.open) requestAnimationFrame(positionMobileMenu);
-      else clearMobilePosition();
+  function bindGroupedNavigation(){
+    const groups=[...document.querySelectorAll("#hskrcPrimaryNav .hskrc-nav-group")];
+    const closeGroups=(except=null)=>groups.forEach(group=>{
+      if(group!==except) group.open=false;
     });
-
-    document.addEventListener("click",(event)=>{
-      if(details.open && !details.contains(event.target)) details.open=false;
+    groups.forEach(group=>group.addEventListener("toggle",()=>{
+      if(group.open) closeGroups(group);
+    }));
+    document.addEventListener("click",event=>{
+      if(!event.target.closest(".hskrc-nav-group")) closeGroups();
     });
-
-    document.addEventListener("keydown",(event)=>{
-      if(event.key==="Escape" && details.open){
+    document.addEventListener("keydown",event=>{
+      if(event.key!=="Escape") return;
+      const open=groups.find(group=>group.open);
+      if(open){
         event.preventDefault();
-        details.open=false;
-        summary.focus();
+        open.open=false;
+        open.querySelector("summary").focus();
       }
     });
-
-    window.addEventListener("resize",positionMobileMenu,{passive:true});
-    window.addEventListener("orientationchange",()=>setTimeout(positionMobileMenu,120),{passive:true});
-    window.addEventListener("scroll",positionMobileMenu,{passive:true});
+    window.addEventListener("hashchange",syncNavState);
+    return closeGroups;
   }
 
   async function syncAccount(){
@@ -405,15 +428,16 @@ ${navLink("imams","imams-ismaili.html",L.imams)}
     syncGlobalLabels();
     bindLanguage();
     bindTheme();
-    bindMobileMoreMenu();
+    const closeGroups=bindGroupedNavigation();
     const menuToggle=document.getElementById("hskrcMenuToggle");
     const primaryNav=document.getElementById("hskrcPrimaryNav");
-    const closeMenu=()=>{menuToggle.setAttribute("aria-expanded","false");primaryNav.classList.remove("is-open");};
+    const closeMenu=()=>{menuToggle.setAttribute("aria-expanded","false");primaryNav.classList.remove("is-open");closeGroups();};
     primaryNav.addEventListener("click",e=>{if(e.target.closest("a[href]")) closeMenu();});
     window.matchMedia("(max-width: 760px)").addEventListener("change",closeMenu);
     menuToggle.addEventListener("click",()=>{
       const open=menuToggle.getAttribute("aria-expanded")!=="true";
       menuToggle.setAttribute("aria-expanded",String(open));primaryNav.classList.toggle("is-open",open);
+      if(!open) closeGroups();
     });
     document.addEventListener("keydown",e=>{
       if(!e.defaultPrevented && e.key==="Escape" && menuToggle.getAttribute("aria-expanded")==="true"){
