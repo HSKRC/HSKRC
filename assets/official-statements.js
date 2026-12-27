@@ -16,7 +16,19 @@
     try {if(navigator.share){await navigator.share({title:'HSKRC Official Statements',url});return;}if(navigator.clipboard){await navigator.clipboard.writeText(url);status('Link copied / لینک کاپی شد.');return;}}catch(e){if(e.name==='AbortError')return;}
     window.prompt('Copy link / کاپی لینک',url);
   }
-  document.addEventListener('click',e=>{const b=e.target.closest('[data-share]');if(b)share(b.dataset.share);});
+  async function copyLink(b){
+    const url=new URL(b.dataset.copyLink,'https://hskrc.org/').href;
+    try{
+      if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');
+      await navigator.clipboard.writeText(url);
+      const label='Copy link / کاپی لینک';
+      b.textContent='Copied! / کاپی شد';
+      status('Link copied / لینک کاپی شد.');
+      setTimeout(()=>{b.textContent=label;},2500);
+    }catch{window.prompt('Copy link / کاپی لینک',url);}
+  }
+  function copyButton(path){const b=button('Copy link / کاپی لینک');b.dataset.copyLink=path;return b;}
+  document.addEventListener('click',e=>{const c=e.target.closest('[data-copy-link]');if(c){copyLink(c);return;}const b=e.target.closest('[data-share]');if(b)share(b.dataset.share);});
   function pdfDownload(ref,base64){
     const bytes=Uint8Array.from(atob(base64),c=>c.charCodeAt(0));
     const url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));const a=link('',url);a.download=ref+'.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
@@ -33,7 +45,7 @@
     const actions=el('div',null,'actions'),url=detailUrl(r.reference);
     const dari=link('مطالعه به زبان دری ←',url+'#dari');dari.lang='fa-AF';dari.dir='rtl';
     const pdf=button('PDF / پی‌دی‌اف');pdf.addEventListener('click',()=>download(r.reference,pdf));const sh=button('Share / اشتراک');sh.dataset.share=url;
-    actions.append(link('Read in English →',url+'#english','btn'),dari,pdf,sh);a.append(actions);return a;
+    actions.append(link('Read in English →',url+'#english','btn'),dari,pdf,copyButton(url),sh);a.append(actions);return a;
   }
   const normalize = s => s.normalize('NFKC').toLowerCase().replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[\u064b-\u065f\u0670]/g,'').replace(/\u200c/g,' ');
   async function archive(){
@@ -67,7 +79,7 @@
       $('description').content=r.summary_en;
       $('canonical').href=new URL(detailUrl(ref),location.href).href;
       root.append(meta(r),el('h1',r.title_en));
-      const actions=el('div',null,'actions');const pdf=button('Download PDF / دانلود');pdf.addEventListener('click',()=>download(ref,pdf));const sh=button('Share / اشتراک');sh.dataset.share=detailUrl(ref);actions.append(link('English','#english'),link('دری','#dari'),pdf,sh);root.append(actions);
+      const actions=el('div',null,'actions');const pdf=button('Download PDF / دانلود');pdf.addEventListener('click',()=>download(ref,pdf));const sh=button('Share / اشتراک');sh.dataset.share=detailUrl(ref);actions.append(link('English','#english'),link('دری','#dari'),pdf,copyButton(detailUrl(ref)),sh);root.append(actions);
       for(const [id,lang,title,body] of [['english','en',r.title_en,r.body_en],['dari','fa-AF',r.title_fa,r.body_fa]]){
         const sec=el('section');sec.id=id;sec.lang=lang;if(id==='dari')sec.dir='rtl';sec.append(el('h2',title));for(const p of body.split(/\n\s*\n/))sec.append(el('p',p));root.append(sec);
       }
