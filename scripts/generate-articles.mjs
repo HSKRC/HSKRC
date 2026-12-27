@@ -385,8 +385,8 @@ function buildHtml(article, slug, translations = {}) {
       : "";
 
   return `<!doctype html>
-<html lang="${lang}" dir="${dir}">
-<head>
+<html lang="${lang}" dir="${dir}" data-theme="light">
+<head><meta name="color-scheme" content="light">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-J5SGW38HSK"></script>
 <script>
@@ -514,7 +514,7 @@ ${image
 
 <link
   rel="stylesheet"
-  href="../hskrc-global.css?v=20261029-review3"
+  href="../hskrc-global.css?v=20261228-light-only"
 >
 
 <script type="application/ld+json">
@@ -685,7 +685,7 @@ footer {
 
 </style>
 
-<script src="../hskrc-global.js?v=20261029-review3" defer></script>
+<script src="../hskrc-global.js?v=20261228-light-only" defer></script>
 </head>
 
 <body class="notranslate" translate="no" data-fixed-content-language="${lang}">
