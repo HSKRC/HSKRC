@@ -332,9 +332,125 @@ html[dir="rtl"] .collection-eyebrow{letter-spacing:0}
 {"@context":"https://schema.org","@type":"CollectionPage","name":"People & Historical Figures","url":"https://hskrc.org/people.html","isPartOf":{"@type":"WebSite","name":"HSKRC","url":"https://hskrc.org/"}}
 </script>
 <link rel="stylesheet" href="research-design.css?v=20261028-navigation-unified4">
+<style>
+
+/* HSKRC people directory — consistent light editorial category navigation. */
+html:root[data-theme="light"] body.hskrc-people-directory #peopleDirectory{
+  --directory-ink:#203a33;--directory-muted:#52685d;--directory-line:#d8dfd8;
+  --directory-green:#17493c;--directory-soft:#edf2eb;--directory-brass:#c6a36a;
+}
+html:root[data-theme="light"] body.hskrc-people-directory #peopleDirectory>.toolbar{
+  padding-block:28px!important;background:transparent!important;
+  border:0!important;border-block-start:1px solid var(--directory-line)!important;
+  border-radius:0!important;box-shadow:none!important;
+}
+html:root[data-theme="light"] body.hskrc-people-directory #peopleDirectory .category-heading{
+  display:flex;align-items:center;justify-content:space-between;gap:12px 24px;
+  flex-wrap:wrap;margin:0 0 20px;
+}
+html:root[data-theme="light"] body.hskrc-people-directory #peopleCategoryTitle,
+html:root[data-theme="light"] body.hskrc-people-directory #peopleSelectedCategory{
+  color:var(--directory-ink)!important;font-weight:650!important;
+  font-size:clamp(22px,2.15vw,30px)!important;line-height:1.35!important;margin:0!important;
+}
+html:root[data-theme="light"] body.hskrc-people-directory #peopleDirectory .directory-suggest-link{
+  color:var(--directory-green)!important;text-decoration:underline;text-decoration-color:var(--directory-brass);
+  text-underline-offset:5px;font-size:14px;font-weight:650;padding-block:6px;
+}
+html:root[data-theme="light"] body.hskrc-people-directory #peopleFilters{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:12px!important;padding:0!important;overflow:visible!important;width:100%!important;align-items:stretch;
+}
+html:root[data-theme="light"] body.hskrc-people-directory #peopleFilters>.filter{
+  display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;justify-items:start;
+  column-gap:12px;flex:none!important;width:100%!important;min-width:0!important;max-width:none!important;
+  min-height:84px!important;align-self:stretch;box-sizing:border-box;padding:16px 18px!important;
+  position:relative;text-align:start!important;white-space:normal!important;overflow-wrap:anywhere;
+  line-height:1.45!important;font-weight:650!important;font-size:15px!important;
+  color:var(--directory-ink)!important;background:#fffefa!important;
+  border:1px solid var(--directory-line)!important;border-inline-start:3px solid var(--directory-line)!important;
+  border-radius:4px!important;box-shadow:none!important;outline:none;transform:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  transition:background .16s,border-color .16s,color .16s;
+}
+html:root[data-theme="light"] body.hskrc-people-directory #peopleFilters>.filter[hidden]{display:none!important}
+html:root[data-theme="light"] body.hskrc-people-directory #peopleFilters>.filter::after{
+  content:attr(data-count);position:static!important;inset:auto!important;transform:none!important;
+  display:grid;place-items:center;justify-self:end;min-width:34px;height:34px;padding:0 7px;
+  border:1px solid #d4e1d7!important;border-radius:4px!important;background:var(--directory-soft)!important;
+  color:var(--directory-green)!important;font-size:13px!important;font-weight:650!important;
+  line-height:1;opacity:1;box-sizing:border-box;font-variant-numeric:tabular-nums;
+}
+html:root[data-theme="light"] body.hskrc-people-directory #peopleFilters>.filter:hover{
+  background:var(--directory-soft)!important;border-color:#9eb6a7!important;
+  border-inline-start-color:var(--directory-green)!important;
+}
+html:root[data-theme="light"] body.hskrc-people-directory #peopleFilters>.filter[aria-pressed="true"]{
+  color:#fffefa!important;background:var(--directory-green)!important;
+  border-color:var(--directory-green)!important;border-inline-start-color:var(--directory-brass)!important;
+}
+html:root[data-theme="light"] body.hskrc-people-directory #peopleFilters>.filter[aria-pressed="true"]::after{
+  color:var(--directory-green)!important;background:#ead9b3!important;border-color:#ead9b3!important;
+}
+html:root[data-theme="light"] body.hskrc-people-directory #peopleFilters>.filter:focus-visible{
+  outline:3px solid #a97732!important;outline-offset:3px!important;
+}
+html:root[data-theme="light"] body.hskrc-people-directory #peopleDirectory .collection-card{
+  border-radius:4px!important;border-color:var(--directory-line)!important;border-top:3px solid var(--directory-brass)!important;
+  box-shadow:none!important;background:#fffefa!important;
+}
+html:root[data-theme="light"] body.hskrc-people-directory #peopleDirectory .collection-card::after{display:none!important}
+html:root[data-theme="light"] body.hskrc-people-directory #peopleSearchFilters{
+  margin-top:24px!important;padding:20px!important;background:var(--directory-soft)!important;
+  border:1px solid var(--directory-line)!important;border-radius:4px!important;box-sizing:border-box;
+}
+html:root[data-theme="light"] body.hskrc-people-directory #peopleSearchFilters[hidden],
+html:root[data-theme="light"] body.hskrc-people-directory #peopleResults[hidden]{display:none!important}
+html:root[data-theme="light"] body.hskrc-people-directory #peopleSearchFilters .directory-filters{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important;margin:12px 0!important;
+}
+html:root[data-theme="light"] body.hskrc-people-directory #peopleSearchFilters .directory-filters label{min-width:0!important}
+html:root[data-theme="light"] body.hskrc-people-directory #peopleSearchFilters>p{
+  margin:12px 0 0!important;font-size:13px;line-height:1.6;color:var(--directory-muted)!important;
+}
+html:root[data-theme="light"] body.hskrc-people-directory #peopleResults .meta{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;
+  margin:0 0 18px!important;padding:0 0 16px;border-bottom:1px solid var(--directory-line);
+}
+html:root[data-theme="light"] body.hskrc-people-directory #peopleResults .meta .directory-result-note{
+  flex-basis:100%;font-size:13px;line-height:1.6;color:var(--directory-muted)!important;
+}
+html:root[data-theme="light"] body.hskrc-people-directory #peopleCount{
+  color:var(--directory-green)!important;background:var(--directory-soft);padding:6px 12px;border-radius:4px;
+  font-weight:650!important;white-space:nowrap;
+}
+html:root[data-theme="light"] body.hskrc-people-directory #submitPersonPanel{
+  margin-block:28px 4px!important;border:1px solid var(--directory-line)!important;
+  border-radius:4px!important;background:#fffefa!important;box-shadow:none!important;scroll-margin-top:190px;
+}
+html:root[data-theme="light"] body.hskrc-people-directory #submitPersonPanel>summary{
+  color:var(--directory-green)!important;font-size:16px!important;font-weight:650!important;
+  padding:18px 20px!important;
+}
+html:root[data-theme="light"] body.hskrc-people-directory #submitPersonPanel[open]>summary{border-bottom:1px solid var(--directory-line)}
+html:root[data-theme="light"] body.hskrc-people-directory #submitPersonPanel[open] .submit-person-intro{padding-top:16px}
+@media(max-width:1040px){
+  html:root[data-theme="light"] body.hskrc-people-directory #peopleFilters{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:480px){
+  html:root[data-theme="light"] body.hskrc-people-directory #peopleFilters{grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+  html:root[data-theme="light"] body.hskrc-people-directory #peopleFilters>.filter{min-height:62px!important;padding:12px 14px!important}
+  html:root[data-theme="light"] body.hskrc-people-directory #peopleSearchFilters{padding:14px!important}
+  html:root[data-theme="light"] body.hskrc-people-directory #peopleSearchFilters .directory-filters{grid-template-columns:minmax(0,1fr)!important}
+  html:root[data-theme="light"] body.hskrc-people-directory #submitPersonPanel{scroll-margin-top:115px}
+}
+@media(prefers-reduced-motion:reduce){
+  html:root[data-theme="light"] body.hskrc-people-directory #peopleFilters>.filter{transition:none!important}
+}
+</style>
 </head>
-<body class="hskrc-unified">
-<main class="page">
+<body class="hskrc-unified hskrc-people-directory">
+<main class="page" id="peopleDirectory">
   <section class="hero">
     <div class="eyebrow" data-en="Biography · Historical Figures · Collective Memory" data-fa="زندگی‌نامه · شخصیت‌های تاریخی · حافظه جمعی">Biography · Historical Figures · Collective Memory</div>
     <h1 data-en="People & Historical Figures" data-fa="شخصیت‌ها و چهره‌های تاریخی">People & Historical Figures</h1>
@@ -377,20 +493,21 @@ html[dir="rtl"] .collection-eyebrow{letter-spacing:0}
     </div>
   </section>
 
-  <section class="toolbar" aria-label="People filters">
+  <section class="toolbar" aria-labelledby="peopleCategoryTitle">
     <div class="category-heading">
-      <span data-en="Choose a category to see its profiles" data-fa="برای دیدن شخصیت‌ها، یک دسته را انتخاب کنید">Choose a category to see its profiles</span>
+      <h2 id="peopleCategoryTitle" data-en="Browse profiles by category" data-fa="مرور شخصیت‌ها بر اساس دسته‌بندی">Browse profiles by category</h2>
+      <a href="#submitPersonPanel" class="directory-suggest-link" id="peopleSuggestLink" data-en="Suggest a person" data-fa="پیشنهاد یک شخصیت">Suggest a person</a>
     </div>
-    <div class="filters" id="peopleFilters" role="group" aria-label="People categories">
-      <button class="filter" type="button" aria-pressed="false" aria-controls="peopleResults" data-filter="hujjats" data-en="01 · Hujjats" data-fa="۱ · حجت‌ها">01 · Hujjats</button>
-      <button class="filter" type="button" aria-pressed="false" aria-controls="peopleResults" data-filter="dais" data-en="02 · Da'is" data-fa="۲ · داعیان">02 · Da'is</button>
-      <button class="filter" type="button" aria-pressed="false" aria-controls="peopleResults" data-filter="scholars" data-en="03 · Scholars" data-fa="۳ · دانشمندان">03 · Scholars</button>
-      <button class="filter" type="button" aria-pressed="false" aria-controls="peopleResults" data-filter="poets" data-en="04 · Poets" data-fa="۴ · شاعران">04 · Poets</button>
-      <button class="filter" type="button" aria-pressed="false" aria-controls="peopleResults" data-filter="fighters" data-en="05 · Resistance Figures" data-fa="۵ · مبارزین">05 · Resistance Figures</button>
-      <button class="filter" type="button" aria-pressed="false" aria-controls="peopleResults" data-filter="ismaili-firqah-80" data-en="06 · Firqah 80 Fighters & Martyrs" data-fa="۶ · مبارزین و شهدای فرقهٔ هشتاد">06 · Firqah 80 Fighters & Martyrs</button>
-      <button class="filter" type="button" aria-pressed="false" aria-controls="peopleResults" data-filter="yakawlang-ismaili-martyrs" data-en="07 · Ismaili Martyrs of Yakawlang" data-fa="۷ · شهدای اسماعیلی یکاولنگ">07 · Ismaili Martyrs of Yakawlang</button>
-      <button class="filter" type="button" aria-pressed="false" aria-controls="peopleResults" data-filter="imams" data-en="08 · Nizari Imams" data-fa="۸ · امامان نزاری">08 · Nizari Imams</button>
-      <button class="filter" type="button" aria-pressed="false" aria-controls="peopleResults" data-filter="other" data-en="09 · Other profiles" data-fa="۹ · دیگر شخصیت‌ها">09 · Other profiles</button>
+    <div class="filters" id="peopleFilters" role="group" aria-labelledby="peopleCategoryTitle">
+      <button class="filter" type="button" aria-pressed="false" aria-controls="peopleSearchFilters peopleResults" data-filter="hujjats" data-en="Hujjats" data-fa="حجت‌ها">Hujjats</button>
+      <button class="filter" type="button" aria-pressed="false" aria-controls="peopleSearchFilters peopleResults" data-filter="dais" data-en="Da'is" data-fa="داعیان">Da'is</button>
+      <button class="filter" type="button" aria-pressed="false" aria-controls="peopleSearchFilters peopleResults" data-filter="scholars" data-en="Scholars" data-fa="دانشمندان">Scholars</button>
+      <button class="filter" type="button" aria-pressed="false" aria-controls="peopleSearchFilters peopleResults" data-filter="poets" data-en="Poets" data-fa="شاعران">Poets</button>
+      <button class="filter" type="button" aria-pressed="false" aria-controls="peopleSearchFilters peopleResults" data-filter="fighters" data-en="Resistance Figures" data-fa="مبارزین">Resistance Figures</button>
+      <button class="filter" type="button" aria-pressed="false" aria-controls="peopleSearchFilters peopleResults" data-filter="ismaili-firqah-80" data-en="Firqah 80 Fighters & Martyrs" data-fa="مبارزین و شهدای فرقهٔ هشتاد">Firqah 80 Fighters & Martyrs</button>
+      <button class="filter" type="button" aria-pressed="false" aria-controls="peopleSearchFilters peopleResults" data-filter="yakawlang-ismaili-martyrs" data-en="Ismaili Martyrs of Yakawlang" data-fa="شهدای اسماعیلی یکاولنگ">Ismaili Martyrs of Yakawlang</button>
+      <button class="filter" type="button" aria-pressed="false" aria-controls="peopleSearchFilters peopleResults" data-filter="imams" data-en="Nizari Imams" data-fa="امامان نزاری">Nizari Imams</button>
+      <button class="filter" type="button" aria-pressed="false" aria-controls="peopleSearchFilters peopleResults" data-filter="other" data-en="Other profiles" data-fa="دیگر شخصیت‌ها">Other profiles</button>
     </div>
     <div id="peopleSearchFilters" hidden>
     <div class="search-wrap">
@@ -424,124 +541,13 @@ html[dir="rtl"] .collection-eyebrow{letter-spacing:0}
     </div>
   </section>
 
-  <details class="submit-person" id="submitPersonPanel">
-    <summary data-en="Submit or suggest a person" data-fa="معرفی یا پیشنهاد یک شخصیت">Submit or suggest a person</summary>
-    <div class="submit-person-intro"
-      data-en="You can suggest a historical or contemporary person, including yourself. Submissions are not published automatically; HSKRC reviews sources and editorial suitability first."
-      data-fa="می‌توانید یک شخصیت تاریخی یا معاصر، حتی خودتان، را پیشنهاد کنید. مطالب به‌صورت خودکار نشر نمی‌شوند؛ HSKRC ابتدا منابع و مناسب‌بودن آن را بررسی می‌کند.">
-      You can suggest a historical or contemporary person, including yourself. Submissions are not published automatically; HSKRC reviews sources and editorial suitability first.
-    </div>
 
-    <form class="person-form" id="personSubmissionForm" novalidate>
-      <div class="hp-field" aria-hidden="true">
-        <label>Website <input type="text" id="personWebsiteTrap" autocomplete="off" tabindex="-1"></label>
-      </div>
-
-      <div class="form-field">
-        <label for="personFullName" data-en="Full name *" data-fa="نام کامل *">Full name *</label>
-        <input id="personFullName" name="full_name" maxlength="160" required>
-      </div>
-
-      <div class="form-field">
-        <label for="personCategory" data-en="Category *" data-fa="دسته‌بندی *">Category *</label>
-        <select id="personCategory" name="category" required>
-          <option value="" data-en="Choose a category" data-fa="یک دسته را انتخاب کنید">Choose a category</option>
-          <option value="hujjats" data-en="Hujjats" data-fa="حجت‌ها">Hujjats</option>
-          <option value="dais" data-en="Da'is" data-fa="داعیان">Da'is</option>
-          <option value="scholars" data-en="Scholars" data-fa="دانشمندان">Scholars</option>
-          <option value="poets" data-en="Poets" data-fa="شاعران">Poets</option>
-          <option value="fighters" data-en="Resistance figures" data-fa="چهره‌های مقاومت">Resistance figures</option>
-          <option value="ismaili-firqah-80" data-en="Firqah 80 fighters &amp; martyrs" data-fa="مبارزین و شهدای فرقهٔ هشتاد">Firqah 80 fighters &amp; martyrs</option>
-          <option value="yakawlang-ismaili-martyrs" data-en="Ismaili martyrs of Yakawlang" data-fa="شهدای اسماعیلی یکاولنگ">Ismaili martyrs of Yakawlang</option>
-          <option value="imams" data-en="Nizari Imams" data-fa="امامان نزاری">Nizari Imams</option>
-          <option value="other" data-en="Other profiles" data-fa="دیگر شخصیت‌ها">Other profiles</option>
-        </select>
-      </div>
-
-      <div class="form-field">
-        <label for="personDates" data-en="Birth–death / active years" data-fa="تولد–وفات / سال‌های فعالیت">Birth–death / active years</label>
-        <input id="personDates" name="life_dates" maxlength="120" placeholder="e.g. 1950–2010">
-      </div>
-
-      <div class="form-field"><label for="personCountry" data-en="Country *" data-fa="کشور *">Country *</label><input id="personCountry" name="country" maxlength="100" autocomplete="country-name" required list="countryOptions"><datalist id="countryOptions"><option>Afghanistan</option><option>Australia</option><option>Canada</option><option>India</option><option>Pakistan</option><option>Syria</option><option>Tajikistan</option><option>Tanzania</option><option>United Kingdom</option><option>United States</option></datalist></div>
-      <div class="form-field"><label for="personRegion" data-en="Region / city" data-fa="منطقه / شهر">Region / city</label><input id="personRegion" name="region" maxlength="160"></div>
-      <div class="form-field"><label for="personAffiliation" data-en="Community or institution" data-fa="جامعه یا نهاد">Community or institution</label><input id="personAffiliation" name="affiliation" maxlength="180"></div>
-      <div class="form-field"><label for="personAliases" data-en="Other names / spellings" data-fa="نام‌ها و املای دیگر">Other names / spellings</label><input id="personAliases" name="alternate_names" maxlength="500"></div>
-      <fieldset class="form-field full service-area-field"><legend data-en="Areas of service (choose all that apply)" data-fa="حوزه‌های خدمت (همه موارد مناسب را انتخاب کنید)">Areas of service (choose all that apply)</legend><div class="service-area-options">
-      <label><input type="checkbox" name="service_areas" value="education"><span data-en="Education" data-fa="آموزش">Education</span></label>
-      <label><input type="checkbox" name="service_areas" value="scholarship"><span data-en="Scholarship &amp; research" data-fa="دانش و پژوهش">Scholarship &amp; research</span></label>
-      <label><input type="checkbox" name="service_areas" value="community-service"><span data-en="Community service" data-fa="خدمت اجتماعی">Community service</span></label>
-      <label><input type="checkbox" name="service_areas" value="leadership"><span data-en="Leadership" data-fa="رهبری">Leadership</span></label>
-      <label><input type="checkbox" name="service_areas" value="culture"><span data-en="Culture" data-fa="فرهنگ">Culture</span></label>
-      <label><input type="checkbox" name="service_areas" value="poetry"><span data-en="Poetry &amp; literature" data-fa="شعر و ادبیات">Poetry &amp; literature</span></label>
-      <label><input type="checkbox" name="service_areas" value="arts"><span data-en="Arts" data-fa="هنر">Arts</span></label>
-      <label><input type="checkbox" name="service_areas" value="humanitarian"><span data-en="Humanitarian work" data-fa="خدمات بشردوستانه">Humanitarian work</span></label>
-      <label><input type="checkbox" name="service_areas" value="women-leadership"><span data-en="Women’s leadership" data-fa="رهبری زنان">Women’s leadership</span></label>
-      <label><input type="checkbox" name="service_areas" value="military-service"><span data-en="Military service" data-fa="خدمت نظامی">Military service</span></label>
-      <label><input type="checkbox" name="service_areas" value="imamat"><span data-en="Imamat" data-fa="امامت">Imamat</span></label>
-      <label><input type="checkbox" name="service_areas" value="memorial"><span data-en="Memorial documentation" data-fa="ثبت یادبود و خاطره">Memorial documentation</span></label>
-      <label><input type="checkbox" name="service_areas" value="other"><span data-en="Other" data-fa="دیگر">Other</span></label>
-    </div></fieldset>
-
-      <div class="form-field full">
-        <label for="personBio" data-en="Short biography *" data-fa="زندگی‌نامه کوتاه *">Short biography *</label>
-        <textarea id="personBio" name="short_bio" maxlength="5000" required
-          data-placeholder-en="Tell us who this person is and the main facts of their life."
-          data-placeholder-fa="بنویسید این شخص کیست و مهم‌ترین معلومات زندگی او چیست."></textarea>
-      </div>
-
-      <div class="form-field full">
-        <label for="personWhy" data-en="Why should HSKRC include this person?" data-fa="چرا HSKRC باید این شخص را اضافه کند؟">Why should HSKRC include this person?</label>
-        <textarea id="personWhy" name="why_notable" maxlength="3000"></textarea>
-      </div>
-
-      <div class="form-field full">
-        <label for="personSources" data-en="Sources / links *" data-fa="منابع / لینک‌ها *">Sources / links *</label>
-        <textarea id="personSources" name="sources" maxlength="6000" required
-          data-placeholder-en="Add reliable books, articles, archives or web links. One source per line is helpful."
-          data-placeholder-fa="کتاب‌ها، مقالات، آرشیف‌ها یا لینک‌های معتبر را اضافه کنید. بهتر است هر منبع در یک خط باشد."></textarea>
-      </div>
-
-      <div class="form-check">
-        <input id="personIsSelf" type="checkbox">
-        <label for="personIsSelf" data-en="I am submitting myself as this person." data-fa="من خودم همین شخص هستم و پروفایل خود را پیشنهاد می‌کنم.">I am submitting myself as this person.</label>
-      </div>
-
-      <div class="form-field">
-        <label for="personSubmitterName" data-en="Your name" data-fa="نام شما">Your name</label>
-        <input id="personSubmitterName" maxlength="160">
-      </div>
-
-      <div class="form-field">
-        <label for="personSubmitterEmail" data-en="Your email (optional)" data-fa="ایمیل شما (اختیاری)">Your email (optional)</label>
-        <input id="personSubmitterEmail" type="email" maxlength="254">
-      </div>
-
-      <div class="form-field full" id="relationshipField">
-        <label for="personRelationship" data-en="Your relationship to this person" data-fa="رابطه شما با این شخص">Your relationship to this person</label>
-        <input id="personRelationship" maxlength="160" data-placeholder-en="e.g. family member, researcher, community member" data-placeholder-fa="مثلاً عضو خانواده، پژوهشگر، عضو جامعه">
-      </div>
-
-      <div class="form-check">
-        <input id="personAccuracy" type="checkbox" required>
-        <label for="personAccuracy"
-          data-en="I confirm that I have provided this information in good faith and understand that HSKRC will verify it before publication."
-          data-fa="تأیید می‌کنم که این معلومات را با حسن نیت ارائه کرده‌ام و می‌دانم HSKRC پیش از نشر آن را بررسی می‌کند.">
-          I confirm that I have provided this information in good faith and understand that HSKRC will verify it before publication.
-        </label>
-      </div>
-
-      <div class="form-actions">
-        <button class="submit-btn" id="personSubmitBtn" type="submit" data-en="Send for review" data-fa="ارسال برای بررسی">Send for review</button>
-        <span class="form-status" id="personFormStatus" aria-live="polite"></span>
-      </div>
-    </form>
-  </details>
 
   <div id="peopleResults" hidden>
   <div class="meta">
+    <h2 id="peopleSelectedCategory"></h2>
     <span id="peopleCount" role="status" aria-live="polite" aria-atomic="true"></span>
-    <span data-en="Profiles may appear in multiple relevant categories. Biographies follow a neutral, source-based approach." data-fa="هر پروفایل می‌تواند در چند دسته مرتبط ظاهر شود. زندگی‌نامه‌ها با رویکرد بی‌طرفانه و مبتنی بر منابع نوشته می‌شوند.">Profiles are written with source-based, neutral historical framing.</span>
+    <span class="directory-result-note" data-en="Profiles may appear in multiple relevant categories. Biographies follow a neutral, source-based approach." data-fa="هر پروفایل می‌تواند در چند دسته مرتبط ظاهر شود. زندگی‌نامه‌ها با رویکرد بی‌طرفانه و مبتنی بر منابع نوشته می‌شوند.">Profiles are written with source-based, neutral historical framing.</span>
   </div>
 
 
@@ -1193,6 +1199,120 @@ html[dir="rtl"] .collection-eyebrow{letter-spacing:0}
 
   </div>
 
+  <details class="submit-person" id="submitPersonPanel">
+    <summary data-en="Submit or suggest a person" data-fa="معرفی یا پیشنهاد یک شخصیت">Submit or suggest a person</summary>
+    <div class="submit-person-intro"
+      data-en="You can suggest a historical or contemporary person, including yourself. Submissions are not published automatically; HSKRC reviews sources and editorial suitability first."
+      data-fa="می‌توانید یک شخصیت تاریخی یا معاصر، حتی خودتان، را پیشنهاد کنید. مطالب به‌صورت خودکار نشر نمی‌شوند؛ HSKRC ابتدا منابع و مناسب‌بودن آن را بررسی می‌کند.">
+      You can suggest a historical or contemporary person, including yourself. Submissions are not published automatically; HSKRC reviews sources and editorial suitability first.
+    </div>
+
+    <form class="person-form" id="personSubmissionForm" novalidate>
+      <div class="hp-field" aria-hidden="true">
+        <label>Website <input type="text" id="personWebsiteTrap" autocomplete="off" tabindex="-1"></label>
+      </div>
+
+      <div class="form-field">
+        <label for="personFullName" data-en="Full name *" data-fa="نام کامل *">Full name *</label>
+        <input id="personFullName" name="full_name" maxlength="160" required>
+      </div>
+
+      <div class="form-field">
+        <label for="personCategory" data-en="Category *" data-fa="دسته‌بندی *">Category *</label>
+        <select id="personCategory" name="category" required>
+          <option value="" data-en="Choose a category" data-fa="یک دسته را انتخاب کنید">Choose a category</option>
+          <option value="hujjats" data-en="Hujjats" data-fa="حجت‌ها">Hujjats</option>
+          <option value="dais" data-en="Da'is" data-fa="داعیان">Da'is</option>
+          <option value="scholars" data-en="Scholars" data-fa="دانشمندان">Scholars</option>
+          <option value="poets" data-en="Poets" data-fa="شاعران">Poets</option>
+          <option value="fighters" data-en="Resistance figures" data-fa="چهره‌های مقاومت">Resistance figures</option>
+          <option value="ismaili-firqah-80" data-en="Firqah 80 fighters &amp; martyrs" data-fa="مبارزین و شهدای فرقهٔ هشتاد">Firqah 80 fighters &amp; martyrs</option>
+          <option value="yakawlang-ismaili-martyrs" data-en="Ismaili martyrs of Yakawlang" data-fa="شهدای اسماعیلی یکاولنگ">Ismaili martyrs of Yakawlang</option>
+          <option value="imams" data-en="Nizari Imams" data-fa="امامان نزاری">Nizari Imams</option>
+          <option value="other" data-en="Other profiles" data-fa="دیگر شخصیت‌ها">Other profiles</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for="personDates" data-en="Birth–death / active years" data-fa="تولد–وفات / سال‌های فعالیت">Birth–death / active years</label>
+        <input id="personDates" name="life_dates" maxlength="120" placeholder="e.g. 1950–2010">
+      </div>
+
+      <div class="form-field"><label for="personCountry" data-en="Country *" data-fa="کشور *">Country *</label><input id="personCountry" name="country" maxlength="100" autocomplete="country-name" required list="countryOptions"><datalist id="countryOptions"><option>Afghanistan</option><option>Australia</option><option>Canada</option><option>India</option><option>Pakistan</option><option>Syria</option><option>Tajikistan</option><option>Tanzania</option><option>United Kingdom</option><option>United States</option></datalist></div>
+      <div class="form-field"><label for="personRegion" data-en="Region / city" data-fa="منطقه / شهر">Region / city</label><input id="personRegion" name="region" maxlength="160"></div>
+      <div class="form-field"><label for="personAffiliation" data-en="Community or institution" data-fa="جامعه یا نهاد">Community or institution</label><input id="personAffiliation" name="affiliation" maxlength="180"></div>
+      <div class="form-field"><label for="personAliases" data-en="Other names / spellings" data-fa="نام‌ها و املای دیگر">Other names / spellings</label><input id="personAliases" name="alternate_names" maxlength="500"></div>
+      <fieldset class="form-field full service-area-field"><legend data-en="Areas of service (choose all that apply)" data-fa="حوزه‌های خدمت (همه موارد مناسب را انتخاب کنید)">Areas of service (choose all that apply)</legend><div class="service-area-options">
+      <label><input type="checkbox" name="service_areas" value="education"><span data-en="Education" data-fa="آموزش">Education</span></label>
+      <label><input type="checkbox" name="service_areas" value="scholarship"><span data-en="Scholarship &amp; research" data-fa="دانش و پژوهش">Scholarship &amp; research</span></label>
+      <label><input type="checkbox" name="service_areas" value="community-service"><span data-en="Community service" data-fa="خدمت اجتماعی">Community service</span></label>
+      <label><input type="checkbox" name="service_areas" value="leadership"><span data-en="Leadership" data-fa="رهبری">Leadership</span></label>
+      <label><input type="checkbox" name="service_areas" value="culture"><span data-en="Culture" data-fa="فرهنگ">Culture</span></label>
+      <label><input type="checkbox" name="service_areas" value="poetry"><span data-en="Poetry &amp; literature" data-fa="شعر و ادبیات">Poetry &amp; literature</span></label>
+      <label><input type="checkbox" name="service_areas" value="arts"><span data-en="Arts" data-fa="هنر">Arts</span></label>
+      <label><input type="checkbox" name="service_areas" value="humanitarian"><span data-en="Humanitarian work" data-fa="خدمات بشردوستانه">Humanitarian work</span></label>
+      <label><input type="checkbox" name="service_areas" value="women-leadership"><span data-en="Women’s leadership" data-fa="رهبری زنان">Women’s leadership</span></label>
+      <label><input type="checkbox" name="service_areas" value="military-service"><span data-en="Military service" data-fa="خدمت نظامی">Military service</span></label>
+      <label><input type="checkbox" name="service_areas" value="imamat"><span data-en="Imamat" data-fa="امامت">Imamat</span></label>
+      <label><input type="checkbox" name="service_areas" value="memorial"><span data-en="Memorial documentation" data-fa="ثبت یادبود و خاطره">Memorial documentation</span></label>
+      <label><input type="checkbox" name="service_areas" value="other"><span data-en="Other" data-fa="دیگر">Other</span></label>
+    </div></fieldset>
+
+      <div class="form-field full">
+        <label for="personBio" data-en="Short biography *" data-fa="زندگی‌نامه کوتاه *">Short biography *</label>
+        <textarea id="personBio" name="short_bio" maxlength="5000" required
+          data-placeholder-en="Tell us who this person is and the main facts of their life."
+          data-placeholder-fa="بنویسید این شخص کیست و مهم‌ترین معلومات زندگی او چیست."></textarea>
+      </div>
+
+      <div class="form-field full">
+        <label for="personWhy" data-en="Why should HSKRC include this person?" data-fa="چرا HSKRC باید این شخص را اضافه کند؟">Why should HSKRC include this person?</label>
+        <textarea id="personWhy" name="why_notable" maxlength="3000"></textarea>
+      </div>
+
+      <div class="form-field full">
+        <label for="personSources" data-en="Sources / links *" data-fa="منابع / لینک‌ها *">Sources / links *</label>
+        <textarea id="personSources" name="sources" maxlength="6000" required
+          data-placeholder-en="Add reliable books, articles, archives or web links. One source per line is helpful."
+          data-placeholder-fa="کتاب‌ها، مقالات، آرشیف‌ها یا لینک‌های معتبر را اضافه کنید. بهتر است هر منبع در یک خط باشد."></textarea>
+      </div>
+
+      <div class="form-check">
+        <input id="personIsSelf" type="checkbox">
+        <label for="personIsSelf" data-en="I am submitting myself as this person." data-fa="من خودم همین شخص هستم و پروفایل خود را پیشنهاد می‌کنم.">I am submitting myself as this person.</label>
+      </div>
+
+      <div class="form-field">
+        <label for="personSubmitterName" data-en="Your name" data-fa="نام شما">Your name</label>
+        <input id="personSubmitterName" maxlength="160">
+      </div>
+
+      <div class="form-field">
+        <label for="personSubmitterEmail" data-en="Your email (optional)" data-fa="ایمیل شما (اختیاری)">Your email (optional)</label>
+        <input id="personSubmitterEmail" type="email" maxlength="254">
+      </div>
+
+      <div class="form-field full" id="relationshipField">
+        <label for="personRelationship" data-en="Your relationship to this person" data-fa="رابطه شما با این شخص">Your relationship to this person</label>
+        <input id="personRelationship" maxlength="160" data-placeholder-en="e.g. family member, researcher, community member" data-placeholder-fa="مثلاً عضو خانواده، پژوهشگر، عضو جامعه">
+      </div>
+
+      <div class="form-check">
+        <input id="personAccuracy" type="checkbox" required>
+        <label for="personAccuracy"
+          data-en="I confirm that I have provided this information in good faith and understand that HSKRC will verify it before publication."
+          data-fa="تأیید می‌کنم که این معلومات را با حسن نیت ارائه کرده‌ام و می‌دانم HSKRC پیش از نشر آن را بررسی می‌کند.">
+          I confirm that I have provided this information in good faith and understand that HSKRC will verify it before publication.
+        </label>
+      </div>
+
+      <div class="form-actions">
+        <button class="submit-btn" id="personSubmitBtn" type="submit" data-en="Send for review" data-fa="ارسال برای بررسی">Send for review</button>
+        <span class="form-status" id="personFormStatus" aria-live="polite"></span>
+      </div>
+    </form>
+  </details>
+
   <div class="note"
        data-en="HSKRC will distinguish between documented affiliation, intellectual influence, family or network connections, military or political roles, and later historical claims. Profiles of commanders and generals will separate verified biography from allegations, propaganda and later legend, and will cite reliable sources."
        data-fa="HSKRC میان وابستگی مستند، تأثیر فکری، پیوند خانوادگی یا شبکه‌ای، نقش‌های نظامی یا سیاسی و ادعاهای تاریخی متأخر تفاوت قائل می‌شود. در پروفایل فرماندهان و جنرالان، زندگی‌نامه مستند از اتهام‌ها، تبلیغات و روایت‌های افسانه‌ای جدا می‌شود و منابع معتبر ذکر خواهند شد.">
@@ -1211,6 +1331,7 @@ html[dir="rtl"] .collection-eyebrow{letter-spacing:0}
   const empty=document.getElementById("peopleEmpty");
   const reset=document.getElementById("peopleReset");
   const results=document.getElementById("peopleResults");
+  const selectedTitle=document.getElementById("peopleSelectedCategory");
   const searchFilters=document.getElementById("peopleSearchFilters");
   let active=null;
   const SERVICE_LABELS={
@@ -1278,6 +1399,8 @@ html[dir="rtl"] .collection-eyebrow{letter-spacing:0}
   function apply(){
     results.hidden=searchFilters.hidden=active===null;
     if(active===null)return;
+    const selected=buttons.find(btn=>btn.dataset.filter===active);
+    if(selectedTitle)selectedTitle.textContent=selected?.dataset[lang()]||"";
     const q=normalize(search?.value||"");
     let visible=0;
     cards.forEach(card=>{
@@ -1312,9 +1435,19 @@ html[dir="rtl"] .collection-eyebrow{letter-spacing:0}
   }
 
   buttons.forEach(btn=>btn.addEventListener("click",()=>{
-    setActive(btn.dataset.filter===active?null:btn.dataset.filter);
+    const next=btn.dataset.filter===active?null:btn.dataset.filter;
+    if(next!==active){
+      if(search)search.value="";
+      if(countryFilter)countryFilter.value="";
+      if(serviceFilter)serviceFilter.value="";
+    }
+    setActive(next);
     apply();
   }));
+  document.getElementById("peopleSuggestLink")?.addEventListener("click",()=>{
+    const panel=document.getElementById("submitPersonPanel");
+    if(panel)panel.open=true;
+  });
   search?.addEventListener("input",apply);
   search?.addEventListener("keydown",event=>{
     if(event.key==="Escape"&&search.value){
