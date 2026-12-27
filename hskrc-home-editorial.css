@@ -319,3 +319,97 @@ html[dir="rtl"][data-theme] body.hskrc-research-home #mainContent .hskrc-editori
 /* Preserve the whole photograph of small collection objects, irrespective of
    the edge-to-edge photo-card styling above. */
 html[data-theme] body.hskrc-research-home #mainContent :is(.hskrc-editorial-collection-grid>a,.hskrc-era-illustrated)>img.hskrc-editorial-img.hskrc-editorial-contain{object-fit:contain!important}
+
+
+/* Editorial media alignment: keep replaced elements inside their grid tracks,
+   preserve portrait artwork, and keep credits and calls to action in flow. */
+html[data-theme] body.hskrc-research-home #mainContent :is(.hskrc-editorial-split,.catalog-research,.hskrc-editorial-community)>*{
+  min-width:0!important;max-width:100%!important;box-sizing:border-box;
+}
+html[data-theme] body.hskrc-research-home #mainContent .catalog-research{
+  grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)!important;
+  gap:clamp(24px,3.2vw,48px)!important;align-items:center!important;
+}
+html[data-theme] body.hskrc-research-home #mainContent .catalog-research-image{
+  display:flex!important;flex-direction:column;align-items:stretch;justify-content:flex-start;
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  height:auto!important;min-height:0!important;aspect-ratio:auto!important;
+  overflow:hidden!important;background:var(--home-card)!important;
+  border:1px solid var(--home-line);box-sizing:border-box;
+}
+html[data-theme] body.hskrc-research-home #mainContent .catalog-research-image img{
+  position:static!important;inset:auto!important;display:block!important;
+  width:100%!important;max-width:100%!important;height:auto!important;min-height:0!important;
+  aspect-ratio:3 / 4!important;object-fit:cover!important;object-position:center!important;
+  margin:0!important;border:0!important;
+}
+/* The repository's tower SVG is square, with a 3:4 photograph centered
+   inside it. The 3:4 crop removes the transparent sides, not the photo. */
+html[data-theme] body.hskrc-research-home #mainContent .catalog-research-image>span{
+  position:static!important;inset:auto!important;display:block!important;
+  margin:0!important;padding:12px 15px!important;border-radius:0!important;
+  font:500 12px/1.6 system-ui,Tahoma,sans-serif!important;
+  background:var(--home-card)!important;color:var(--home-muted)!important;
+}
+html[data-theme] body.hskrc-research-home #mainContent .catalog-research-image>span span{
+  color:inherit!important;
+}
+html[data-theme] body.hskrc-research-home #mainContent .catalog-research-copy{
+  min-width:0!important;overflow-wrap:anywhere;
+}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-editorial-exhibition .hskrc-editorial-split{
+  grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);
+  gap:clamp(24px,3.2vw,48px);align-items:center;
+}
+/* The exhibition art is 880×1100. Give the whole original its own portrait
+   frame instead of putting it in a landscape box with side bars. */
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-editorial-exhibition .hskrc-photo-art .hskrc-editorial-img{
+  aspect-ratio:4 / 5!important;width:100%!important;height:auto!important;
+  object-fit:contain!important;background:var(--home-card)!important;
+}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-editorial-library>.hskrc-editorial-photo{
+  width:min(100%,960px);margin-inline:auto!important;
+}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-editorial-library>.hskrc-editorial-photo .hskrc-editorial-img{
+  aspect-ratio:1280 / 923!important;max-height:none!important;object-fit:contain!important;
+  background:var(--home-card)!important;
+}
+/* Retain the full museum objects without imposing a contrasting gray mat. */
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-editorial-photo.hskrc-photo-object .hskrc-editorial-img,
+html[data-theme] body.hskrc-research-home #mainContent img.hskrc-editorial-img.hskrc-editorial-contain{
+  background:var(--home-card)!important;object-fit:contain!important;
+}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-editorial-community .hskrc-editorial-photo{
+  min-width:0!important;justify-content:flex-start!important;background:#20392f!important;
+}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-editorial-community .hskrc-editorial-photo .hskrc-editorial-img{
+  flex:1 0 auto;min-height:0!important;aspect-ratio:4 / 3!important;
+  object-fit:cover!important;display:block!important;
+}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-editorial-community .hskrc-editorial-photo figcaption{
+  flex:0 0 auto;background:#20392f!important;color:#e6e0d2!important;
+}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-community-copy{
+  display:flex!important;flex-direction:column;align-items:flex-start;gap:16px;
+  justify-content:center;align-self:stretch!important;
+  overflow-wrap:anywhere;
+}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-community-copy :is(h2,p,.catalog-kicker){
+  margin:0!important;max-width:100%!important;
+}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-community-copy .catalog-solid-button{
+  display:inline-flex!important;align-items:center;justify-content:center;gap:8px;
+  box-sizing:border-box;max-width:100%;width:fit-content;line-height:1.5!important;
+  margin:4px 0 0!important;padding:12px 20px!important;white-space:normal!important;
+}
+html[data-theme] body.hskrc-research-home #mainContent :is(.catalog-section,.catalog-community)[id]{
+  scroll-margin-top:clamp(126px,14vw,190px);
+}
+@media(max-width:800px){
+  html[data-theme] body.hskrc-research-home #mainContent :is(.catalog-research,.hskrc-editorial-exhibition .hskrc-editorial-split){
+    grid-template-columns:minmax(0,1fr)!important;gap:24px!important;
+  }
+  html[data-theme] body.hskrc-research-home #mainContent :is(.catalog-research-image,.hskrc-editorial-exhibition .hskrc-photo-art){
+    width:min(100%,520px)!important;margin-inline:auto!important;
+  }
+}
