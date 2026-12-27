@@ -99,3 +99,87 @@ html[data-theme] body.hskrc-research-home #mainContent :is(a,button,input):focus
  html[data-theme] body.hskrc-research-home #mainContent .catalog-community{padding:24px!important}
 }
 @media(prefers-reduced-motion:reduce){html[data-theme] body.hskrc-research-home #mainContent .research-pillars>a{transition:none!important;transform:none!important}}
+
+/* A distinct, image-led HSKRC homepage: forest, ivory, warm brass and editorial typography.
+   Original content and media, manual feature controls, no automatic motion. */
+html[data-theme] body.hskrc-research-home{
+  --home-bg:#fdfcf8;--home-card:#fffefa;--home-ink:#203a33;--home-muted:#53675e;
+  --home-line:#d4ddd4;--home-accent:#245a49;--home-soft:#edf2eb;--home-gold:#d7b16b;
+  background:var(--home-bg)!important;
+}
+html[data-theme="dark"] body.hskrc-research-home{
+  --home-bg:#14221d;--home-card:#1c3028;--home-ink:#f4f1e6;--home-muted:#c6d3c8;
+  --home-line:#436055;--home-accent:#c3e3cd;--home-soft:#213a30;
+}
+html[data-theme] body.hskrc-research-home #mainContent{background:var(--home-bg)!important;max-width:none!important;padding:0!important;margin:0!important}
+.hskrc-institution-hero{
+  display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);width:min(1440px,calc(100% - 72px));
+  margin:32px auto 0;gap:0;align-items:stretch;border:1px solid var(--home-line);border-top:4px solid #b89558;
+  background:var(--home-soft);isolation:isolate;
+}
+.hskrc-feature-gallery{position:relative;min-width:0;background:#17382f;color:#fffdf6;display:flex;flex-direction:column}
+.hskrc-feature-slide{margin:0!important;display:flex;flex-direction:column;flex:1;min-height:0;min-width:0;position:relative}
+.hskrc-feature-slide[hidden],.hskrc-feature-controls[hidden]{display:none!important}
+.hskrc-feature-slide>a{display:block;flex:1;min-height:275px;position:relative;overflow:hidden;background:#20392f}
+.hskrc-feature-slide img{width:100%!important;height:100%!important;min-height:275px;position:absolute;inset:0;display:block;object-fit:cover;object-position:center;filter:none!important;border:0!important;border-radius:0!important}
+.hskrc-feature-object img{object-fit:contain;background:#e5e0d5}
+.hskrc-feature-slide figcaption{padding:20px 25px 24px;margin:0;min-height:182px;display:flex;flex-direction:column;align-items:flex-start;gap:7px;background:#17382f}
+.hskrc-feature-kind{font:750 11px/1.4 system-ui,Tahoma,sans-serif!important;text-transform:uppercase;letter-spacing:.09em;color:#e4c58c}
+.hskrc-feature-slide figcaption h2{margin:0!important;color:#fffdf6!important;-webkit-text-fill-color:#fffdf6!important;font:500 clamp(23px,2.1vw,32px)/1.2 Georgia,"Times New Roman",serif!important}
+.hskrc-feature-slide figcaption p{color:#e1ece2!important;line-height:1.6!important;font-size:14px!important;margin:0!important}
+.hskrc-feature-slide figcaption a{font-size:13px!important;line-height:1.65!important;font-weight:650;color:#ead39c!important;text-decoration:underline;text-underline-offset:4px}
+.hskrc-feature-controls{display:flex;align-items:center;align-self:flex-end;gap:10px;padding:8px 17px 10px;color:#fffdf6;background:#102b24;border-top:1px solid #ffffff20;width:100%;justify-content:flex-end}
+.hskrc-feature-controls button{width:44px;height:44px;display:grid;place-items:center;border:1px solid #c2d1c080;background:transparent;color:#fffdf6;font-size:21px;border-radius:0;cursor:pointer;line-height:1}
+.hskrc-feature-controls button:hover{background:#315c4d}
+.hskrc-feature-position{font:600 13px/1.5 system-ui,Tahoma,sans-serif;color:#fffdf6;padding-inline:6px}
+.hskrc-institution-welcome{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:20px;padding:clamp(32px,5vw,76px);min-width:0;min-height:520px}
+.hskrc-institution-eyebrow{font:750 11px/1.7 system-ui,Tahoma,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--home-accent);border-inline-start:3px solid #b89558;padding-inline-start:13px}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-institution-welcome #catalogHeroTitle{
+  margin:0!important;color:var(--home-ink)!important;-webkit-text-fill-color:var(--home-ink)!important;
+  font:500 clamp(38px,4.9vw,67px)/1.08 Georgia,"Times New Roman",serif!important;letter-spacing:-.038em!important;
+}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-institution-welcome #catalogHeroTitle span{color:var(--home-ink)!important;-webkit-text-fill-color:var(--home-ink)!important}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-institution-welcome .catalog-hero-description{
+  color:var(--home-muted)!important;-webkit-text-fill-color:var(--home-muted)!important;font:400 clamp(17px,1.45vw,21px)/1.75 system-ui,Tahoma,sans-serif!important;margin:0!important;
+}
+.hskrc-institution-primary{display:inline-flex;align-items:center;gap:20px;padding:14px 20px;min-height:52px;background:#17493c;color:#fffdf6!important;border:0!important;text-decoration:none!important;font-weight:700;font-size:15px;line-height:1.4}
+.hskrc-institution-primary:hover{background:#28634f}
+.hskrc-institution-more{font-weight:700;font-size:15px;color:var(--home-accent)!important;text-decoration:none!important;border-bottom:2px solid #b89558;padding-block:0 5px;display:inline-block;width:fit-content;line-height:1.55}
+.hskrc-institution-intro{display:grid;grid-template-columns:minmax(0,.65fr) minmax(0,1.8fr);gap:30px;align-items:start;padding-block:62px 48px!important;border-bottom:1px solid var(--home-line)}
+.hskrc-institution-intro h2,.hskrc-institution-discovery h2{font:500 clamp(28px,3vw,41px)/1.25 Georgia,"Times New Roman",serif!important;color:var(--home-ink)!important;margin:0!important}
+.hskrc-institution-intro p{font:400 clamp(18px,1.7vw,23px)/1.8 system-ui,Tahoma,sans-serif!important;color:var(--home-ink)!important;margin:0 0 20px!important;max-width:900px}
+.hskrc-institution-discovery{padding:28px 34px!important;margin:32px auto 36px!important;background:var(--home-soft);border-inline-start:4px solid #b89558;scroll-margin-top:180px}
+.hskrc-institution-discovery h2{font-size:clamp(25px,2.5vw,33px)!important;margin-bottom:18px!important}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-institution-discovery .catalog-search{max-width:850px!important;width:100%!important;margin:0!important;min-height:58px!important;background:var(--home-card)!important;border:1px solid var(--home-line)!important;border-radius:0!important;box-shadow:none!important}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-institution-discovery .catalog-search input{color:var(--home-ink)!important;background:var(--home-card)!important}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-institution-discovery .catalog-search input::placeholder{color:var(--home-muted)!important}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-institution-discovery .catalog-search button{background:#17493c!important;color:#fffdf6!important;border-radius:0!important;min-height:44px!important}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-institution-discovery .catalog-popular{display:flex!important;flex-wrap:wrap!important;gap:10px 16px!important;color:var(--home-muted)!important;margin:16px 0 0!important}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-institution-discovery .catalog-popular a{color:var(--home-accent)!important;background:transparent!important;border:0!important;border-bottom:1px solid #b89558!important;border-radius:0!important;padding:4px 0!important;min-height:28px!important;font-size:13px!important}
+html[data-theme] body.hskrc-research-home #mainContent .catalog-wrap{width:min(1320px,calc(100% - 72px))!important}
+html[data-theme] body.hskrc-research-home #mainContent .catalog-section{padding-block:46px!important}
+html[data-theme] body.hskrc-research-home #mainContent .catalog-section-heading h2{
+  font:500 clamp(28px,3.2vw,43px)/1.3 Georgia,"Times New Roman",serif!important;color:var(--home-ink)!important;
+}
+html[data-theme] body.hskrc-research-home #mainContent :is(.research-entry-card,.catalog-subject,.catalog-record,.research-pillars>a,.home-guide,.hskrc-workspace-home,.catalog-community,.home-end){border-radius:2px!important;box-shadow:none!important}
+html[data-theme] body.hskrc-research-home #mainContent .research-pillars>a{border-top:3px solid #b89558!important;border-inline-start:1px solid var(--home-line)!important}
+html[data-theme] body.hskrc-research-home #mainContent .catalog-text-link{border-bottom:1px solid #b89558;text-underline-offset:4px}
+html[data-theme] body.hskrc-research-home #mainContent .catalog-section-heading .catalog-kicker{letter-spacing:.07em!important}
+html[dir="rtl"][data-theme] body.hskrc-research-home #mainContent :is(.hskrc-institution-welcome #catalogHeroTitle,.hskrc-institution-intro h2,.hskrc-institution-discovery h2,.hskrc-feature-slide figcaption h2,.catalog-section-heading h2){font-family:Tahoma,Arial,sans-serif!important;letter-spacing:0!important;line-height:1.5!important}
+html[dir="rtl"] .hskrc-institution-eyebrow,html[dir="rtl"] .hskrc-feature-kind{letter-spacing:0}
+@media(max-width:1000px){
+  .hskrc-institution-hero{width:calc(100% - 36px);grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .hskrc-institution-welcome{padding:36px;min-height:470px;gap:16px}
+  html[data-theme] body.hskrc-research-home #mainContent .catalog-wrap{width:calc(100% - 36px)!important}
+}
+@media(max-width:700px){
+  .hskrc-institution-hero{width:calc(100% - 28px);grid-template-columns:1fr;margin-top:18px}
+  .hskrc-institution-welcome{grid-row:1;min-height:0;padding:32px 22px;gap:16px}
+  .hskrc-feature-slide>a,.hskrc-feature-slide img{min-height:230px}
+  .hskrc-feature-slide figcaption{padding:18px;min-height:0}
+  .hskrc-institution-intro{grid-template-columns:1fr;gap:16px;padding-block:36px!important}
+  .hskrc-institution-discovery{padding:22px 16px!important;scroll-margin-top:145px}
+  html[data-theme] body.hskrc-research-home #mainContent .catalog-wrap{width:calc(100% - 28px)!important}
+  html[data-theme] body.hskrc-research-home #mainContent .catalog-section{padding-block:30px!important}
+  html[data-theme] body.hskrc-research-home #mainContent .hskrc-institution-welcome #catalogHeroTitle{font-size:clamp(35px,9vw,51px)!important}
+}
