@@ -186,6 +186,41 @@
     ]}
   ];
 
+  // Long dropdowns use labelled, thematic columns rather than one long list.
+  // The existing NAV_GROUPS remain the source of truth for every destination.
+  const NAV_SECTIONS = {
+    collections:[
+      {en:"Library & archives",fa:"کتابخانه و آرشیف",keys:["library","archives","av","media","museum","heritage","afghanistan"]},
+      {en:"History & people",fa:"تاریخ و شخصیت‌ها",keys:["entries","people","women","men","imams","knowledge","fatimids"]}
+    ],
+    research:[
+      {en:"Research tools",fa:"ابزارهای پژوهش",keys:["desk","explorer","sources","researchers"]},
+      {en:"Publications & review",fa:"انتشارات و داوری",keys:["articles","review","academic","management"]}
+    ],
+    about:[
+      {en:"The centre",fa:"درباره مرکز",keys:["about","founder","impact","sustainability"]},
+      {en:"Governance & reports",fa:"نشر و گزارش‌دهی",keys:["board","finance","standards","transparency"]}
+    ]
+  };
+
+  function renderNavPanel(group, language){
+    const linkMarkup=([key,href,en,fa])=>navLink(key,href,language==="fa"?fa:en);
+    const sections=NAV_SECTIONS[group.key];
+    if(!sections) return `<div class="hskrc-nav-panel">${group.links.map(linkMarkup).join("")}</div>`;
+    const byKey=new Map(group.links.map(link=>[link[0],link]));
+    const assigned=new Set(sections.flatMap(section=>section.keys));
+    const extras=group.links.filter(link=>!assigned.has(link[0]));
+    return `<div class="hskrc-nav-panel hskrc-nav-panel-wide">${sections.map((section,i)=>{
+      const id=`hskrc-nav-section-${group.key}-${i}`;
+      const links=section.keys.map(key=>byKey.get(key)).filter(Boolean);
+      if(i===sections.length-1) links.push(...extras);
+      return `<section class="hskrc-nav-section" aria-labelledby="${id}">
+        <p class="hskrc-nav-section-label" id="${id}" data-en="${section.en}" data-fa="${section.fa}">${section[language]}</p>
+        ${links.map(linkMarkup).join("")}
+      </section>`;
+    }).join("")}</div>`;
+  }
+
   function navLink(key, href, label){
     const active=activeSection()===key;
     return `<a ${active ? 'aria-current="page"' : ""} class="hskrc-global-navlink${active ? " is-active" : ""}" data-hskrc-key="${key}" href="${sitePath(href)}">${label}</a>`;
@@ -196,7 +231,7 @@
     const selected=group.links.some(([key])=>activeSection()===key);
     return `<details class="hskrc-nav-group${selected?" is-current":""}" data-nav-group="${group.key}" name="hskrc-navigation">
       <summary>${group[language]}</summary>
-      <div class="hskrc-nav-panel">${group.links.map(([key,href,en,fa])=>navLink(key,href,language==="fa"?fa:en)).join("")}</div>
+      ${renderNavPanel(group,language)}
     </details>`;
   }
 
@@ -307,6 +342,9 @@
       const details=document.querySelector(`#hskrcPrimaryNav [data-nav-group="${group.key}"]`);
       if(!details) return;
       details.querySelector("summary").textContent=group[language];
+      details.querySelectorAll(".hskrc-nav-section-label").forEach(label=>{
+        label.textContent=language==="fa"?label.dataset.fa:label.dataset.en;
+      });
       group.links.forEach(([key,href,en,fa])=>{
         const link=details.querySelector(`[data-hskrc-key="${key}"]`);
         if(link) link.textContent=language==="fa"?fa:en;
