@@ -15,12 +15,12 @@ def display_name(p):
 def location(p):return (f'page {p["page"]}, row {p["row"]}',f'صفحهٔ {number(p["page"])}, ردیف {number(p["row"])}') if p['page'] else (f'continuation image IMG_6273.jpeg, row {p["row"]}',f'تصویر ادامهٔ جدول IMG_6273.jpeg، ردیف {number(p["row"])}؛ شمارهٔ صفحه در تصویر دیده نمی‌شود')
 def page(filename,title,description,content,schema):
  text=f'''<!doctype html>
-<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="fa" dir="rtl" data-theme="light"><head><meta name="color-scheme" content="light"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)} | HSKRC</title><meta name="description" content="{esc(description)}"><meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://hskrc.org/{filename}"><link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="article"><meta property="og:title" content="{esc(title)} | HSKRC"><meta property="og:description" content="{esc(description)}"><meta property="og:url" content="https://hskrc.org/{filename}"><meta property="og:image" content="https://hskrc.org/hskrc-social-preview.png">
-<link rel="stylesheet" href="hskrc-global.css?v=20261025-unified6"><link rel="stylesheet" href="research-design.css?v=20261025-navcompact2"><link rel="stylesheet" href="memorial-profiles.css?v=20261025-1">
-<script defer src="hskrc-global.js?v=20261025-memorial1"></script>
+<link rel="stylesheet" href="hskrc-global.css?v=20261228-light-only"><link rel="stylesheet" href="research-design.css?v=20261025-navcompact2"><link rel="stylesheet" href="memorial-profiles.css?v=20261025-1">
+<script defer src="hskrc-global.js?v=20261228-light-only"></script>
 <script type="application/ld+json">{json.dumps(schema,ensure_ascii=False).replace('<', chr(92)+'u003c')}</script></head>
 <body class="hskrc-unified"><main class="memorial-page" id="memorialMain">{content}</main><script src="memorial-profiles.js?v=20261025-1"></script></body></html>'''
  (ROOT/filename).write_text(text+'\n')

@@ -6,12 +6,12 @@
     en:{
       archives:"Archives", museum:"Digital museum", heritage:"Map & timeline", community:"Research community", participation:"Contribute", entries:"Entries", home:"Home", knowledge:"Knowledge Base", fatimids:"Fatimid era", library:"Library", articles:"Articles",
       researchers:"Researchers", sources:"Sources", explorer:"Explorer", people:"People", women:"Women", men:"Men", imams:"Imams", about:"About", founder:"Founder & CEO",
-      impact:"Community Impact", sustainability:"Sustainability & Learning", involved:"Get Involved", support:"Support", contact:"Feedback", account:"Account", myAccount:"My Account", more:"More", lang:"فارسی", themeOn:"Dark", themeOff:"Light"
+      impact:"Community Impact", sustainability:"Sustainability & Learning", involved:"Get Involved", support:"Support", contact:"Feedback", account:"Account", myAccount:"My Account", more:"More", lang:"فارسی"
     },
     fa:{
       archives:"آرشیف", museum:"موزیم دیجیتال", heritage:"نقشه و خط زمانی", community:"جامعه پژوهشی", participation:"مشارکت عمومی", entries:"مدخل‌ها", home:"خانه", knowledge:"پایگاه دانش", fatimids:"فاطمیان", library:"کتابخانه", articles:"مقالات",
       researchers:"پژوهشگران", sources:"منابع", explorer:"کاوشگر", people:"شخصیت‌ها", women:"زنان", men:"مردان", imams:"امامان", about:"درباره", founder:"بنیان‌گذار و مدیرعامل",
-      impact:"تأثیر اجتماعی", sustainability:"پایداری و آموزش", involved:"مشارکت", support:"حمایت", contact:"بازخورد", account:"حساب کاربری", myAccount:"حساب من", more:"بیشتر", lang:"English", themeOn:"تاریک", themeOff:"روشن"
+      impact:"تأثیر اجتماعی", sustainability:"پایداری و آموزش", involved:"مشارکت", support:"حمایت", contact:"بازخورد", account:"حساب کاربری", myAccount:"حساب من", more:"بیشتر", lang:"English"
     }
   };
 
@@ -20,25 +20,16 @@
     getItem(key){ try { return window.localStorage.getItem(key); } catch (_) { return null; } },
     setItem(key,value){ try { window.localStorage.setItem(key,value); } catch (_) {} }
   };
+  // HSKRC uses a single light appearance. Replace old saved dark preferences.
   const THEME_KEY="hskrc_theme";
-
-  function currentTheme(){
-    const saved=storage.getItem(THEME_KEY);
-    return saved==="dark" ? "dark" : "light";
-  }
-
-  function applyTheme(next, persist=true){
-    const theme=next==="light" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme",theme);
-    document.documentElement.style.colorScheme=theme;
-    if(persist) storage.setItem(THEME_KEY,theme);
-
+  function enforceLightTheme(){
+    document.documentElement.setAttribute("data-theme","light");
+    document.documentElement.style.colorScheme="light";
+    if(storage.getItem(THEME_KEY)!=="light") storage.setItem(THEME_KEY,"light");
     const meta=document.querySelector('meta[name="theme-color"]');
-    if(meta) meta.setAttribute("content",theme==="light" ? "#ffffff" : "#111111");
+    if(meta) meta.setAttribute("content","#fdfcf8");
   }
-
-  // Light mode is the default HSKRC design; a saved dark preference is preserved.
-  applyTheme(currentTheme(),false);
+  enforceLightTheme();
 
   function storedSessionActive(){
     try{
@@ -268,10 +259,6 @@
           <a class="hskrc-utility-link" href="${sitePath("desk.html")}" data-en="Research desk" data-fa="میز پژوهش">${lang()==="fa"?"میز پژوهش":"Research desk"}</a>
           <a class="hskrc-utility-link" href="${sitePath("contact.html")}" data-en="Contact" data-fa="تماس">${lang()==="fa"?"تماس":"Contact"}</a>
           <a id="hskrcGlobalAccount" class="hskrc-global-account${activeSection()==="account"?" is-active":""}" href="${accountHref}">${accountText}</a>
-          <button id="hskrcGlobalTheme" class="hskrc-global-theme" type="button" aria-pressed="${currentTheme()==="dark"}">
-            <span class="hskrc-global-theme-icon" aria-hidden="true">${currentTheme()==="dark"?"☾":"☀"}</span>
-            <span id="hskrcGlobalThemeLabel">${currentTheme()==="dark"?L.themeOn:L.themeOff}</span>
-          </button>
           <button id="hskrcGlobalLang" class="hskrc-global-lang" type="button">${L.lang}</button>
         </div>
       </div>
@@ -380,31 +367,6 @@
     renderFooter();
     document.querySelector(".hskrc-global-footer").dir=lang()==="fa"?"rtl":"ltr";
     syncAccount();
-    syncThemeButton();
-  }
-
-  function syncThemeButton(){
-    const btn=document.getElementById("hskrcGlobalTheme");
-    const label=document.getElementById("hskrcGlobalThemeLabel");
-    if(!btn || !label) return;
-    const dark=currentTheme()==="dark";
-    const L=LABELS[lang()];
-    const icon=btn.querySelector(".hskrc-global-theme-icon");
-    label.textContent=dark ? L.themeOn : L.themeOff;
-    if(icon) icon.textContent=dark ? "☾" : "☀";
-    btn.setAttribute("aria-pressed",String(dark));
-    btn.setAttribute("aria-label",lang()==="fa" ? (dark ? "فعال‌کردن حالت روشن" : "فعال‌کردن حالت تاریک") : (dark ? "Turn dark mode off" : "Turn dark mode on"));
-  }
-
-  function bindTheme(){
-    const btn=document.getElementById("hskrcGlobalTheme");
-    if(!btn) return;
-    syncThemeButton();
-    btn.addEventListener("click",()=>{
-      const next=currentTheme()==="dark" ? "light" : "dark";
-      applyTheme(next,true);
-      syncThemeButton();
-    });
   }
 
   function bindLanguage(){
@@ -479,7 +441,6 @@
     renderFooter();
     syncGlobalLabels();
     bindLanguage();
-    bindTheme();
     const closeGroups=bindGroupedNavigation();
     const menuToggle=document.getElementById("hskrcMenuToggle");
     const primaryNav=document.getElementById("hskrcPrimaryNav");
@@ -505,10 +466,7 @@
         syncGlobalLabels();
         syncAccount();
       }
-      if(e.key===THEME_KEY){
-        applyTheme(currentTheme(),false);
-        syncThemeButton();
-      }
+      if(e.key===THEME_KEY) enforceLightTheme();
     });
   }
 

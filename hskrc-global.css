@@ -3243,3 +3243,7 @@ html:root[data-theme] body.hskrc-shared-ready > .hskrc-global-footer.hskrc-insti
 }
 @media(max-width:600px){html:root[data-theme] body.hskrc-shared-ready > .hskrc-global-footer.hskrc-institution-footer .hskrc-footer-links{grid-template-columns:1fr 1fr!important;gap:22px!important}}
 @media(max-width:390px){html:root[data-theme] body.hskrc-shared-ready > .hskrc-global-footer.hskrc-institution-footer .hskrc-footer-links{grid-template-columns:1fr!important}}
+
+/* HSKRC has one appearance: light. Hide legacy cached theme controls. */
+html{color-scheme:light!important}
+#hskrcGlobalTheme,.hskrc-global-theme{display:none!important}
