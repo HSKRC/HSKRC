@@ -254,30 +254,35 @@
     const accountText=loggedIn ? L.myAccount : L.account;
     const accountHref=loggedIn ? sitePath("account.html") : sitePath("auth.html");
     const header=document.createElement("header");
-    header.className="hskrc-global-header";
+    header.className="hskrc-global-header hskrc-institution-header";
     header.innerHTML=`
-      <div class="hskrc-global-shell">
+      <div class="hskrc-global-shell hskrc-masthead">
         <a class="hskrc-global-brand" href="${sitePath("index.html")}" aria-label="HSKRC Home">
-          <img class="hskrc-global-emblem" src="${sitePath("assets/hskrc-logo.svg")}" alt="" width="44" height="44">
+          <img class="hskrc-global-emblem" src="${sitePath("assets/hskrc-logo.svg")}" alt="" width="52" height="52">
           <span class="hskrc-global-brandcopy">
             <strong>HSKRC</strong>
-            <small>Knowledge & Research Centre</small>
+            <small data-en="Hassan Sabbah Knowledge &amp; Research Centre" data-fa="مرکز دانش و پژوهش حسن صباح">${lang()==="fa"?"مرکز دانش و پژوهش حسن صباح":"Hassan Sabbah Knowledge &amp; Research Centre"}</small>
           </span>
         </a>
-
-        <button class="hskrc-menu-toggle" id="hskrcMenuToggle" aria-expanded="false" aria-controls="hskrcPrimaryNav" type="button">${lang()==="fa"?"منو":"Menu"} <span aria-hidden="true">☰</span></button>
-        <nav id="hskrcPrimaryNav" class="hskrc-global-nav hskrc-grouped-nav" dir="${lang()==="fa"?"rtl":"ltr"}" aria-label="${lang()==="fa"?"منوی اصلی":"Primary navigation"}">
-          ${navLink("home","index.html",L.home)}
-          ${NAV_GROUPS.map(renderNavGroup).join("")}
-        </nav>
-
         <div class="hskrc-global-actions">
+          <a class="hskrc-utility-link" href="${sitePath("desk.html")}" data-en="Research desk" data-fa="میز پژوهش">${lang()==="fa"?"میز پژوهش":"Research desk"}</a>
+          <a class="hskrc-utility-link" href="${sitePath("contact.html")}" data-en="Contact" data-fa="تماس">${lang()==="fa"?"تماس":"Contact"}</a>
           <a id="hskrcGlobalAccount" class="hskrc-global-account${activeSection()==="account"?" is-active":""}" href="${accountHref}">${accountText}</a>
           <button id="hskrcGlobalTheme" class="hskrc-global-theme" type="button" aria-pressed="${currentTheme()==="dark"}">
             <span class="hskrc-global-theme-icon" aria-hidden="true">${currentTheme()==="dark"?"☾":"☀"}</span>
             <span id="hskrcGlobalThemeLabel">${currentTheme()==="dark"?L.themeOn:L.themeOff}</span>
           </button>
           <button id="hskrcGlobalLang" class="hskrc-global-lang" type="button">${L.lang}</button>
+        </div>
+      </div>
+      <div class="hskrc-institution-navband">
+        <div class="hskrc-institution-navrow">
+          <button class="hskrc-menu-toggle" id="hskrcMenuToggle" aria-expanded="false" aria-controls="hskrcPrimaryNav" type="button">${lang()==="fa"?"منو":"Menu"} <span aria-hidden="true">☰</span></button>
+          <nav id="hskrcPrimaryNav" class="hskrc-global-nav hskrc-grouped-nav" dir="${lang()==="fa"?"rtl":"ltr"}" aria-label="${lang()==="fa"?"منوی اصلی":"Primary navigation"}">
+            ${navLink("home","index.html",L.home)}
+            ${NAV_GROUPS.map(renderNavGroup).join("")}
+          </nav>
+          <a class="hskrc-institution-search" href="${sitePath("research-explorer.html")}" aria-label="${lang()==="fa"?"جست‌وجو":"Search"}"><span class="hskrc-search-glyph" aria-hidden="true"></span><span data-en="Search" data-fa="جست‌وجو">${lang()==="fa"?"جست‌وجو":"Search"}</span></a>
         </div>
       </div>`;
     document.body.insertBefore(header,document.body.firstChild);
@@ -305,10 +310,16 @@
       ["get-involved.html","Contribute","مشارکت"],["contact.html","Contact & feedback","تماس و بازخورد"],
       ["research-transparency.html","Research transparency","شفافیت پژوهشی"],["academic-register.html","Research status","اعتبار پژوهشی"],["academic-standards.html","Research standards","معیارهای علمی"],["editorial-policy.html","Editorial policy","سیاست نشر"],["privacy.html","Privacy","حریم خصوصی"],["terms.html","Terms","شرایط استفاده"]
     ];
+    const footerGroups=[
+      {en:"Collections & heritage",fa:"مجموعه‌ها و میراث",indices:[0,2,3,4,7,8,10,11]},
+      {en:"Research & participation",fa:"پژوهش و مشارکت",indices:[1,5,6,9,12,15,16]},
+      {en:"About & governance",fa:"معرفی و اداره مرکز",indices:[13,14,17,18,19,20,21,22]}
+    ];
+    footer.classList.add("hskrc-institution-footer");
     footer.innerHTML=`<div class="hskrc-global-footer-inner">
       <div class="hskrc-footer-intro"><a class="hskrc-footer-brand" href="${sitePath("index.html")}"><img src="${sitePath("assets/hskrc-logo.svg")}" alt="" width="48" height="48"><strong>HSKRC</strong></a><p>${fa?"مرکز مستقل دانش و پژوهش حسن صباح؛ تحقیقات علمی، گردآوری منابع و مستندسازی میراث فکری.":"Hassan Sabbah Knowledge & Research Centre. Independent research, source collection and documentation of intellectual heritage."}</p>
       <a class="hskrc-global-founder" href="${sitePath("founder.html")}">${fa?"بنیان‌گذار و مدیرعامل: کمال برلاس":"Founded by Kamal Barlas"}</a></div>
-      <nav class="hskrc-footer-links" aria-label="${fa?"پیوندهای پایانی":"Footer navigation"}">${links.map(([url,en,per])=>`<a href="${sitePath(url)}">${fa?per:en}</a>`).join("")}</nav>
+      <nav class="hskrc-footer-links" aria-label="${fa?"پیوندهای پایانی":"Footer navigation"}">${footerGroups.map(group=>`<div class="hskrc-footer-group"><h3>${fa?group.fa:group.en}</h3>${group.indices.map(index=>{const [url,en,per]=links[index];return `<a href="${sitePath(url)}">${fa?per:en}</a>`;}).join("")}</div>`).join("")}</nav>
       <div class="hskrc-global-copy">© ${new Date().getFullYear()} HSKRC · ${fa?"تمام حقوق محفوظ است.":"All rights reserved."}</div></div>`;
   }
 
@@ -336,6 +347,9 @@
   function syncGlobalLabels(){
     const L=LABELS[lang()];
     const language=lang();
+    document.querySelectorAll(".hskrc-institution-header [data-en][data-fa]").forEach(el=>el.textContent=el.dataset[language]);
+    const search=document.querySelector(".hskrc-institution-search");
+    if(search) search.setAttribute("aria-label",language==="fa"?"جست‌وجو":"Search");
     const home=document.querySelector('#hskrcPrimaryNav [data-hskrc-key="home"]');
     if(home) home.textContent=L.home;
     NAV_GROUPS.forEach(group=>{
