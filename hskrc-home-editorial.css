@@ -183,3 +183,139 @@ html[dir="rtl"] .hskrc-institution-eyebrow,html[dir="rtl"] .hskrc-feature-kind{l
   html[data-theme] body.hskrc-research-home #mainContent .catalog-section{padding-block:30px!important}
   html[data-theme] body.hskrc-research-home #mainContent .hskrc-institution-welcome #catalogHeroTitle{font-size:clamp(35px,9vw,51px)!important}
 }
+
+/* Image-led editorial rhythm across the whole homepage. Existing collection
+   photographs and object images only; lazy-loaded below the main feature. */
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-institution-hero{
+  width:min(1540px,calc(100% - 56px))!important;margin-block:26px 0!important;
+}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-feature-slide>a,
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-feature-slide img{
+  min-height:clamp(345px,34vw,540px)!important;
+}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-feature-position{direction:ltr;unicode-bidi:isolate}
+html[data-theme] body.hskrc-research-home #mainContent .catalog-wrap{width:min(1440px,calc(100% - 56px))!important}
+html[data-theme] body.hskrc-research-home #mainContent .catalog-section{padding-block:52px!important}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-editorial-img{
+  display:block!important;max-width:100%!important;width:100%!important;height:auto!important;
+  margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  filter:none!important;object-fit:cover!important;
+}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-editorial-photo{
+  display:flex;flex-direction:column;justify-content:flex-start;gap:0;margin:0!important;padding:0!important;
+  min-width:0;overflow:hidden;background:var(--home-card);border:1px solid var(--home-line);
+}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-editorial-photo .hskrc-editorial-img{
+  aspect-ratio:16 / 10;object-fit:cover!important;
+}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-editorial-photo :is(figcaption,.hskrc-editorial-credit){
+  padding:12px 15px!important;font:500 12px/1.6 system-ui,Tahoma,sans-serif!important;
+  text-align:start;color:var(--home-muted)!important;background:var(--home-card)!important;
+}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-editorial-split{
+  display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px;align-items:start;
+}
+html[data-theme] body.hskrc-research-home #mainContent :is(.hskrc-photo-art,.hskrc-photo-object) .hskrc-editorial-img,
+html[data-theme] body.hskrc-research-home #mainContent img.hskrc-editorial-contain{
+  object-fit:contain!important;background:#e6e1d6!important;
+}
+html[data-theme="dark"] body.hskrc-research-home #mainContent :is(.hskrc-photo-art,.hskrc-photo-object) .hskrc-editorial-img,
+html[data-theme="dark"] body.hskrc-research-home #mainContent img.hskrc-editorial-contain{background:#29372f!important}
+html[data-theme] body.hskrc-research-home #mainContent > .hskrc-editorial-collection-grid{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:24px!important;margin-block:26px 30px!important;
+}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-editorial-collection-grid>a,
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-era-illustrated{
+  padding:0 0 22px!important;overflow:hidden;gap:10px!important;min-height:0!important;
+}
+html[data-theme] body.hskrc-research-home #mainContent :is(.hskrc-editorial-collection-grid>a,.hskrc-era-illustrated)>.hskrc-editorial-img{
+  aspect-ratio:16 / 9;height:auto!important;object-fit:cover!important;
+}
+html[data-theme] body.hskrc-research-home #mainContent :is(.hskrc-editorial-collection-grid>a,.hskrc-era-illustrated)>:not(img){
+  margin-inline:22px!important;
+}
+html[data-theme] body.hskrc-research-home #mainContent :is(.hskrc-editorial-collection-grid>a,.hskrc-era-illustrated)>.hskrc-editorial-credit{
+  color:var(--home-muted)!important;font-size:11px!important;margin-block:1px 3px!important;
+  line-height:1.6!important;display:block!important;
+}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-editorial-collection-grid>a strong{
+  font:650 clamp(20px,2.2vw,29px)/1.4 Georgia,"Times New Roman",serif!important;
+}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-editorial-collection-grid>a span:not(.hskrc-editorial-credit){font-size:15px!important}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-editorial-afghan .research-entry-grid{
+  grid-template-columns:minmax(0,1fr)!important;gap:12px!important;
+}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-editorial-afghan .research-entry-card{min-height:0!important;padding:20px 24px!important;}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-editorial-afghan .research-entry-card h3{margin:0!important}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-editorial-workspace .research-pillars{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;padding:0!important;
+}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-editorial-workspace .research-pillars>a{min-height:140px!important;padding:15px!important}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-editorial-workspace .research-pillars>a:last-child{grid-column:1/-1}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-editorial-publications .hskrc-editorial-split{
+  align-items:center;background:var(--home-soft);border:1px solid var(--home-line);gap:0;
+}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-editorial-publications .catalog-section-heading{
+  display:flex!important;flex-direction:column;align-items:flex-start!important;gap:16px!important;
+  padding:clamp(25px,4vw,54px)!important;margin:0!important;
+}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-editorial-publications .catalog-section-heading p{font-size:17px!important;line-height:1.7!important;margin-top:14px}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-era-image-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:22px!important}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-era-image-grid .catalog-subject h3{font-size:clamp(21px,2.1vw,29px)!important;line-height:1.4!important}
+html[data-theme] body.hskrc-research-home #mainContent .catalog-research{
+  grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)!important;gap:42px!important;
+}
+html[data-theme] body.hskrc-research-home #mainContent .catalog-research-image{
+  min-height:clamp(340px,38vw,530px)!important;height:auto!important;aspect-ratio:16 / 11;border-radius:0!important;
+}
+html[data-theme] body.hskrc-research-home #mainContent .catalog-research-image img{
+  height:100%!important;min-height:inherit!important;object-fit:cover!important;position:absolute;inset:0;width:100%!important;
+}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-editorial-library>.hskrc-editorial-photo{
+  margin-bottom:25px!important;
+}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-editorial-library>.hskrc-editorial-photo .hskrc-editorial-img{
+  aspect-ratio:16 / 6;object-fit:contain!important;background:#e7e1d3!important;max-height:420px;
+}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-editorial-library .catalog-shelf{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-editorial-library .catalog-record-jacket{min-height:260px!important;padding:26px!important}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-editorial-exhibition .hskrc-editorial-split{align-items:center}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-editorial-exhibition .hskrc-photo-art .hskrc-editorial-img{aspect-ratio:4 / 3!important}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-exhibition-copy p{color:var(--home-ink)!important;font-size:16px!important;line-height:1.85!important;margin:0 0 18px!important}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-editorial-community{
+  display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)!important;gap:0!important;
+  padding:0!important;align-items:stretch!important;overflow:hidden!important;
+}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-editorial-community .hskrc-editorial-photo{
+  border:0!important;background:#102b24!important;justify-content:flex-end;
+}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-editorial-community .hskrc-editorial-img{flex:1 1 auto;min-height:290px!important;object-fit:cover!important}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-editorial-community figcaption{background:#102b24!important;color:#e6e0d2!important}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-community-copy{padding:clamp(28px,4vw,58px)!important;align-self:center;min-width:0}
+html[data-theme] body.hskrc-research-home #mainContent .hskrc-community-copy .catalog-solid-button{margin-top:14px}
+html[dir="rtl"][data-theme] body.hskrc-research-home #mainContent .hskrc-editorial-collection-grid>a strong{font-family:Tahoma,Arial,sans-serif!important}
+@media(max-width:800px){
+  html[data-theme] body.hskrc-research-home #mainContent .hskrc-institution-hero,
+  html[data-theme] body.hskrc-research-home #mainContent .catalog-wrap{width:calc(100% - 32px)!important}
+  html[data-theme] body.hskrc-research-home #mainContent .hskrc-editorial-split,
+  html[data-theme] body.hskrc-research-home #mainContent .catalog-research,
+  html[data-theme] body.hskrc-research-home #mainContent .hskrc-editorial-community{grid-template-columns:1fr!important;gap:20px!important}
+  html[data-theme] body.hskrc-research-home #mainContent .hskrc-editorial-publications .hskrc-editorial-split,
+  html[data-theme] body.hskrc-research-home #mainContent .hskrc-editorial-community{gap:0!important}
+  html[data-theme] body.hskrc-research-home #mainContent .hskrc-feature-slide>a,
+  html[data-theme] body.hskrc-research-home #mainContent .hskrc-feature-slide img{min-height:clamp(250px,49vw,380px)!important}
+  html[data-theme] body.hskrc-research-home #mainContent .hskrc-editorial-library .catalog-shelf{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  html[data-theme] body.hskrc-research-home #mainContent .catalog-section{padding-block:36px!important}
+}
+@media(max-width:570px){
+  html[data-theme] body.hskrc-research-home #mainContent > .hskrc-editorial-collection-grid,
+  html[data-theme] body.hskrc-research-home #mainContent .hskrc-era-image-grid{grid-template-columns:1fr!important;gap:18px!important}
+  html[data-theme] body.hskrc-research-home #mainContent .hskrc-editorial-photo .hskrc-editorial-img{aspect-ratio:4 / 3!important}
+  html[data-theme] body.hskrc-research-home #mainContent .hskrc-editorial-library>.hskrc-editorial-photo .hskrc-editorial-img{aspect-ratio:4 / 3!important}
+  html[data-theme] body.hskrc-research-home #mainContent .catalog-research-image{min-height:250px!important}
+  html[data-theme] body.hskrc-research-home #mainContent .hskrc-editorial-library .catalog-record-jacket{padding:16px!important;min-height:230px!important}
+  html[data-theme] body.hskrc-research-home #mainContent .hskrc-editorial-collection-grid>a strong{font-size:23px!important}
+}
+/* Preserve the whole photograph of small collection objects, irrespective of
+   the edge-to-edge photo-card styling above. */
+html[data-theme] body.hskrc-research-home #mainContent :is(.hskrc-editorial-collection-grid>a,.hskrc-era-illustrated)>img.hskrc-editorial-img.hskrc-editorial-contain{object-fit:contain!important}
