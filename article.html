@@ -2720,6 +2720,23 @@
       articleContainer.appendChild(
         content
       );
+      const experience=document.createElement("section");
+      experience.className="research-panel";
+      const feedbackLink=document.createElement("a");
+      feedbackLink.className="research-link";
+      feedbackLink.href="contact.html?topic=impact&resource="+encodeURIComponent("https://hskrc.org/article.html?id="+encodeURIComponent(article.id));
+      feedbackLink.dataset.en="Tell us about your experience with this article";
+      feedbackLink.dataset.fa="تجربه استفاده از این مقاله را ثبت کنید";
+      feedbackLink.textContent=currentLanguage==="fa"?feedbackLink.dataset.fa:feedbackLink.dataset.en;
+      experience.appendChild(feedbackLink);
+      const note=document.createElement("p");
+      note.className="research-intro";
+      note.dataset.en="Participation is voluntary and private. Tell us what helped and what did not.";
+      note.dataset.fa="مشارکت داوطلبانه و خصوصی است؛ بگویید چه چیزی مفید بود و چه چیزی نبود.";
+      note.textContent=currentLanguage==="fa"?note.dataset.fa:note.dataset.en;
+      experience.appendChild(note);
+      articleContainer.appendChild(experience);
+
 
 
     }
