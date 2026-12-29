@@ -87,6 +87,7 @@
     if(f==="management.html") return "management";
     if(f==="editorial-policy.html") return "standards";
     if(f==="research-transparency.html") return "transparency";
+    if(f==="research-priorities.html") return "priorities";
     if(f==="afghanistan-ismaili-heritage.html") return "afghanistan";
     if(f==="archives.html") return "archives";
     if(f==="audiovisual.html") return "av";
@@ -144,6 +145,7 @@
       ["fatimids","fatimids.html","Fatimid era","دورهٔ فاطمیان"]
     ]},
     {key:"research", en:"Research", fa:"پژوهش", links:[
+      ["priorities","research-priorities.html","Research priorities","اولویت‌های پژوهشی"],
       ["articles","articles.html","Articles & publications","مقالات و انتشارات"],
       ["desk","desk.html","Research desk","میز پژوهش"],
       ["explorer","research-explorer.html","Research explorer","کاوشگر پژوهش"],
@@ -185,7 +187,7 @@
       {en:"History & people",fa:"تاریخ و شخصیت‌ها",keys:["entries","people","women","men","imams","knowledge","fatimids"]}
     ],
     research:[
-      {en:"Research tools",fa:"ابزارهای پژوهش",keys:["desk","explorer","sources","researchers"]},
+      {en:"Research tools",fa:"ابزارهای پژوهش",keys:["priorities","desk","explorer","sources","researchers"]},
       {en:"Publications & review",fa:"انتشارات و داوری",keys:["articles","review","academic","management"]}
     ],
     about:[
@@ -295,11 +297,11 @@
       ["afghanistan-ismaili-heritage.html","Afghanistan Heritage","میراث افغانستان"],["people.html","Historical figures","شخصیت‌های تاریخی"],["sources.html","Sources","منابع"],
       ["about.html","About HSKRC","درباره HSKRC"],["project-overview.html","Project overview","نمای کلی پروژه"],
       ["get-involved.html","Contribute","مشارکت"],["contact.html","Contact & feedback","تماس و بازخورد"],
-      ["research-transparency.html","Research transparency","شفافیت پژوهشی"],["academic-register.html","Research status","اعتبار پژوهشی"],["academic-standards.html","Research standards","معیارهای علمی"],["editorial-policy.html","Editorial policy","سیاست نشر"],["privacy.html","Privacy","حریم خصوصی"],["terms.html","Terms","شرایط استفاده"]
+      ["research-transparency.html","Research transparency","شفافیت پژوهشی"],["academic-register.html","Research status","اعتبار پژوهشی"],["academic-standards.html","Research standards","معیارهای علمی"],["editorial-policy.html","Editorial policy","سیاست نشر"],["privacy.html","Privacy","حریم خصوصی"],["terms.html","Terms","شرایط استفاده"],["research-priorities.html","Research priorities","اولویت‌های پژوهشی"]
     ];
     const footerGroups=[
       {en:"Collections & heritage",fa:"مجموعه‌ها و میراث",indices:[0,2,3,4,7,8,10,11]},
-      {en:"Research & participation",fa:"پژوهش و مشارکت",indices:[1,5,6,9,12,15,16]},
+      {en:"Research & participation",fa:"پژوهش و مشارکت",indices:[23,1,5,6,9,12,15,16]},
       {en:"About & governance",fa:"معرفی و اداره مرکز",indices:[13,14,17,18,19,20,21,22]}
     ];
     footer.classList.add("hskrc-institution-footer");
