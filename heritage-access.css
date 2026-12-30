@@ -1,0 +1,45 @@
+/* Accessible research directories and reading view, scoped to this collection. */
+.ha-main{--ha-ink:#172e29;--ha-accent:#185b49;--ha-surface:#fff;--ha-border:#c9d8ce;--ha-soft:#f2f7f3;--ha-muted:#415a50;color:var(--ha-ink)}
+.ha-main .fc-hero{min-height:0;gap:12px;padding:clamp(18px,3vw,32px);margin-bottom:14px}
+.ha-main .fc-hero-content{max-width:100%;min-width:0}
+.ha-main .fc-hero h1{font-size:clamp(1.65rem,3.4vw,2.65rem);line-height:1.28;overflow-wrap:anywhere}
+.ha-main .fc-hero .fc-lead{font-size:1.05rem;line-height:1.75}
+.ha-hub .fc-hero .fc-hero-mark{display:none}
+.ha-cross,.ha-jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 24px}
+.ha-cross a,.ha-jump a,.ha-read,.ha-reset{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 14px;border:1px solid var(--ha-border);border-radius:8px;font-weight:650;font-size:.96rem;text-decoration:none;line-height:1.45;background:var(--ha-surface);color:var(--ha-accent);cursor:pointer;box-sizing:border-box}
+.ha-cross a[aria-current=page],.ha-read{background:var(--ha-accent);color:white;border-color:var(--ha-accent)}
+.ha-main a:focus-visible,.ha-main button:focus-visible,.ha-main input:focus-visible,.ha-main select:focus-visible,.ha-main summary:focus-visible{outline:3px solid #b16b08;outline-offset:3px}
+.ha-directory{margin:24px 0 28px}
+.ha-directory h2{font-size:clamp(1.4rem,2.5vw,1.9rem);margin:0 0 16px;line-height:1.45}
+.ha-filter{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:12px;align-items:end;padding:16px;background:var(--ha-soft);border:1px solid var(--ha-border);border-radius:12px}
+.ha-filter[hidden],.ha-card[hidden],.ha-empty[hidden]{display:none!important}
+.ha-field{display:grid;gap:6px;min-width:0}
+.ha-field label{font-size:.92rem;font-weight:650;line-height:1.4}
+.ha-filter input,.ha-filter select{box-sizing:border-box;width:100%;min-width:0;min-height:48px;border:1px solid #78998a;border-radius:7px;background:#fff;color:#172e29;font:inherit;padding:10px 12px}
+.ha-count{font-size:.93rem;color:var(--ha-muted);min-height:1.4em;margin:12px 0}
+.ha-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}
+.ha-card{display:flex;flex-direction:column;align-items:flex-start;padding:19px;min-width:0;border:1px solid var(--ha-border);border-radius:10px;background:var(--ha-surface);text-align:start}
+.ha-card small{color:var(--ha-muted);font-size:.84rem;font-weight:600}
+.ha-card h3{font-size:1.15rem;line-height:1.45;margin:7px 0 9px;overflow-wrap:anywhere}
+.ha-card h3 a{color:var(--ha-ink);text-decoration:none}
+.ha-card h3 a:hover{text-decoration:underline}
+.ha-card p{font-size:.98rem;line-height:1.65;color:var(--ha-muted);margin:0 0 15px}
+.ha-card .ha-read{margin-top:auto}
+.ha-empty{padding:16px;border:1px solid var(--ha-border);border-radius:8px}
+.ha-archive{margin:18px 0 26px;border:1px solid var(--ha-border);border-radius:10px;background:var(--ha-surface)}
+.ha-archive>summary{padding:14px 18px;min-height:44px;box-sizing:border-box;font-weight:650;color:var(--ha-accent);cursor:pointer;line-height:1.6}
+.ha-archive[open]>summary{border-bottom:1px solid var(--ha-border)}
+.ha-archive>.fc-section,.ha-archive>.fc-local-nav{margin:14px}
+.ha-more-nav{margin-top:-10px}
+.ha-research{border-inline-start:4px solid var(--ha-accent)}
+.ha-main .fc-copy,.ha-main .fc-references,.ha-main .ha-source-list{line-height:1.8}
+.ha-main .fc-copy{max-width:85ch}
+.ha-research h3{font-size:1.1rem;margin:20px 0 8px}
+.ha-source-list{padding-inline-start:1.35rem;margin:0 0 16px}
+.ha-source-list li{margin:8px 0}
+.ha-source-list a{color:var(--ha-accent);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.ha-note{padding:12px 14px;background:var(--ha-soft);color:var(--ha-muted);border-radius:8px;font-size:.93rem;line-height:1.7}
+.ha-main section[id]{scroll-margin-top:110px}
+[dir=rtl] .ha-main .ha-source-list a{unicode-bidi:plaintext}
+@media(max-width:650px){.ha-filter{grid-template-columns:1fr;padding:12px;gap:10px}.ha-reset{justify-self:start}.ha-grid{grid-template-columns:1fr}.ha-card{padding:16px}.ha-cross a,.ha-jump a{flex:1 1 auto}.ha-main .fc-hero{padding:18px}.ha-main .fc-copy{font-size:1rem}.ha-archive>.fc-section{margin:8px}}
+@media(prefers-reduced-motion:reduce){.ha-main *{scroll-behavior:auto!important}}
