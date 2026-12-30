@@ -99,6 +99,7 @@
     if(f==="index.html" || f==="hskrc") return "home";
     if(f==="library.html" || f==="book.html") return "library";
     if(f==="articles.html" || f==="article.html") return "articles";
+    if(f==="ismaili-scientific-heritage.html" || f.startsWith("heritage-") && f!=="heritage-map.html") return "scientificHeritage";
     if(f==="researchers.html" || f==="researcher.html") return "researchers";
     if(f==="sources.html" || f==="source.html") return "sources";
     if(f==="research-explorer.html") return "explorer";
@@ -147,6 +148,7 @@
     {key:"research", en:"Research", fa:"پژوهش", links:[
       ["priorities","research-priorities.html","Research priorities","اولویت‌های پژوهشی"],
       ["articles","articles.html","Articles & publications","مقالات و انتشارات"],
+      ["scientificHeritage","ismaili-scientific-heritage.html","Scientific heritage","میراث علمی اسماعیلیان"],
       ["desk","desk.html","Research desk","میز پژوهش"],
       ["explorer","research-explorer.html","Research explorer","کاوشگر پژوهش"],
       ["sources","sources.html","Source registry","بانک منابع"],
