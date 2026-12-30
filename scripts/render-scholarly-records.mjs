@@ -34,7 +34,9 @@ for(const record of manifest.records){
 <!-- scholarly-record:end -->`;
  if(!/<\/h1>/i.test(raw))throw Error('Missing heading: '+filename);
  // Keep the simplified research collections readable: citations follow the content.
- if(/class="fc-main ha-main(?: ha-hub)?"/.test(raw)&&raw.includes('<div class="fc-bottom">')){
+ const collectionReader = /<main\b[^>]*class="[^"]*\bha-main\b[^"]*"/i.test(raw);
+ if(collectionReader&&!raw.includes('<div class="fc-bottom">'))throw Error('Missing research footer: '+filename);
+ if(collectionReader){
   raw=raw.replace('<div class="fc-bottom">',()=>card+'\n<div class="fc-bottom">');
  }else{
   raw=raw.replace(/<\/h1>\s*/i,'</h1>\n'+card);
