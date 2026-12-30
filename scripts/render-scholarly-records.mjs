@@ -33,7 +33,13 @@ for(const record of manifest.records){
 </details></aside>
 <!-- scholarly-record:end -->`;
  if(!/<\/h1>/i.test(raw))throw Error('Missing heading: '+filename);
- raw=raw.replace(/<\/h1>\s*/i,'</h1>\n'+card).replace(/<\/head>/i,`<link data-scholarly-style rel="stylesheet" href="${prefix}scholarly-records.css?v=20261030"></head>`);
+ // Keep the simplified research collections readable: citations follow the content.
+ if(/class="fc-main ha-main(?: ha-hub)?"/.test(raw)&&raw.includes('<div class="fc-bottom">')){
+  raw=raw.replace('<div class="fc-bottom">',()=>card+'\n<div class="fc-bottom">');
+ }else{
+  raw=raw.replace(/<\/h1>\s*/i,'</h1>\n'+card);
+ }
+ raw=raw.replace(/<\/head>/i,`<link data-scholarly-style rel="stylesheet" href="${prefix}scholarly-records.css?v=20261030"></head>`);
  await fs.writeFile(file,raw);
  const csl={id:record.id,type:'webpage',title,publisher:'HSKRC',URL:canonical,'issued':{'date-parts':[record.revised.split('-').map(Number)]},note:'Publication record updated '+record.revised+'. No independent peer-review report is linked to this edition. '+record.note_en};
  await fs.writeFile(new URL('citations/'+record.id+'.json',root),JSON.stringify([csl],null,2)+'\n');
