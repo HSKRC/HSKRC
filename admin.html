@@ -541,7 +541,12 @@ People Submissions
   <button class="btn" onclick="loadFeedback()">Refresh</button>
 </div>
 
-<div class="table-wrap" id="feedbackContainer">
+<section aria-labelledby="impactEvaluationHeading" style="padding:16px;border:1px solid #d4d4d4;border-radius:10px;margin:0 0 16px">
+ <h3 id="impactEvaluationHeading" style="margin-top:0">Reader outcome evaluation / ارزیابی اثرگذاری</h3>
+ <p style="line-height:1.5">Private aggregate of submitted feedback. Responses, not unique people. Review status means an administrator read the message, not independent verification. Never publish individual details without separate consent.</p>
+ <div id="impactEvaluation" role="status">Loading evaluation…</div>
+ </section>
+ <div class="table-wrap" id="feedbackContainer">
   <div class="loading">Loading feedback...</div>
 </div>
 
@@ -786,6 +791,50 @@ async function checkAdmin(){
   }
 }
 
+function summariseReaderOutcomes(rows){
+ const root=document.getElementById("impactEvaluation");
+ const fields=(message)=>{
+  const lines=String(message||"").split(/\r?\n/);
+  if(lines.shift()!=="HSKRC_READER_EXPERIENCE_V1")return null;
+  const result={};
+  for(const line of lines){
+   if(line.startsWith("Experience:"))break;
+   const colon=line.indexOf(": ");
+   if(colon>0)result[line.slice(0,colon)]=line.slice(colon+2);
+  }
+  return result;
+ };
+ const items=rows.map(row=>({row,fields:fields(row.message)})).filter(x=>x.fields);
+ const active=items.filter(x=>x.row.status!=="archived");
+ const count=(key,value)=>active.filter(x=>x.fields[key]===value).length;
+ const valid=active.filter(x=>["achieved","partial","not_achieved","unsure"].includes(x.fields.Outcome));
+ const leads=active.filter(x=>/^https?:\/\/\S+$/i.test(x.fields["Public evidence URL"]||"")).length;
+ const year=active.filter(x=>/^2026-\d{2}-\d{2}$/.test(x.fields["Use date"]||"")).length;
+ const missingDate=active.filter(x=>!/^\d{4}-\d{2}-\d{2}$/.test(x.fields["Use date"]||"")).length;
+ const data=[
+ ["Structured submissions / پاسخ ساختاریافته",items.length],
+ ["Archived / آرشیف‌شده (excluded below)",items.length-active.length],
+ ["Active responses / پاسخ فعال",active.length],
+ ["With valid outcome / نتیجه مشخص",valid.length],
+ ["Fully / کاملاً",count("Outcome","achieved")],
+ ["Partly / تا اندازه‌ای",count("Outcome","partial")],
+ ["Not achieved / ناموفق",count("Outcome","not_achieved")],
+ ["Unsure / نامطمئن",count("Outcome","unsure")],
+ ["Research purpose / هدف پژوهشی",count("Purpose","research")],
+ ["Teaching or study / تدریس یا تحصیل",count("Purpose","teaching")],
+ ["Heritage documentation / مستندسازی میراث",count("Purpose","heritage")],
+ ["Public evidence links (unverified) / پیوند شواهد تأییدنشده",leads],
+ ["Tagged campaign responses / پاسخ منتسب به برنامه",count("Campaign","memory-to-knowledge-2026")],
+ ["Reported use in 2026 / تاریخ استفاده در ۲۰۲۶",year],
+ ["Unknown use date / تاریخ نامعلوم",missingDate],
+ ["Read by administrator / بازبینی مدیر",active.filter(x=>x.row.status==="reviewed").length]
+ ];
+ root.replaceChildren();
+ const list=document.createElement("dl");list.style.cssText="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;margin:12px 0";
+ for(const [label,value] of data){const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=label;dd.textContent=String(value);dd.style.cssText="margin:0;font-weight:700;text-align:end";list.append(dt,dd);}
+ root.append(list);
+ const note=document.createElement("p");note.textContent="For reporting: exclude test or duplicate entries by archiving after manual review; use valid outcomes as the denominator. Verify public evidence independently before claiming an impact; campaign tags indicate link provenance only. Keep 2026 use separate from later use.";root.append(note);
+}
 async function loadFeedback(){
 
   const container =
@@ -795,6 +844,7 @@ async function loadFeedback(){
 
   container.innerHTML =
     '<div class="loading">Loading feedback...</div>';
+  document.getElementById("impactEvaluation").textContent="Loading evaluation…";
 
   const {
     data,
@@ -819,11 +869,13 @@ async function loadFeedback(){
 
     container.innerHTML =
       '<div class="error">Unable to load feedback.</div>';
+    document.getElementById("impactEvaluation").textContent="Evaluation unavailable; refresh to retry.";
 
     return;
   }
 
   const rows = data || [];
+  summariseReaderOutcomes(rows);
 
   document.getElementById(
     "feedbackCount"
