@@ -1,0 +1,393 @@
+/* HSKRC knowledge-first system · 2027
+   An original HSKRC visual language: quiet reading surfaces, continuous sections,
+   a bilingual contents navigator, and practical collection and research tools.
+   Shared styles are scoped so controls, records, and protected workflows remain intact. */
+:root {
+  --hs-page:#f6f5ef;
+  --hs-paper:#fff;
+  --hs-ink:#263b33;
+  --hs-heading:#183f32;
+  --hs-muted:#607268;
+  --hs-link:#17664b;
+  --hs-line:#d7dfd7;
+  --hs-soft:#f2f5f0;
+  --hs-gold:#b99a59;
+  --hs-header-offset:128px;
+  --hs-max:1270px;
+}
+html:root body.hskrc-site-ency {
+  accent-color:var(--hs-link);
+}
+html:root body.hskrc-site-ency :is(a,button,input,select,textarea,summary):focus-visible {
+  outline:2px solid #397b60!important;outline-offset:3px;
+}
+html:root body:is(.hskrc-site-reading,.hskrc-site-directory,.hskrc-site-home,.hskrc-site-existing) {
+  background:var(--hs-page)!important;
+}
+html:root body.hskrc-site-ency > .hskrc-global-header {
+  box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+/* Keep the established HSKRC logo, grouped navigation, search, account and language
+   controls, but reduce masthead height and remove visual gloss. */
+html:root[data-theme] body.hskrc-site-ency.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header .hskrc-masthead {
+  min-height:72px!important;padding-block:9px!important;
+  width:min(var(--hs-max),calc(100% - 64px))!important;
+}
+html:root[data-theme] body.hskrc-site-ency.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header .hskrc-global-emblem {
+  width:45px!important;height:45px!important;flex-basis:45px!important;
+}
+html:root[data-theme] body.hskrc-site-ency.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header .hskrc-global-brandcopy strong {
+  font-size:21px!important;
+}
+html:root[data-theme] body.hskrc-site-ency.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header .hskrc-institution-navrow {
+  min-height:45px!important;width:min(var(--hs-max),calc(100% - 64px))!important;
+}
+html:root[data-theme] body.hskrc-site-ency.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header #hskrcPrimaryNav.hskrc-grouped-nav > a,
+html:root[data-theme] body.hskrc-site-ency.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header #hskrcPrimaryNav .hskrc-nav-group > summary {
+  min-height:45px!important;padding-block:8px!important;font-size:14px!important;
+}
+html:root[data-theme] body.hskrc-site-ency.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header #hskrcPrimaryNav .hskrc-nav-panel {
+  box-shadow:0 7px 20px #183f3216!important;border-top:2px solid var(--hs-gold)!important;
+}
+html:root[data-theme] body.hskrc-site-ency.hskrc-shared-ready > .hskrc-global-footer.hskrc-institution-footer .hskrc-global-footer-inner {
+  width:min(var(--hs-max),calc(100% - 64px))!important;padding-block:32px 20px!important;gap:30px!important;
+}
+html:root body.hskrc-site-ency main[id] {scroll-margin-top:var(--hs-header-offset);}
+html:root body.hskrc-site-ency main :is(h1,h2,h3,section,article,figure,[id]) {
+  scroll-margin-top:var(--hs-header-offset);
+}
+/* The 16 manually edited Fatimid entries keep their established article layout. */
+html:root body.hskrc-site-existing main.hskrc-encyclopedia .ency-toc {
+  top:var(--hs-header-offset)!important;
+  max-height:calc(100dvh - var(--hs-header-offset) - 18px)!important;
+}
+html:root body.hskrc-site-existing main.hskrc-encyclopedia .ency-content [id] {
+  scroll-margin-top:var(--hs-header-offset)!important;
+}
+/* Reading pages and directories share the same paper, alignment and width. */
+html:root body.hskrc-site-ency :is(main,#mainContent,#main-content,#hskrcMain,#memorialMain,#entriesMain,#desk,#hub)[data-hs-encyclopedia="reading"],
+html:root body.hskrc-site-ency :is(main,#mainContent,#main-content,#hskrcMain,#memorialMain,#entriesMain,#desk,#hub)[data-hs-encyclopedia="directory"] {
+  width:min(var(--hs-max),calc(100% - 56px))!important;
+  max-width:var(--hs-max)!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  margin:26px auto 48px!important;
+  padding:clamp(20px,3vw,38px)!important;
+  background:var(--hs-paper)!important;
+  border:1px solid var(--hs-line)!important;
+  border-radius:0!important;box-shadow:none!important;
+  color:var(--hs-ink)!important;
+}
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="reading"] {
+  display:block!important;overflow:visible!important;line-height:1.85;
+}
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="reading"] > :not(.hskrc-page-contents):not(script):not(style):not(noscript) {min-width:0;}
+/* The generated index is the sole additional navigation. Existing page links,
+   numbered citations, infoboxes and any hand-authored section navigation remain. */
+.hskrc-page-contents {
+  min-width:0;max-width:100%;background:var(--hs-soft);border:1px solid var(--hs-line);
+  border-radius:0;padding:12px 15px;margin:16px 0 22px;box-shadow:none;color:var(--hs-ink);
+  font:500 .91rem/1.55 system-ui,Tahoma,Arial,sans-serif;
+}
+.hskrc-page-contents > summary {
+  list-style-position:outside;margin-inline-start:18px;cursor:pointer;
+  font-weight:720;color:var(--hs-heading);font-size:1.01rem;
+}
+.hskrc-page-contents > nav {
+  position:static!important;width:auto!important;margin:10px 0 0!important;
+  padding:0!important;border:0!important;background:transparent!important;
+  display:block!important;overflow:visible!important;text-align:start!important;
+}
+.hskrc-page-contents ol {
+  margin:0!important;padding-inline-start:1.1rem!important;list-style:decimal!important;
+  columns:1;column-gap:20px;
+}
+.hskrc-page-contents li {margin:0 0 .48rem!important;padding:0!important;break-inside:avoid;}
+.hskrc-page-contents a {
+  display:inline!important;color:var(--hs-link)!important;text-decoration:none!important;
+  font:inherit!important;line-height:inherit!important;background:none!important;border:0!important;
+  padding:0!important;box-shadow:none!important;white-space:normal!important;overflow-wrap:anywhere;
+}
+.hskrc-page-contents a:hover {text-decoration:underline!important;}
+html:root body.hskrc-site-directory main .hskrc-page-contents[open] ol {
+  columns:2;
+}
+@media(min-width:1000px) {
+  html:root body.hskrc-site-ency main[data-hs-encyclopedia="reading"].hskrc-has-contents {
+    display:grid!important;grid-template-columns:210px minmax(0,1fr)!important;
+    grid-auto-flow:row;align-items:start;column-gap:clamp(22px,3.1vw,38px);row-gap:0;
+  }
+  html:root body.hskrc-site-ency main[data-hs-encyclopedia="reading"].hskrc-has-contents > :not(.hskrc-page-contents):not(script):not(style):not(noscript) {
+    grid-column:2;min-width:0;
+  }
+  html:root body.hskrc-site-ency main[data-hs-encyclopedia="reading"].hskrc-has-contents > .hskrc-page-contents {
+    grid-column:1;grid-row:1 / span var(--hs-reading-rows,1);align-self:start;
+    position:sticky;top:var(--hs-header-offset);overflow:auto;max-height:calc(100dvh - var(--hs-header-offset) - 18px);
+    scrollbar-width:thin;background:none;border:0;border-inline-end:1px solid var(--hs-line);
+    margin:0!important;padding:6px 15px 16px 0;padding-inline-end:15px;
+  }
+}
+@media(max-width:999px) {
+  html:root body.hskrc-site-ency main[data-hs-encyclopedia="reading"] {display:block!important;}
+}
+/* Site headings are meaningful article/collection titles, never every item
+   name in a long catalogue. */
+html:root body.hskrc-site-ency main[data-hs-encyclopedia]:not([data-hs-encyclopedia="existing"]):not([data-hs-encyclopedia="service"]) .hskrc-site-title {
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:clamp(1.85rem,3.1vw,2.65rem)!important;font-weight:700!important;line-height:1.32!important;
+  color:var(--hs-heading)!important;letter-spacing:normal!important;-webkit-text-fill-color:currentColor!important;
+  text-align:start!important;max-width:100%!important;margin:0 0 15px!important;padding:0 0 14px!important;
+  border-bottom:1px solid #b9cbbd!important;overflow-wrap:break-word;
+}
+html:root body.hskrc-site-ency main[data-hs-encyclopedia] .hskrc-site-title > span {
+  color:inherit!important;-webkit-text-fill-color:currentColor!important;font:inherit!important;
+}
+html[dir="rtl"]:root body.hskrc-site-ency main[data-hs-encyclopedia] .hskrc-site-title,
+html:root body.hskrc-site-ency main[data-hs-encyclopedia] .hskrc-site-title[lang^="fa"],
+html:root body.hskrc-site-ency main[data-hs-encyclopedia] .hskrc-site-title[dir="rtl"] {
+  font-family:Vazirmatn,Tahoma,"Noto Naskh Arabic",Arial,sans-serif!important;line-height:1.54!important;
+}
+html:root body.hskrc-site-ency main[data-hs-encyclopedia] .hskrc-site-section-heading {
+  font-size:clamp(1.22rem,2.15vw,1.61rem)!important;line-height:1.52!important;
+  color:var(--hs-heading)!important;-webkit-text-fill-color:currentColor!important;
+  text-align:start!important;letter-spacing:normal!important;font-weight:700!important;
+  margin:1.35rem 0 .85rem!important;padding:0 0 .38rem!important;
+  border-bottom:1px solid var(--hs-line)!important;overflow-wrap:break-word;
+}
+html:root body.hskrc-site-ency main[data-hs-encyclopedia] .hskrc-site-section-heading > span {color:inherit!important;font:inherit!important;}
+/* A continuous reading surface: remove only enclosing decorative panels
+   on reading documents, not scholarly notes, interactive widgets or images. */
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="reading"] > :is(section,header,article),
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="reading"] > :is(.profile-layout,.memorial-layout,.transparency-grid),
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="reading"] :is(.profile-main,.profile-content,.memorial-section,.fc-section,.article-container,.document,.bio-head,.fc-hero,.profile-hero,.page-hero,.memorial-hero,.ency-article,.lh-hero) {
+  background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;
+  max-width:none!important;min-width:0!important;min-height:0!important;
+}
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="reading"] > :is(section,header,article) {
+  margin:0 0 6px!important;padding:12px 0 8px!important;
+}
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="reading"] > :is(.hero,.page-hero,.fc-hero,.profile-hero,.memorial-hero,.bio-head,.lh-hero),
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="reading"] :is(.fc-hero,.profile-hero,.memorial-hero,.bio-head) {
+  margin:0 0 16px!important;padding:0 0 12px!important;min-height:0!important;color:var(--hs-ink)!important;
+}
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="reading"] :is(.hero,.fc-hero,.profile-hero,.memorial-hero,.page-hero,.bio-head) :is(.lead,.fc-lead,.description,.subtitle,.kicker,.fc-eyebrow,.profile-kicker,.eyebrow,.memorial-kicker) {
+  color:var(--hs-muted)!important;-webkit-text-fill-color:currentColor!important;
+  background:none!important;border:0!important;box-shadow:none!important;max-width:100%!important;
+}
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="reading"] > section > .wrap,
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="reading"] > header > .wrap,
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="reading"] :is(.fc-hero-content,.profile-hero-intro) {
+  width:100%!important;max-width:none!important;margin-inline:0!important;min-width:0!important;
+}
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="reading"] :is(.fc-section,.memorial-section,.profile-section,.bio-section,.lh-section) {
+  margin:0 0 16px!important;padding:8px 0 12px!important;background:transparent!important;
+  border:0!important;box-shadow:none!important;border-radius:0!important;
+}
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="reading"] :is(.fc-section-head,.profile-section-head) {
+  background:none!important;padding:0!important;margin:0!important;border:0!important;
+}
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="reading"] :is(.fc-hero-mark,.fc-section-head .fc-eyebrow) {display:none!important;}
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="reading"] :is(.lead,.fc-copy,.fc-lead,.profile-copy,.memorial-copy,section > p,article > p,section > .wrap > p) {
+  line-height:1.9!important;font-size:1.02rem!important;max-width:none!important;
+}
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="reading"] :is(h3,h4) {line-height:1.55;}
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="reading"] :is(figure,.person-gallery figure,.image-card) {
+  max-width:100%;border-radius:0!important;box-shadow:none!important;
+}
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="reading"] figure img {
+  max-width:100%!important;border-radius:0!important;
+}
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="reading"] figcaption {
+  font-size:.87rem!important;line-height:1.65!important;overflow-wrap:break-word;
+}
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="reading"] :is(.scholarly-record,.research-panel,.source-note,.fc-source-note,.note,.callout,.warning) {
+  border-radius:0!important;box-shadow:none!important;
+}
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="reading"] :is(.fc-grid,.ha-grid) {gap:12px!important;}
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="reading"] :is(.fc-card,.ha-card,.card,.profile-card,.memorial-card) {
+  border-radius:0!important;box-shadow:none!important;transform:none!important;
+}
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="reading"] :is(.fc-card,.ha-card) {
+  background:var(--hs-paper)!important;border:1px solid var(--hs-line)!important;
+}
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="reading"] :is(.fc-breadcrumb,.breadcrumbs,.memorial-breadcrumb,.back,.back-link) {
+  font-size:.88rem!important;line-height:1.6;overflow-wrap:anywhere;
+}
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="reading"] table {
+  border-collapse:collapse;max-width:100%;font-size:.89rem;line-height:1.65;
+}
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="reading"] :is(th,td) {
+  border-color:var(--hs-line)!important;vertical-align:top;overflow-wrap:anywhere;
+}
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="reading"] :is(.table-wrap,.fte-table-wrap,.ency-table) {max-width:100%;overflow-x:auto;}
+/* Keep directories and filters fully functional; make catalogue records
+   crisp, easier to compare and in the same family as article figures. */
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="directory"] > :is(.hero,.fc-hero,.v2-hero,.page-hero,.catalog-hero,.collection-hero,.hskrc-site-people-heading),
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="directory"] :is(.fc-hero,.v2-hero) {
+  width:100%!important;max-width:none!important;min-height:0!important;margin:0 0 22px!important;
+  padding:0 0 16px!important;background:var(--hs-paper)!important;border:0!important;
+  border-radius:0!important;box-shadow:none!important;text-align:start!important;color:var(--hs-ink)!important;
+}
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="directory"] :is(.hero,.fc-hero,.v2-hero,.page-hero,.hskrc-site-people-heading) :is(.lead,.fc-lead,.description,.subtitle,.eyebrow,.kicker,.fc-eyebrow,.v2-kicker) {
+  color:var(--hs-muted)!important;-webkit-text-fill-color:currentColor!important;
+  text-align:start!important;background:none!important;border:0!important;box-shadow:none!important;
+  max-width:950px!important;margin-inline-start:0!important;
+}
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="directory"] :is(.ha-card,.fc-card,.book-card,.v2-card,.entry-card,.person-card,.article-card,.research-card,.record) {
+  border-radius:0!important;box-shadow:none!important;transform:none!important;
+  border-color:var(--hs-line)!important;min-width:0;
+}
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="directory"] :is(.ha-card,.fc-card,.book-card,.v2-card,.entry-card,.person-card,.article-card,.research-card,.record):hover {
+  transform:none!important;border-color:#8eab98!important;
+}
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="directory"] :is(.fc-section,.v2-panel,.catalog-section,.library-tools,.toolbar,.filterbar,.ha-toolbar,.search-panel,.ha-directory) {
+  border-color:var(--hs-line)!important;border-radius:0!important;box-shadow:none!important;
+}
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="directory"] :is(.fc-section-head,.v2-section-head) {
+  padding-inline:0!important;background:transparent!important;
+}
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="directory"] .fc-section-head .fc-eyebrow {display:none!important;}
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="directory"] :is(.ha-grid,.fc-grid,.book-grid,.catalog-grid,.entry-grid,.v2-grid) {gap:14px!important;}
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="directory"] :is(.ha-directory,.library-tools,.filterbar,.toolbar) {background:var(--hs-soft)!important;}
+/* Museum and manuscript exhibits retain their images, viewers and metadata. */
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="directory"] #mu .cover {
+  background:var(--hs-soft)!important;color:var(--hs-ink)!important;border:1px solid var(--hs-line)!important;
+  border-radius:0!important;margin-block:16px 24px!important;align-items:stretch!important;
+}
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="directory"] #mu .cover > div {padding:clamp(17px,3vw,31px)!important;}
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="directory"] #mu .cover img {
+  min-height:210px!important;max-height:345px!important;object-fit:cover!important;
+}
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="directory"] #mu .cover :is(p,small) {color:var(--hs-muted)!important;}
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="directory"] #mu :is(article,details,.strip a) {border-radius:0!important;box-shadow:none!important;border-color:var(--hs-line)!important;}
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="directory"] #ms .ms-cover {
+  background:var(--hs-soft)!important;color:var(--hs-ink)!important;border:1px solid var(--hs-line)!important;
+  border-radius:0!important;padding:clamp(17px,3vw,31px)!important;
+}
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="directory"] #ms .ms-cover :is(a,.ms-stats strong) {color:var(--hs-link)!important;}
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="directory"] #ms :is(article,.ms-panel) {border-radius:0!important;box-shadow:none!important;border-color:var(--hs-line)!important;}
+/* The front page is the entry point to the encyclopaedia, not a splash page.
+   Existing search, collection links, news, artwork and rotating feature stay. */
+html:root[data-theme] body.hskrc-site-home.hskrc-research-home #mainContent {
+  width:min(var(--hs-max),calc(100% - 56px))!important;max-width:var(--hs-max)!important;
+  margin:26px auto 48px!important;padding:clamp(18px,3vw,38px)!important;
+  background:var(--hs-paper)!important;border:1px solid var(--hs-line)!important;box-shadow:none!important;
+}
+html:root[data-theme] body.hskrc-site-home.hskrc-research-home #mainContent > :is(.catalog-wrap,.hskrc-institution-hero,.home-index,.catalog-subject-section) {
+  width:100%!important;max-width:100%!important;margin-inline:auto!important;box-sizing:border-box!important;
+}
+html:root[data-theme] body.hskrc-site-home.hskrc-research-home #mainContent .home-index {
+  margin-block:0 18px!important;padding-block:4px 9px!important;background:none!important;border-bottom:1px solid var(--hs-line)!important;
+}
+html:root[data-theme] body.hskrc-site-home.hskrc-research-home #mainContent .hskrc-institution-hero {
+  margin:0 0 20px!important;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)!important;
+  border:0!important;gap:clamp(20px,4vw,42px)!important;background:var(--hs-paper)!important;
+  align-items:start!important;box-shadow:none!important;
+}
+html:root[data-theme] body.hskrc-site-home.hskrc-research-home #mainContent .hskrc-institution-welcome {
+  padding:8px 0 12px!important;min-height:0!important;gap:14px!important;align-self:start!important;justify-content:flex-start!important;
+}
+html:root[data-theme] body.hskrc-site-home.hskrc-research-home #mainContent .hskrc-institution-welcome #catalogHeroTitle {
+  font-size:clamp(32px,4.1vw,48px)!important;line-height:1.25!important;letter-spacing:normal!important;
+  width:100%;padding-bottom:13px!important;border-bottom:1px solid var(--hs-line)!important;color:var(--hs-heading)!important;
+}
+html[dir="rtl"][data-theme] body.hskrc-site-home.hskrc-research-home #mainContent .hskrc-institution-welcome #catalogHeroTitle {
+  font-family:Vazirmatn,Tahoma,Arial,sans-serif!important;line-height:1.5!important;
+}
+html:root[data-theme] body.hskrc-site-home.hskrc-research-home #mainContent .hskrc-institution-welcome .catalog-hero-description {
+  font-size:1.02rem!important;line-height:1.9!important;color:var(--hs-ink)!important;
+}
+html:root[data-theme] body.hskrc-site-home.hskrc-research-home #mainContent .hskrc-feature-gallery {
+  background:var(--hs-soft)!important;color:var(--hs-ink)!important;border:1px solid var(--hs-line)!important;
+  box-shadow:none!important;min-height:0!important;
+}
+html:root[data-theme] body.hskrc-site-home.hskrc-research-home #mainContent .hskrc-feature-slide>a {
+  height:clamp(190px,22vw,280px)!important;min-height:0!important;flex:0 0 auto!important;
+}
+html:root[data-theme] body.hskrc-site-home.hskrc-research-home #mainContent .hskrc-feature-slide img {
+  min-height:0!important;height:100%!important;object-fit:cover;
+}
+html:root[data-theme] body.hskrc-site-home.hskrc-research-home #mainContent .hskrc-feature-object img {object-fit:contain!important;background:var(--hs-soft)!important;}
+html:root[data-theme] body.hskrc-site-home.hskrc-research-home #mainContent .hskrc-feature-slide figcaption {
+  min-height:0!important;padding:14px 17px!important;gap:7px!important;background:var(--hs-soft)!important;
+}
+html:root[data-theme] body.hskrc-site-home.hskrc-research-home #mainContent .hskrc-feature-slide figcaption h2 {
+  color:var(--hs-heading)!important;-webkit-text-fill-color:currentColor!important;font-size:1.18rem!important;line-height:1.5!important;
+}
+html:root[data-theme] body.hskrc-site-home.hskrc-research-home #mainContent .hskrc-feature-slide figcaption :is(p,a,.hskrc-feature-kind) {
+  color:var(--hs-muted)!important;-webkit-text-fill-color:currentColor!important;
+}
+html:root[data-theme] body.hskrc-site-home.hskrc-research-home #mainContent .hskrc-feature-slide figcaption a {color:var(--hs-link)!important;}
+html:root[data-theme] body.hskrc-site-home.hskrc-research-home #mainContent .hskrc-feature-controls {
+  background:var(--hs-paper)!important;color:var(--hs-muted)!important;border-top:1px solid var(--hs-line)!important;padding:5px 12px!important;
+}
+html:root[data-theme] body.hskrc-site-home.hskrc-research-home #mainContent .hskrc-feature-controls :is(button,.hskrc-feature-position) {
+  color:var(--hs-link)!important;background:transparent!important;border-color:var(--hs-line)!important;
+}
+html:root[data-theme] body.hskrc-site-home.hskrc-research-home #mainContent .hskrc-feature-controls button {width:36px!important;height:36px!important;}
+html:root[data-theme] body.hskrc-site-home.hskrc-research-home #mainContent .hskrc-institution-discovery {
+  margin:10px 0 28px!important;padding:20px 22px!important;border:1px solid var(--hs-line)!important;background:var(--hs-soft)!important;
+}
+html:root[data-theme] body.hskrc-site-home.hskrc-research-home #mainContent .hskrc-institution-intro {
+  padding-block:18px 24px!important;gap:20px!important;
+}
+html:root[data-theme] body.hskrc-site-home.hskrc-research-home #mainContent .hskrc-institution-intro p {
+  font-size:1.01rem!important;line-height:1.9!important;margin-bottom:12px!important;
+}
+html:root[data-theme] body.hskrc-site-home.hskrc-research-home #mainContent :is(.catalog-section,.catalog-subject-section) {
+  padding-block:25px!important;border-color:var(--hs-line)!important;
+}
+html:root[data-theme] body.hskrc-site-home.hskrc-research-home #mainContent :is(.catalog-section-heading h2,.hskrc-institution-intro h2,.hskrc-institution-discovery h2) {
+  font-size:clamp(1.25rem,2.35vw,1.68rem)!important;line-height:1.5!important;color:var(--hs-heading)!important;
+}
+html:root[data-theme] body.hskrc-site-home.hskrc-research-home #mainContent :is(.research-pillars>a,.catalog-subject,.catalog-record,.research-entry-card,.home-guide,.hskrc-editorial-photo) {
+  border-radius:0!important;box-shadow:none!important;transform:none!important;border-color:var(--hs-line)!important;
+}
+/* Transactional pages/admin screens keep their original layout and controls;
+   only a restrained title scale and the shared palette/focus treatments apply. */
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="service"] .hskrc-site-title {
+  font-size:clamp(1.7rem,3.35vw,2.45rem)!important;line-height:1.45!important;letter-spacing:normal!important;
+}
+@media(max-width:1060px) {
+  html:root[data-theme] body.hskrc-site-ency.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header :is(.hskrc-masthead,.hskrc-institution-navrow) {
+    width:calc(100% - 36px)!important;
+  }
+}
+@media(max-width:760px) {
+  html:root[data-theme] body.hskrc-site-ency.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header .hskrc-masthead {
+    width:calc(100% - 24px)!important;min-height:62px!important;gap:5px!important;padding-block:8px!important;
+  }
+  html:root[data-theme] body.hskrc-site-ency.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header .hskrc-global-emblem {
+    width:34px!important;height:34px!important;flex-basis:34px!important;
+  }
+  html:root[data-theme] body.hskrc-site-ency.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header .hskrc-global-brandcopy strong {font-size:17px!important;}
+  html:root[data-theme] body.hskrc-site-ency.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header .hskrc-institution-navrow {width:calc(100% - 24px)!important;min-height:44px!important;}
+  html:root[data-theme] body.hskrc-site-ency.hskrc-shared-ready > .hskrc-global-footer.hskrc-institution-footer .hskrc-global-footer-inner {width:calc(100% - 32px)!important;}
+  html:root body.hskrc-site-ency :is(main,#mainContent,#main-content,#hskrcMain,#memorialMain,#entriesMain,#desk,#hub)[data-hs-encyclopedia="reading"],
+  html:root body.hskrc-site-ency :is(main,#mainContent,#main-content,#hskrcMain,#memorialMain,#entriesMain,#desk,#hub)[data-hs-encyclopedia="directory"],
+  html:root[data-theme] body.hskrc-site-home.hskrc-research-home #mainContent {
+    width:calc(100% - 22px)!important;margin:14px auto 26px!important;padding:17px!important;
+  }
+  html:root body.hskrc-site-directory main .hskrc-page-contents[open] ol {columns:1;}
+  html:root body.hskrc-site-ency main[data-hs-encyclopedia="reading"] :is(.profile-layout,.memorial-layout) {grid-template-columns:minmax(0,1fr)!important;}
+  html:root[data-theme] body.hskrc-site-home.hskrc-research-home #mainContent .hskrc-institution-hero {grid-template-columns:minmax(0,1fr)!important;gap:16px!important;}
+  html:root[data-theme] body.hskrc-site-home.hskrc-research-home #mainContent .hskrc-institution-welcome {padding:0!important;}
+  html:root[data-theme] body.hskrc-site-home.hskrc-research-home #mainContent .hskrc-institution-discovery {padding:15px!important;}
+  html:root[data-theme] body.hskrc-site-home.hskrc-research-home #mainContent .hskrc-institution-intro {grid-template-columns:minmax(0,1fr)!important;gap:9px!important;}
+  html:root body.hskrc-site-ency main[data-hs-encyclopedia="directory"] #mu .cover {grid-template-columns:minmax(0,1fr)!important;}
+}
+@media(prefers-reduced-motion:reduce) {
+  body.hskrc-site-ency .hskrc-page-contents {scroll-behavior:auto;}
+}
+@media print {
+  body.hskrc-site-ency > .hskrc-global-header,body.hskrc-site-ency > .hskrc-global-footer,
+  body.hskrc-site-ency .hskrc-page-contents {display:none!important;}
+  html:root body.hskrc-site-ency main[data-hs-encyclopedia="reading"] {
+    display:block!important;width:100%!important;max-width:none!important;border:0!important;margin:0!important;padding:0!important;
+  }
+}
+
+html:root body.hskrc-site-directory main .hskrc-site-people-heading :is(p,.women-eyebrow,.men-eyebrow,.imam-eyebrow) {
+  color:var(--hs-muted)!important;-webkit-text-fill-color:currentColor!important;
+}
+html:root body.hskrc-site-directory main .hskrc-site-people-heading h1 {color:var(--hs-heading)!important;}

@@ -655,3 +655,17 @@ document.addEventListener("click", function(event) {
 })();
 
 
+
+/* HSKRC shared knowledge-centre reading and collection design. */
+(function(){
+  var current=document.currentScript;
+  var origin=current&&current.src ? current.src : new URL(location.pathname.includes("/generated-articles/")?"../hskrc-global.js":"hskrc-global.js",location.href).href;
+  if(!document.querySelector('link[data-hskrc-ency-site]')){
+    var link=document.createElement('link');
+    link.rel='stylesheet';link.href=new URL('hskrc-site-encyclopedia.css?v=20270101',origin).href;link.setAttribute('data-hskrc-ency-site','');document.head.appendChild(link);
+  }
+  if(!document.querySelector('script[data-hskrc-ency-site]')){
+    var script=document.createElement('script');
+    script.src=new URL('hskrc-site-encyclopedia.js?v=20270101',origin).href;script.defer=true;script.setAttribute('data-hskrc-ency-site','');document.head.appendChild(script);
+  }
+})();
