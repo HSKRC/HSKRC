@@ -494,6 +494,12 @@
   <url><loc>https://hskrc.org/heritage-tusi-trigonometry.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://hskrc.org/heritage-maragha-observatory.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://hskrc.org/heritage-tusi-copernicus.html</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url>
+    <loc>https://hskrc.org/fatimid-territorial-extent.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 
   <url>
     <loc>https://hskrc.org/generated-articles/a-legacy-of-faith-knowledge-and-hope-the-55th-birthday-of-mawlana-shah-rahim-al-hussaini-0dfd3c06.html</loc>
@@ -552,12 +558,6 @@
   <url>
     <loc>https://hskrc.org/generated-articles/حسن-صباح-الموت-و-فرهنگ-ن-زاری-اسماعیلی-مطالعه-ای-تاریخی-و-فرهنگی-23a5fc79.html</loc>
     <lastmod>2026-10-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hskrc.org/fatimid-territorial-extent.html</loc>
-    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
