@@ -971,6 +971,15 @@
       "revised": "2026-12-30",
       "note_en": "Source-based editorial entry, approved for publication by the founder, with AI assistance. No independent specialist peer-review report is linked. The evidence and limitations are stated separately; some cited editions and manuscripts are identified from scholarly catalogues rather than examined in full. The accessible directory links to expanded, claim-specific evidence guides.",
       "note_fa": "مدخل پژوهشی مبتنی بر منابع، با تأیید بنیان‌گذار برای نشر و با کمک هوش مصنوعی. گزارش داوری مستقل متخصص پیوست نشده است. شواهد و محدودیت‌ها جداگانه بیان شده‌اند؛ شماری از نسخه‌ها و تصحیحات از طریق فهرست‌ها و پژوهش‌های علمی شناسایی شده‌اند و متن کامل آن‌ها بررسی نشده است. فهرست دسترس‌پذیر به بررسی‌های تکمیلی و شواهد ویژهٔ هر ادعا پیوند دارد."
+    },
+    {
+      "id": "HSKRC-fatimid-territorial-extent",
+      "path": "fatimid-territorial-extent.html",
+      "title": "The Territorial Extent of the Fatimid Caliphate and Its Share of the World's Land Area",
+      "type": "review",
+      "revised": "2026-12-31",
+      "note_en": "Source-based research note comparing published historical and digital estimates. Neither the original Engel map nor the GIS polygons was independently measured for this edition.",
+      "note_fa": "یادداشت پژوهشی منبع‌محور، با مقایسهٔ برآوردهای تاریخی و دیجیتالی منتشرشده. نقشهٔ اصلی انگل و داده‌های جغرافیایی در این نسخه مستقلاً اندازه‌گیری نشده‌اند."
     }
   ]
 }
