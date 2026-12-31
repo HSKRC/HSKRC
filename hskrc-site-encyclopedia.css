@@ -391,3 +391,14 @@ html:root body.hskrc-site-directory main .hskrc-site-people-heading :is(p,.women
   color:var(--hs-muted)!important;-webkit-text-fill-color:currentColor!important;
 }
 html:root body.hskrc-site-directory main .hskrc-site-people-heading h1 {color:var(--hs-heading)!important;}
+
+/* Preserve text legibility when the old dark hero is converted to paper. */
+html:root body.hskrc-site-directory main[data-hs-encyclopedia="directory"] :is(.hero,.page-hero,.fc-hero,.v2-hero,.hskrc-site-people-heading) > :is(p,small),
+html:root body.hskrc-site-reading main[data-hs-encyclopedia="reading"] :is(.hero,.page-hero,.fc-hero,.profile-hero,.memorial-hero,.bio-head,.ronaq-hero,.yak-hero,.rp-hero,.lh-hero) :is(p,.lead,.subtitle,.eyebrow,.kicker) {
+ color:var(--hs-ink)!important;-webkit-text-fill-color:currentColor!important;
+}
+html:root body.hskrc-site-reading main[data-hs-encyclopedia="reading"] :is(.ronaq-hero,.yak-hero,.rp-hero,.lh-hero) {
+ background:transparent!important;box-shadow:none!important;color:var(--hs-ink)!important;border:0!important;
+}
+html:root body.hskrc-site-ency main[data-hs-encyclopedia="reading"] > :is(section,header,article) > :is(p,small) {color:var(--hs-ink)!important;}
+html:root body.hskrc-site-directory main[data-hs-encyclopedia="directory"] .hero p[dir="rtl"] {text-align:right!important;}
