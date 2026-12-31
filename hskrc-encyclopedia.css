@@ -77,3 +77,8 @@ main.hskrc-encyclopedia{max-width:1270px!important;width:100%;margin:0 auto!impo
 
 .hskrc-encyclopedia .ency-mobile-menu{display:none}
 @media(max-width:895px){.hskrc-encyclopedia .ency-layout>.ency-toc{display:none!important}.hskrc-encyclopedia .ency-mobile-menu{display:block;border:1px solid #d7e0d6;background:#f7faf5;padding:0;margin:14px 0 20px}.hskrc-encyclopedia .ency-mobile-menu summary{cursor:pointer;font-size:.98rem;font-weight:700;color:#245a43;padding:10px 13px}.hskrc-encyclopedia .ency-mobile-menu .ency-toc{border:0;border-top:1px solid #dde5db;background:transparent;max-height:340px;padding:10px 14px}.hskrc-encyclopedia .ency-mobile-menu .ency-toc h2{display:none}}
+
+/* Language editions of the conquest study */
+.hskrc-encyclopedia .ency-content[dir="ltr"] .ency-subtitle{text-align:left}
+.hskrc-encyclopedia .ency-language-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:100%}
+.hskrc-encyclopedia .ency-language-links a{white-space:normal}
