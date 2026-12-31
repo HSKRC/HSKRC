@@ -402,3 +402,8 @@ html:root body.hskrc-site-reading main[data-hs-encyclopedia="reading"] :is(.rona
 }
 html:root body.hskrc-site-ency main[data-hs-encyclopedia="reading"] > :is(section,header,article) > :is(p,small) {color:var(--hs-ink)!important;}
 html:root body.hskrc-site-directory main[data-hs-encyclopedia="directory"] .hero p[dir="rtl"] {text-align:right!important;}
+
+/* Extra marker room prevents clipping list numbers 10–42 on the sticky index. */
+html:root body.hskrc-site-ency main .hskrc-page-contents > nav > ol {
+ padding-inline-start:28px!important;
+}
