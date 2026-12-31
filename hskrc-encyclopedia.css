@@ -1,0 +1,79 @@
+/* HSKRC encyclopedia reading layout — Fatimid collection, 2026.
+   Shared presentation; content and existing anchors stay intact. */
+main.hskrc-encyclopedia{max-width:1270px!important;width:100%;margin:0 auto!important;padding:28px clamp(16px,3vw,38px) 64px!important;box-sizing:border-box;color:#263b33}
+.hskrc-encyclopedia *{box-sizing:border-box}
+.hskrc-encyclopedia .fc-breadcrumb{margin:0 0 19px;font-size:.86rem}
+.hskrc-encyclopedia .ency-layout{display:grid;grid-template-columns:220px minmax(0,1fr);align-items:start;gap:clamp(20px,3.6vw,44px)}
+.hskrc-encyclopedia .ency-content{min-width:0;background:#fff;border:1px solid #e1e5df;border-radius:0;padding:clamp(20px,3.25vw,44px);line-height:1.9;overflow-wrap:break-word;font-size:1.02rem}
+.hskrc-encyclopedia [lang="fa"],html[lang="fa"] .hskrc-encyclopedia .ency-content{font-family:Vazirmatn,"Noto Naskh Arabic",Tahoma,sans-serif}
+.hskrc-encyclopedia [dir="rtl"]{text-align:right}.hskrc-encyclopedia [dir="ltr"]{text-align:left}
+.hskrc-encyclopedia .ency-toc{min-width:0;position:sticky;top:100px;max-height:calc(100vh - 125px);overflow:auto;scrollbar-width:thin;padding:6px 16px 16px 5px;border-inline-end:1px solid #d2dcd3;color:#435c51;line-height:1.55}
+.hskrc-encyclopedia .ency-toc h2{font-size:1.02rem;line-height:1.5;font-weight:700;margin:0 0 12px;padding:0 0 9px;border-bottom:1px solid #d8e0d7;color:#184c3b}
+.hskrc-encyclopedia .ency-toc ol,.hskrc-encyclopedia .ency-toc ul{list-style:none;padding:0;margin:0}
+.hskrc-encyclopedia .ency-toc li{margin:0 0 9px;font-size:.91rem}
+.hskrc-encyclopedia .ency-toc li ul{margin:6px 0 12px;padding-inline-start:13px;border-inline-start:1px solid #d9e2da}
+.hskrc-encyclopedia .ency-toc li li{font-size:.82rem;margin:6px 0}
+.hskrc-encyclopedia .ency-toc a{color:#315e4d;text-decoration:none;display:block;line-height:1.6}
+.hskrc-encyclopedia .ency-toc a:hover,.hskrc-encyclopedia .ency-toc a:focus-visible{text-decoration:underline;color:#0c684c}
+.hskrc-encyclopedia .ency-toc a:focus-visible{outline:2px solid #1a785b;outline-offset:3px}
+.hskrc-encyclopedia .ency-toc .ency-group-link{font-weight:700;color:#164b3a}
+.hskrc-encyclopedia .ency-content h1{font-size:clamp(1.7rem,3.4vw,2.65rem);font-weight:700;color:#183f32;line-height:1.45;letter-spacing:normal;margin:0 0 10px;padding:0 0 16px;border-bottom:1.5px solid #b5c8bb}
+.hskrc-encyclopedia .ency-title,.hskrc-encyclopedia .ency-content .fc-hero{display:block!important;padding:0!important;margin:0 0 20px!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;min-height:0!important;overflow:visible!important;color:inherit}
+.hskrc-encyclopedia .fc-hero-content{max-width:none!important;padding:0!important}
+.hskrc-encyclopedia .fc-hero-mark,.hskrc-encyclopedia .fc-hero .fc-eyebrow,.hskrc-encyclopedia .fc-section-head .fc-eyebrow{display:none!important}
+.hskrc-encyclopedia .ency-subtitle{font-size:.95rem;color:#64766e;line-height:1.65;margin:8px 0 0;text-align:right}
+.hskrc-encyclopedia .ency-meta{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:1px solid #e2e7e1;margin:13px 0 18px;padding:0 0 13px;color:#61726a;font-size:.83rem;line-height:1.7}
+.hskrc-encyclopedia .ency-meta a{background:#f1f6f1;border:1px solid #bfd0c2;padding:6px 11px;text-decoration:none;color:#235a44;font-weight:600;white-space:nowrap}
+.hskrc-encyclopedia .ency-content p,.hskrc-encyclopedia .ency-content .fc-copy{font-size:1.02rem;line-height:1.92;margin:0 0 1em;max-width:none}
+.hskrc-encyclopedia .ency-content .fc-lead{color:#4b6357;font-size:1.04rem;line-height:1.85;max-width:none;margin:12px 0 0}
+.hskrc-encyclopedia .ency-content a{color:#17664b;text-decoration-thickness:1px;text-underline-offset:3px}
+.hskrc-encyclopedia .ency-content a:hover{text-decoration:underline}
+.hskrc-encyclopedia .ency-content section,.hskrc-encyclopedia .ency-content [id]{scroll-margin-top:112px}
+.hskrc-encyclopedia .ency-content .ency-group,.hskrc-encyclopedia .ency-content .ency-section,.hskrc-encyclopedia .ency-content .fc-section,.hskrc-encyclopedia .ency-content .fte-maps,.hskrc-encyclopedia .ency-content .fte-prose{border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:0!important;margin:0!important;max-width:none!important;min-width:0}
+.hskrc-encyclopedia .ency-content .ency-group{clear:both;margin-top:2.2rem!important}
+.hskrc-encyclopedia .ency-content .ency-section{display:flow-root;margin:0 0 1.6rem!important}
+.hskrc-encyclopedia .ency-content .ency-intro{display:flow-root;margin:0 0 1.8rem;line-height:1.92}
+.hskrc-encyclopedia .ency-content .fc-section{margin:2.0rem 0 0!important}
+.hskrc-encyclopedia .fc-section-head{background:none!important;margin:0!important;padding:0!important;border:0!important}
+.hskrc-encyclopedia .ency-content h2,.hskrc-encyclopedia .ency-content .fc-section-title{color:#184b3b;font-size:clamp(1.22rem,2.1vw,1.57rem);font-weight:700;line-height:1.5;margin:1.6rem 0 1rem!important;padding:0 0 7px!important;border-bottom:1px solid #c8d3ca;background:none!important;letter-spacing:normal}
+.hskrc-encyclopedia .ency-content h3{color:#254d3d;font-size:1.17rem;line-height:1.65;margin:1.25rem 0 .6rem;font-weight:700}
+.hskrc-encyclopedia .ency-content .ency-group>h2{margin-top:0!important}
+.hskrc-encyclopedia .ency-content .ency-section h3{margin-top:.6rem}
+.hskrc-encyclopedia .ency-content .ency-abstract{background:#f5f7f3;border-inline-start:3px solid #9cad9f;padding:13px 15px;margin:15px 0!important;font-size:.93rem!important;line-height:1.65!important;font-family:system-ui,sans-serif}
+.hskrc-encyclopedia .ency-content figure{margin:1.1rem 0 1.5rem;padding:0;break-inside:avoid;background:#f7f8f5;border:1px solid #d8e0d7;border-radius:0;overflow:hidden;box-shadow:none}
+.hskrc-encyclopedia .ency-content figure img{display:block;max-width:100%;width:100%;height:auto;object-fit:contain;max-height:none;border-radius:0;margin:0}
+.hskrc-encyclopedia .ency-content figure figcaption{font-size:.86rem;line-height:1.75;padding:10px 12px;color:#3d554a;text-align:inherit}
+.hskrc-encyclopedia .ency-content figure figcaption small,.hskrc-encyclopedia .ency-content .fte-map-credit{display:block;font-size:.75rem;line-height:1.6;color:#64786d;margin-top:5px;overflow-wrap:anywhere}
+.hskrc-encyclopedia .ency-content figure.ency-photo{float:inline-end;width:min(43%,345px);margin:3px 0 13px;margin-inline-start:21px}
+.hskrc-encyclopedia .ency-content figure.ency-map{float:none;width:100%;clear:both;margin:1.15rem 0}
+.hskrc-encyclopedia .ency-content sup.cite-wrap{font-size:.73em;line-height:0;vertical-align:super}
+.hskrc-encyclopedia .ency-content a.cite{font-size:inherit;color:#17664b;text-decoration:none;white-space:nowrap}
+.hskrc-encyclopedia .ency-content a.cite:hover{text-decoration:underline}
+.hskrc-encyclopedia .ency-content .ency-table,.hskrc-encyclopedia .ency-content .fte-table-wrap{width:100%;overflow-x:auto;margin:1.1rem 0 1.7rem;border:0!important;border-radius:0!important}
+.hskrc-encyclopedia .ency-content table{border-collapse:collapse;width:100%;font-size:.89rem;line-height:1.65;margin:0;border:1px solid #c1cec2}
+.hskrc-encyclopedia .ency-content table th,.hskrc-encyclopedia .ency-content table td{text-align:start;vertical-align:top;border:1px solid #d2ddd2;padding:9px 10px;background:none}
+.hskrc-encyclopedia .ency-content table th{background:#edf3ec;color:#244a38;font-weight:700}
+.hskrc-encyclopedia .ency-content table tr:nth-child(even) td{background:#fafbf9}
+.hskrc-encyclopedia .ency-content .reference{padding:10px 0 6px;border-bottom:1px solid #e3e8e1;margin:0;line-height:1.55}
+.hskrc-encyclopedia .ency-content .reference .ref-title{font: .9rem/1.55 system-ui,sans-serif;margin:0 0 4px;overflow-wrap:anywhere}
+.hskrc-encyclopedia .ency-content .reference .ref-comment,.hskrc-encyclopedia .ency-content .creditline{margin:0 0 5px;font-size:.87rem;line-height:1.65}
+.hskrc-encyclopedia .ency-content .creditline{font-family:system-ui,sans-serif}
+.hskrc-encyclopedia .ency-content .ha-jump{display:none!important}
+.hskrc-encyclopedia .ency-content .ha-more-nav{background:transparent!important;border:0!important;border-bottom:1px solid #dde5dc!important;border-radius:0!important;padding:0 0 10px!important;margin:10px 0 16px!important}
+.hskrc-encyclopedia .ency-content .fc-grid{display:block!important;gap:0!important;margin:12px 0!important}
+.hskrc-encyclopedia .ency-content .fc-card{display:block!important;border:0!important;border-bottom:1px solid #e1e7df!important;border-radius:0!important;padding:12px 0!important;box-shadow:none!important;background:none!important;min-height:0!important;transform:none!important;color:inherit}
+.hskrc-encyclopedia .ency-content .fc-card h3{font-size:1.02rem;color:#21634a;margin:2px 0 4px}
+.hskrc-encyclopedia .ency-content .fc-card p{font-size:.93rem;margin:0}
+.hskrc-encyclopedia .ency-content .fc-card-go{display:none!important}
+.hskrc-encyclopedia .ency-content .fc-card-kicker{font-size:.76rem;color:#687b70}
+.hskrc-encyclopedia .ency-content .fte-stat-grid{display:flex;flex-wrap:wrap;gap:0;border-block:1px solid #d8e1d7;margin:15px 0!important}
+.hskrc-encyclopedia .ency-content .fte-stat{flex:1 1 180px;border:0!important;border-radius:0!important;border-inline-end:1px solid #d8e1d7!important;background:#f6f9f4!important;box-shadow:none!important;padding:12px!important}
+.hskrc-encyclopedia .ency-content .fte-stat:last-child{border-inline-end:0!important}
+.hskrc-encyclopedia .ency-content .fte-map{border-radius:0!important;box-shadow:none!important}
+.hskrc-encyclopedia .ency-content .fte-notice,.hskrc-encyclopedia .ency-content .fc-notice{border-radius:0!important;box-shadow:none!important}
+.hskrc-encyclopedia .ency-content .fc-bottom{border-top:1px solid #c8d3ca;padding:15px 0 0;margin-top:2rem}
+@media(max-width:895px){main.hskrc-encyclopedia{padding:18px 12px 40px!important}.hskrc-encyclopedia .ency-layout{grid-template-columns:1fr;gap:12px}.hskrc-encyclopedia .ency-toc{position:static;max-height:245px;overflow:auto;padding:12px 15px;border:1px solid #d6e0d5;background:#f9fbf7}.hskrc-encyclopedia .ency-content{padding:clamp(17px,4vw,28px)}.hskrc-encyclopedia .ency-toc li ul{padding-inline-start:12px}}
+@media(max-width:560px){.hskrc-encyclopedia .ency-content figure.ency-photo{float:none;width:100%;margin:.9rem 0 1.1rem}.hskrc-encyclopedia .ency-content{font-size:1rem}.hskrc-encyclopedia .ency-content h1{font-size:1.64rem}.hskrc-encyclopedia .ency-content table{font-size:.8rem;min-width:430px}.hskrc-encyclopedia .ency-content .fte-stat-grid{display:block}.hskrc-encyclopedia .ency-content .fte-stat{border-inline-end:0!important;border-bottom:1px solid #dae2d8!important}}
+
+.hskrc-encyclopedia .ency-mobile-menu{display:none}
+@media(max-width:895px){.hskrc-encyclopedia .ency-layout>.ency-toc{display:none!important}.hskrc-encyclopedia .ency-mobile-menu{display:block;border:1px solid #d7e0d6;background:#f7faf5;padding:0;margin:14px 0 20px}.hskrc-encyclopedia .ency-mobile-menu summary{cursor:pointer;font-size:.98rem;font-weight:700;color:#245a43;padding:10px 13px}.hskrc-encyclopedia .ency-mobile-menu .ency-toc{border:0;border-top:1px solid #dde5db;background:transparent;max-height:340px;padding:10px 14px}.hskrc-encyclopedia .ency-mobile-menu .ency-toc h2{display:none}}
