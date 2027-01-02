@@ -121,8 +121,16 @@ html[dir="rtl"] .hc-afghan>div{padding:12px 0 12px 14px}
 .hc-about-links{display:flex;gap:10px 20px;flex-wrap:wrap;margin:10px 0}
 .hc-about-links a{font-size:14px;font-weight:650}
 .hskrc-compact-home .hc-art-note{font-size:12px!important;line-height:1.5!important}
-.hskrc-compact-home .catalog-analytics[hidden]{display:none!important}
-.hskrc-compact-home .catalog-analytics:not([hidden]){display:flex!important;flex-wrap:wrap;gap:8px 16px;font-size:12px!important;color:#53665d;margin:0!important}
+.hskrc-compact-home .catalog-analytics{display:block!important;border:1px solid #d8e3db!important;background:#f6f9f6!important;padding:18px!important;margin:16px 0 20px!important;color:#29483c!important;border-radius:8px!important}
+.hskrc-stats-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.hskrc-compact-home .catalog-analytics h2{font-size:20px!important;margin:0!important;color:#23493a!important}
+.hskrc-stats-title a{font-size:13px!important;font-weight:600;text-decoration:underline}
+.hskrc-stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hskrc-stats-grid>div{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid #d8e3db;border-radius:6px;padding:13px 16px;min-width:0}
+.hskrc-stats-grid span{font-size:13px!important;line-height:1.35}
+.hskrc-stats-grid strong{font-size:clamp(25px,4vw,38px)!important;font-weight:700;line-height:1.15;color:#214c3c;font-variant-numeric:tabular-nums}
+.hskrc-compact-home .hskrc-stats-status{margin:10px 0 0!important;color:#53665d!important;font-size:12px!important;line-height:1.5}
+@media(max-width:440px){.hskrc-stats-grid{gap:7px}.hskrc-stats-grid>div{padding:10px}.hskrc-compact-home .catalog-analytics{padding:12px!important}}
 html[data-theme] body.hskrc-compact-page>.hskrc-global-footer .hskrc-global-footer-inner{padding-block:24px 16px!important;gap:20px!important}
 @media(max-width:900px){html[data-theme] body.hskrc-compact-page #mainContent.hskrc-compact-home{width:calc(100% - 28px)!important;margin-block:14px 20px!important}.hc-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.hskrc-compact-home section{margin-bottom:20px!important}}
 @media(max-width:600px){
@@ -463,7 +471,14 @@ html[data-theme] body.hskrc-research-home #mainContent #afghanistan-heritage{bor
 <section class="ed-section ed-library" aria-labelledby="hcLibrary"><div class="ed-heading"><h2 id="hcLibrary" data-en="The supporting library" data-fa="کتابخانهٔ پشتیبان پژوهش">The supporting library</h2><a class="ed-more" href="library.html"><span data-en="All books" data-fa="همه کتاب‌ها">All books</span><span class="ed-arrow" aria-hidden="true">→</span></a></div><div class="ed-book-grid"><a class="ed-book" href="book.html?id=edf92545-91db-4705-ae39-b4acdb1b2a76"><div><h3 data-en="Nasir al-Din Tusi and the Ismailis" data-fa="خواجه نصیرالدین طوسی و اسماعیلیان">Nasir al-Din Tusi and the Ismailis</h3><p data-en="Hamid Malek-Makan" data-fa="حمید ملک‌مکان">Hamid Malek-Makan</p></div><span class="ed-arrow" aria-hidden="true">→</span></a><a class="ed-book" href="book.html?id=c3017f8b-793e-41a4-8995-90f1833ccc2c"><div><h3 data-en="Ismailis after the Mongol conquests" data-fa="اسماعیلیان پس از فتوحات مغول">Ismailis after the Mongol conquests</h3><p data-en="Shafique Virani" data-fa="شفیق ویرانی">Shafique Virani</p></div><span class="ed-arrow" aria-hidden="true">→</span></a><a class="ed-book" href="book.html?id=420485bc-47c2-4d17-94aa-36dd490c562d"><div><h3 data-en="The White Falcon" data-fa="شاهین سپید">The White Falcon</h3><p data-en="Ahmad Ahrar" data-fa="احمد احرار">Ahmad Ahrar</p></div><span class="ed-arrow" aria-hidden="true">→</span></a><a class="ed-book" href="book.html?id=93d10047-8c5c-4454-85d8-c78ae648ee51"><div><h3 data-en="Ismaili castles of the Alborz" data-fa="قلاع اسماعیلیه در رشته‌کوه‌های البرز">Ismaili castles of the Alborz</h3><p data-en="Manouchehr Sotoudeh" data-fa="منوچهر ستوده">Manouchehr Sotoudeh</p></div><span class="ed-arrow" aria-hidden="true">→</span></a></div></section>
 <section class="ed-section ed-institution" aria-labelledby="hskrc-intro-title"><div class="ed-mission"><div><h2 id="hskrc-intro-title" style="color:#fff!important;-webkit-text-fill-color:#fff!important" data-en="About HSKRC" data-fa="دربارهٔ HSKRC">About HSKRC</h2><p data-en="An independent centre for research, documentation and the preservation of Ismaili intellectual and cultural heritage." data-fa="مرکز مستقل پژوهش، مستندسازی و پاسداری از میراث فکری و فرهنگی اسماعیلیان.">An independent centre for research, documentation and the preservation of Ismaili intellectual and cultural heritage.</p></div><div class="ed-mission-actions"><a class="ed-more" href="about.html"><span data-en="Our mission" data-fa="مأموریت ما">Our mission</span><span class="ed-arrow" aria-hidden="true">→</span></a><a class="ed-more" href="project-overview.html#start"><span data-en="Start here" data-fa="از اینجا آغاز کنید">Start here</span><span class="ed-arrow" aria-hidden="true">→</span></a><a class="ed-more" href="contribute.html"><span data-en="Contribute" data-fa="مشارکت">Contribute</span><span class="ed-arrow" aria-hidden="true">→</span></a></div></div><div class="ed-institution-grid"><div><div class="ed-heading"><h2 id="hcTransparency" data-en="Research transparency" data-fa="شفافیت پژوهشی">Research transparency</h2><a class="ed-more" href="research-transparency.html"><span data-en="Research standards" data-fa="معیارهای پژوهش">Research standards</span><span class="ed-arrow" aria-hidden="true">→</span></a></div><div class="ed-link-list"><a class="ed-more" href="editorial-policy.html"><span data-en="Editorial standards" data-fa="استانداردهای نشر">Editorial standards</span><span class="ed-arrow" aria-hidden="true">→</span></a><a class="ed-more" href="management.html"><span data-en="Peer review" data-fa="داوری علمی">Peer review</span><span class="ed-arrow" aria-hidden="true">→</span></a><a class="ed-more" href="sources.html"><span data-en="Documented sources" data-fa="منابع مستند">Documented sources</span><span class="ed-arrow" aria-hidden="true">→</span></a></div></div><div><div class="ed-heading"><h2 id="hcCommunity" data-en="Stay connected" data-fa="با مرکز در تماس باشید">Stay connected</h2><a class="ed-more" href="contact.html"><span data-en="Contact" data-fa="تماس">Contact</span><span class="ed-arrow" aria-hidden="true">→</span></a></div><div class="ed-link-list"><a class="ed-more" href="collections.html#monthly"><span data-en="Monthly newsletter" data-fa="خبرنامهٔ ماهانه">Monthly newsletter</span><span class="ed-arrow" aria-hidden="true">→</span></a><a class="ed-more" href="collections.html#board"><span data-en="Academic board" data-fa="هیئت علمی">Academic board</span><span class="ed-arrow" aria-hidden="true">→</span></a><a class="ed-more" href="community-impact.html#reader-campaign"><span data-en="Reader community" data-fa="جامعهٔ خوانندگان">Reader community</span><span class="ed-arrow" aria-hidden="true">→</span></a><a class="ed-more" href="collections.html#finance"><span data-en="Public reports" data-fa="گزارش‌های عمومی">Public reports</span><span class="ed-arrow" aria-hidden="true">→</span></a></div></div></div></section>
 </div>
-  <section id="hskrcLiveStats" class="catalog-analytics catalog-wrap" aria-live="polite" hidden><span><span data-en="Research community · all-time reach" data-fa="جامعه پژوهشی · آمار کلی" >Research community · all-time reach</span></span><span><strong id="hskrcLiveVisits">—</strong> <span data-en="visits" data-fa="بازدید" >visits</span></span><span><strong id="hskrcLivePageViews">—</strong> <span data-en="page views" data-fa="بازدید صفحه" >page views</span></span></section>
+  <section id="hskrcLiveStats" class="catalog-analytics catalog-wrap" aria-labelledby="hskrcStatsTitle">
+  <div class="hskrc-stats-title"><h2 id="hskrcStatsTitle" data-en="Website reach" data-fa="گسترهٔ دسترسی وب‌سایت">Website reach</h2><a href="community-impact.html#measured-traction" data-en="Details &amp; method" data-fa="جزئیات و روش اندازه‌گیری">Details &amp; method</a></div>
+  <div class="hskrc-stats-grid" aria-live="polite">
+    <div><span data-en="Cumulative page views" data-fa="مجموع بازدید صفحات">Cumulative page views</span><strong id="hskrcLivePageViews">—</strong></div>
+    <div><span data-en="Cumulative visits (not unique people)" data-fa="مجموع مراجعه‌ها (نه افراد یکتا)">Cumulative visits (not unique people)</span><strong id="hskrcLiveVisits">—</strong></div>
+  </div>
+  <p id="hskrcLiveStatus" class="hskrc-stats-status" role="status">Loading Cloudflare statistics…</p>
+</section>
 </main><script id="hskrc-home-gallery-script">
 (function(){
  const gallery=document.querySelector(".hc-gallery");if(!gallery)return;
@@ -481,54 +496,5 @@ html[data-theme] body.hskrc-research-home #mainContent #afghanistan-heritage{bor
 </script><script>(function(){function localise(){const fa=document.documentElement.lang==="fa";document.title=fa?"HSKRC | مرکز مستقل دانش و پژوهش حسن صباح":"HSKRC | Independent Research & Knowledge Centre";const q=document.querySelector(".hc-search input");if(q){q.placeholder=fa?"جست‌وجو در مجموعه‌ها":"Search the collections";q.setAttribute("aria-label",fa?"جست‌وجو در مجموعه‌های پژوهشی":"Search the research collections");}}localise();new MutationObserver(localise).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});})();</script>
 <footer class="catalog-fallback-footer">© 2026 HSKRC · <a href="about.html">About the library</a></footer>
 
-<script id="hskrc-live-stats-script">
-(function(){
-  "use strict";
-
-  const endpoint="https://uwuklryzxexpofcxrbnm.supabase.co/functions/v1/cloudflare-stats";
-  const section=document.getElementById("hskrcLiveStats");
-  const visitsEl=document.getElementById("hskrcLiveVisits");
-  const viewsEl=document.getElementById("hskrcLivePageViews");
-  let lastStats=null;
-
-  function formatNumber(value){
-    const locale=localStorage.getItem("hskrc_language")==="fa" ? "fa-AF" : "en-AU";
-    return new Intl.NumberFormat(locale,{maximumFractionDigits:0}).format(Number(value)||0);
-  }
-
-  function render(stats){
-    if(!section || !visitsEl || !viewsEl) return;
-    lastStats=stats;
-    visitsEl.textContent=formatNumber(stats.visits);
-    viewsEl.textContent=formatNumber(stats.pageViews);
-    section.hidden=false;
-  }
-
-  async function refresh(){
-    try{
-      const response=await fetch(endpoint,{method:"GET",cache:"no-store",headers:{"Accept":"application/json"}});
-      if(!response.ok) return;
-      const stats=await response.json();
-      if(Number.isFinite(Number(stats?.visits)) && Number.isFinite(Number(stats?.pageViews))){
-        render(stats);
-      }
-    }catch(_){
-      // Keep the panel hidden until the secure analytics endpoint is available.
-    }
-  }
-
-  refresh();
-  setInterval(refresh,60000);
-
-  window.addEventListener("storage",function(event){
-    if(event.key==="hskrc_language" && lastStats) render(lastStats);
-  });
-
-  document.addEventListener("click",function(event){
-    if(event.target && event.target.closest && event.target.closest("#languageToggle,#hskrcGlobalLang")){
-      setTimeout(function(){ if(lastStats) render(lastStats); },20);
-    }
-  });
-})();
-</script>
+<script src="hskrc-analytics-display.js?v=20270102" defer></script>
 <script>(function(){const mq=matchMedia("(max-width:600px)");function compact(){const footer=document.querySelector("body>.hskrc-global-footer");if(!footer)return;footer.querySelectorAll(".hskrc-footer-group > h3").forEach(heading=>{const group=heading.parentElement;if(group.closest(".hc-footer-details"))return;const details=document.createElement("details");details.className="hc-footer-details";details.open=!mq.matches;const summary=document.createElement("summary");summary.textContent=heading.textContent;heading.remove();group.before(details);details.append(summary,group);});}function init(){const footer=document.querySelector("body>.hskrc-global-footer");if(!footer)return;compact();new MutationObserver(compact).observe(footer,{childList:true,subtree:true});mq.addEventListener("change",()=>footer.querySelectorAll(".hc-footer-details").forEach(d=>d.open=!mq.matches));}document.addEventListener("DOMContentLoaded",init,{once:true});})();</script></body></html>

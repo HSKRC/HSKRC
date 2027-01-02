@@ -132,12 +132,12 @@ html[data-theme="light"]{--bg:#f6f6f6;--panel:#ffffff;--panel2:#f1f1f1;--text:#2
 </section>
 
 <section class="block" id="measured-traction">
-<div class="head"><div><h2 data-en="Measured Website Reach" data-fa="دسترسی قابل اندازه‌گیری وب‌سایت">Measured Website Reach</h2><p data-en="Cumulative traffic activity from the beginning of analytics monitoring to the present. These figures update automatically and are not unique-person counts." data-fa="مجموع فعالیت ترافیکی از آغاز ثبت آمار تا اکنون. این ارقام به‌صورت خودکار به‌روزرسانی می‌شوند و تعداد افراد یکتا نیستند.">Cumulative traffic activity from the beginning of analytics monitoring to the present. These figures update automatically and are not unique-person counts.</p></div></div>
+<div class="head"><div><h2 data-en="Measured Website Reach" data-fa="دسترسی قابل اندازه‌گیری وب‌سایت">Measured Website Reach</h2><p data-en="Cumulative measured traffic since the configured monitoring start date. Cloudflare RUM estimates may omit unrecorded visits and do not count unique individuals." data-fa="مجموع ترافیک ثبت‌شده از تاریخ آغاز تنظیم‌شده. آمار تقریبی Cloudflare ممکن است مراجعه‌های ثبت‌نشده را شامل نشود و شمار افراد یکتا نیست.">Cumulative measured traffic since the configured monitoring start date. Cloudflare RUM estimates may omit unrecorded visits and do not count unique individuals.</p></div></div>
 <div class="grid">
-<div class="card"><div class="number" id="impactAllTimeVisits">—</div><h3 data-en="All-time Visits" data-fa="مجموع بازدیدها">All-time Visits</h3><p data-en="Cumulative visits recorded by Cloudflare Web Analytics, with automated preservation of the lifetime total." data-fa="مجموع بازدیدهای ثبت‌شده توسط Cloudflare Web Analytics با ذخیره خودکار آمار تجمعی بلندمدت.">Cumulative visits recorded by Cloudflare Web Analytics, with automated preservation of the lifetime total.</p></div>
-<div class="card"><div class="number" id="impactAllTimePageViews">—</div><h3 data-en="All-time Page Views" data-fa="مجموع بازدید صفحات">All-time Page Views</h3><p data-en="Cumulative page views from the start of monitoring to now. Page views are not presented as unique users." data-fa="مجموع بازدید صفحات از آغاز ثبت آمار تا اکنون. بازدید صفحات به‌عنوان کاربران یکتا ارائه نمی‌شود.">Cumulative page views from the start of monitoring to now. Page views are not presented as unique users.</p></div>
+<div class="card"><div class="number" id="impactAllTimeVisits">—</div><h3 data-en="Cumulative visits" data-fa="مجموع مراجعه‌ها">Cumulative visits</h3><p data-en="Cumulative visits recorded by Cloudflare Web Analytics, with automated preservation of the lifetime total." data-fa="مجموع مراجعه‌های ثبت‌شده توسط Cloudflare Web Analytics با ذخیره خودکار آمار تجمعی بلندمدت.">Cumulative visits recorded by Cloudflare Web Analytics, with automated preservation of the lifetime total.</p></div>
+<div class="card"><div class="number" id="impactAllTimePageViews">—</div><h3 data-en="Cumulative page views" data-fa="مجموع بازدید صفحات">Cumulative page views</h3><p data-en="Cumulative page views from the start of monitoring to now. Page views are not presented as unique users." data-fa="مجموع بازدید صفحات از آغاز ثبت آمار تا اکنون. بازدید صفحات به‌عنوان کاربران یکتا ارائه نمی‌شود.">Cumulative page views from the start of monitoring to now. Page views are not presented as unique users.</p></div>
 </div>
-<div id="impactTrafficStatus" class="live-status" data-en="Loading cumulative Cloudflare analytics…" data-fa="در حال بارگذاری آمار تجمعی Cloudflare…">Loading cumulative Cloudflare analytics…</div>
+<div id="impactTrafficStatus" class="live-status" role="status">Loading cumulative Cloudflare analytics…</div>
 </section>
 
 <section class="block" id="sdg-alignment">
@@ -329,82 +329,7 @@ html[data-theme="light"]{--bg:#f6f6f6;--panel:#ffffff;--panel2:#f1f1f1;--text:#2
 })();
 </script>
 
-<script>
-(function(){
-  const endpoint="https://uwuklryzxexpofcxrbnm.supabase.co/functions/v1/cloudflare-stats";
-  const visitsEl=document.getElementById("impactAllTimeVisits");
-  const pageViewsEl=document.getElementById("impactAllTimePageViews");
-  const statusEl=document.getElementById("impactTrafficStatus");
-  let lastStats=null;
-  let fetchedAt=null;
-  let trafficStale=false;
-
-  function currentLang(){
-    return localStorage.getItem("hskrc_language")==="fa" ? "fa" : "en";
-  }
-
-  function formatNumber(value){
-    try{
-      return new Intl.NumberFormat(currentLang()==="fa" ? "fa-AF" : "en-AU",{maximumFractionDigits:0}).format(Number(value)||0);
-    }catch(_){
-      return String(Number(value)||0);
-    }
-  }
-
-  function render(stats){
-    if(!visitsEl || !pageViewsEl) return;
-    lastStats=stats;
-    visitsEl.textContent=formatNumber(stats.visits);
-    pageViewsEl.textContent=formatNumber(stats.pageViews);
-    if(statusEl){
-      statusEl.textContent=currentLang()==="fa"
-        ? "آمار تجمعی از آغاز تا اکنون · به‌روزرسانی خودکار از Cloudflare Web Analytics"
-        : "All-time cumulative analytics · updated automatically from Cloudflare Web Analytics";
-      statusEl.textContent += " · " + (currentLang()==="fa"?"آخرین دریافت: ":"Last retrieved: ") + (fetchedAt?fetchedAt.toLocaleString(currentLang()==="fa"?"fa-AF":"en-GB"):"—");
-      if(trafficStale)statusEl.textContent += currentLang()==="fa"?" · به‌روزرسانی ناموفق؛ ارقام قبلی نمایش داده می‌شوند.":" · Refresh failed; showing previous figures.";
-      statusEl.classList.toggle("ok",!trafficStale);
-    }
-  }
-
-  async function loadTraffic(){
-    try{
-      const response=await fetch(endpoint,{method:"GET",cache:"no-store",headers:{"Accept":"application/json"}});
-      if(!response.ok) throw new Error("Analytics unavailable");
-      const stats=await response.json();
-      if([stats?.visits,stats?.pageViews].every(v=>(typeof v==="number" || (typeof v==="string" && v.trim()!=="")) && Number.isFinite(Number(v)) && Number(v)>=0)){
-        fetchedAt=new Date();trafficStale=false;render(stats);
-      }else{throw new Error("Invalid analytics response");}
-    }catch(_){
-      trafficStale=true;
-      if(lastStats){render(lastStats);return;}
-      if(statusEl){
-        statusEl.textContent=currentLang()==="fa"
-          ? "آمار ترافیک موقتاً در دسترس نیست."
-          : "Traffic analytics are temporarily unavailable.";
-      }
-    }
-  }
-
-  document.addEventListener("DOMContentLoaded",()=>{
-    loadTraffic();
-    setInterval(loadTraffic,60000);
-  });
-
-  document.addEventListener("visibilitychange",()=>{
-    if(!document.hidden) loadTraffic();
-  });
-
-  window.addEventListener("storage",e=>{
-    if(e.key==="hskrc_language" && lastStats) render(lastStats);
-  });
-
-  document.addEventListener("click",e=>{
-    if(e.target && e.target.closest && e.target.closest("#lang,#hskrcGlobalLang")){
-      setTimeout(()=>{ if(lastStats) render(lastStats); },50);
-    }
-  });
-})();
-</script>
+<script src="hskrc-analytics-display.js?v=20270102" defer></script>
 
 <script>
 (function(){

@@ -1015,3 +1015,21 @@ document.addEventListener("click", function(event) {
     script.src=new URL('hskrc-site-encyclopedia.js?v=20270101b',origin).href;script.defer=true;script.setAttribute('data-hskrc-ency-site','');document.head.appendChild(script);
   }
 })();
+
+/* HSKRC Web Analytics fallback for new public pages without the static beacon. */
+(function(){
+  "use strict";
+  if(!["hskrc.org","www.hskrc.org"].includes(location.hostname)) return;
+  const privatePages=new Set(["academic-admin.html","admin.html","content-admin.html","statements-admin.html","account.html","auth.html","unsubscribe.html"]);
+  if(privatePages.has((location.pathname.split("/").pop()||"index.html").toLowerCase())) return;
+  function ensureBeacon(){
+    if(document.querySelector('script[src*="static.cloudflareinsights.com/beacon.min.js"]')) return;
+    const script=document.createElement("script");
+    script.src="https://static.cloudflareinsights.com/beacon.min.js";
+    script.defer=true;
+    script.setAttribute("data-cf-beacon","{\"token\":\"64eb5ce85bc34352b46b995fbba45cf8\"}");
+    document.head.appendChild(script);
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",ensureBeacon,{once:true});
+  else ensureBeacon();
+})();

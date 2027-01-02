@@ -686,6 +686,9 @@ footer {
 </style>
 
 <script src="../hskrc-global.js?v=20261228-light-only" defer></script>
+<!-- Cloudflare Web Analytics: public HSKRC page -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"64eb5ce85bc34352b46b995fbba45cf8"}'></script>
+
 </head>
 
 <body class="notranslate" translate="no" data-fixed-content-language="${lang}">

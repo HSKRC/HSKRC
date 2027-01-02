@@ -2,7 +2,7 @@ name: Preserve Lifetime Analytics
 
 on:
   schedule:
-    - cron: "20 2 * * *"
+    - cron: "20 */6 * * *"
   workflow_dispatch:
 
 jobs:
@@ -11,7 +11,7 @@ jobs:
     steps:
       - name: Refresh cumulative HSKRC analytics
         run: |
-          curl --fail-with-body --silent --show-error \
+          curl --fail-with-body --silent --show-error --retry 3 --max-time 90 \
             -H "Accept: application/json" \
             "https://uwuklryzxexpofcxrbnm.supabase.co/functions/v1/cloudflare-stats" \
-            > /dev/null
+            | jq -e '(.stale != true) and (.visits | type == "number") and (.pageViews | type == "number")' > /dev/null
