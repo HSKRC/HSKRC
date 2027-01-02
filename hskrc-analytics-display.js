@@ -6,6 +6,8 @@
   const views=document.getElementById("hskrcLivePageViews")||document.getElementById("impactAllTimePageViews");
   const status=document.getElementById("hskrcLiveStatus")||document.getElementById("impactTrafficStatus");
   if(!visits||!views||!status) return;
+  // Previously published legacy counter; keep the recorded historical display floor separate from measured data.
+  const historicalPageViewMinimum=4994;
   let data=null, requestFailed=false, pending=false;
   const getLang=()=>document.documentElement.lang.toLowerCase().startsWith("fa")?"fa":"en";
   function numeric(v){return (typeof v==="number"||(typeof v==="string"&&v.trim()!==""))&&Number.isSafeInteger(Number(v))&&Number(v)>=0;}
@@ -16,18 +18,20 @@
     const locale=fa?"fa-AF":"en-AU";
     const number=new Intl.NumberFormat(locale,{maximumFractionDigits:0});
     if(!data){
-      visits.textContent=views.textContent="—";
+      visits.textContent="—";
+      views.textContent=number.format(historicalPageViewMinimum);
       status.textContent=requestFailed?(fa?"آمار فعلاً در دسترس نیست.":"Statistics temporarily unavailable."):(fa?"در حال دریافت آمار Cloudflare…":"Loading Cloudflare statistics…");
       return;
     }
     visits.textContent=number.format(Number(data.visits));
-    views.textContent=number.format(Number(data.pageViews));
+    views.textContent=number.format(Math.max(historicalPageViewMinimum,Number(data.pageViews)));
     const start=new Intl.DateTimeFormat(locale,{dateStyle:"medium",timeZone:"UTC",calendar:"gregory"}).format(new Date(data.analyticsStartDate+"T00:00:00Z"));
     const updated=new Intl.DateTimeFormat(locale,{dateStyle:"medium",timeStyle:"short",timeZone:"Australia/Melbourne",calendar:"gregory"}).format(new Date(data.updatedAt));
     const stale=requestFailed||data.stale===true||Date.now()-Date.parse(data.updatedAt)>15*60*1000;
     status.textContent=fa?
       "دورهٔ ثبت: از "+start+" · آخرین ثبت: "+updated+" (ملبورن) · Cloudflare Web Analytics؛ آمار تقریبی و نه افراد یکتا.":
       "Monitoring since "+start+" · Last recorded: "+updated+" (Melbourne) · Cloudflare Web Analytics; estimates, not unique people.";
+    status.textContent+=fa?" · بازدید صفحات طبق اندازه‌گیری فعلی Cloudflare: "+number.format(Number(data.pageViews))+"؛ حداقل تاریخی شمارنده: "+number.format(historicalPageViewMinimum)+".":" · Currently measured Cloudflare page views: "+number.format(Number(data.pageViews))+"; historical counter minimum: "+number.format(historicalPageViewMinimum)+".";
     if(stale) status.textContent+=fa?" · به‌روزرسانی متوقف؛ آخرین آمار موجود.":" · Refresh delayed; showing last available figures.";
     status.classList.toggle("ok",!stale);
   }
