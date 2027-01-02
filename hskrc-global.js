@@ -90,6 +90,9 @@
     if(f==="research-priorities.html") return "priorities";
     if(f==="afghanistan-ismaili-heritage.html") return "afghanistan";
     if(f==="archives.html") return "archives";
+    if(f==="ismaili-manuscripts.html") return "manuscripts";
+    if(f==="ismaili-fortresses.html") return "fortresses";
+    if(f.startsWith("fatimid-")) return "fatimids";
     if(f==="audiovisual.html") return "av";
     if(f==="museum.html") return "museum";
     if(f==="heritage-map.html") return "heritage";
@@ -129,74 +132,408 @@
 
   // One shared, bilingual information architecture for all public pages.
   const NAV_GROUPS = [
-    {key:"collections", en:"Collections", fa:"مجموعه‌ها", links:[
-      ["library","library.html","Digital library","کتابخانه دیجیتال"],
-      ["archives","archives.html","Digital archive","آرشیف دیجیتال"],
-      ["av","audiovisual.html","Audiovisual archive","آرشیف صوتی و ویدیویی"],
-      ["media","collections.html#media","Media & manuscripts","رسانه و نسخه‌های خطی"],
-      ["museum","museum.html","Digital museum","موزیم دیجیتال"],
-      ["heritage","heritage-map.html","Map & timeline","نقشه و خط زمانی"],
-      ["afghanistan","afghanistan-ismaili-heritage.html","Afghanistan heritage","میراث افغانستان"],
-      ["entries","entries.html","Encyclopaedic entries","مدخل‌های دانشنامه‌ای"],
-      ["people","people.html","Historical figures","شخصیت‌های تاریخی"],
-      ["women","women-ismaili.html","Women","زنان"],
-      ["men","men-ismaili.html","Men","مردان"],
-      ["imams","imams-ismaili.html","Imams","امامان"],
-      ["knowledge","alamut-knowledge-base.html","Alamut knowledge base","پایگاه دانش الموت"],
-      ["fatimids","fatimids.html","Fatimid era","دورهٔ فاطمیان"]
-    ]},
-    {key:"research", en:"Research", fa:"پژوهش", links:[
-      ["priorities","research-priorities.html","Research priorities","اولویت‌های پژوهشی"],
-      ["articles","articles.html","Articles & publications","مقالات و انتشارات"],
-      ["scientificHeritage","ismaili-scientific-heritage.html","Scientific heritage","میراث علمی اسماعیلیان"],
-      ["desk","desk.html","Research desk","میز پژوهش"],
-      ["explorer","research-explorer.html","Research explorer","کاوشگر پژوهش"],
-      ["sources","sources.html","Source registry","بانک منابع"],
-      ["researchers","researchers.html","Researchers","پژوهشگران"],
-      ["review","desk.html#review","Peer review & submissions","داوری علمی و ارسال مقاله"],
-      ["academic","academic-register.html","Research integrity","اعتبار پژوهشی"],
-      ["management","management.html","Editorial workspace","محیط مدیریت و نشر"]
-    ]},
-    {key:"news", en:"News & statements", fa:"اخبار و بیانیه‌ها", links:[
-      ["statements","official-statements.html","Official statements","بیانیه‌های رسمی"],
-      ["monthly","collections.html#monthly","Monthly digest","خبرنامهٔ ماهانه"]
-    ]},
-    {key:"about", en:"About", fa:"درباره مرکز", links:[
-      ["about","about.html","Mission & about HSKRC","مأموریت و معرفی مرکز"],
-      ["founder","founder.html","Founder & CEO","بنیان‌گذار و مدیرعامل"],
-      ["board","collections.html#board","Academic board","هیئت علمی"],
-      ["finance","collections.html#finance","Public reports","گزارش‌های عمومی"],
-      ["standards","editorial-policy.html","Editorial standards","معیارهای نشر"],
-      ["transparency","research-transparency.html","Research transparency","شفافیت پژوهشی"],
-      ["impact","community-impact.html","Community impact","تأثیر اجتماعی"],
-      ["sustainability","sustainability-learning.html","Sustainability & learning","پایداری و آموزش"]
-    ]},
-    {key:"involved", en:"Get involved", fa:"مشارکت", links:[
-      ["involved","get-involved.html","Ways to participate","راه‌های مشارکت"],
-      ["participation","contribute.html","Contribute a source","ارسال منبع"],
-      ["community","research-community.html","Research community","جامعه پژوهشی"],
-      ["join","desk.html#join","Research collaboration","همکاری پژوهشی"],
-      ["support","support.html","Support","حمایت"],
-      ["contact","contact.html","Contact & feedback","تماس و بازخورد"]
-    ]}
-  ];
-
-  // Long dropdowns use labelled, thematic columns rather than one long list.
-  // The existing NAV_GROUPS remain the source of truth for every destination.
-  const NAV_SECTIONS = {
-    collections:[
-      {en:"Library & archives",fa:"کتابخانه و آرشیف",keys:["library","archives","av","media","museum","heritage","afghanistan"]},
-      {en:"History & people",fa:"تاریخ و شخصیت‌ها",keys:["entries","people","women","men","imams","knowledge","fatimids"]}
-    ],
-    research:[
-      {en:"Research tools",fa:"ابزارهای پژوهش",keys:["priorities","desk","explorer","sources","researchers"]},
-      {en:"Publications & review",fa:"انتشارات و داوری",keys:["articles","review","academic","management"]}
-    ],
-    about:[
-      {en:"The centre",fa:"درباره مرکز",keys:["about","founder","impact","sustainability"]},
-      {en:"Governance & reports",fa:"نشر و گزارش‌دهی",keys:["board","finance","standards","transparency"]}
+  {
+    "key": "research",
+    "en": "Research",
+    "fa": "پژوهش",
+    "links": [
+      [
+        "articles",
+        "articles.html",
+        "Articles & publications",
+        "مقالات و انتشارات"
+      ],
+      [
+        "priorities",
+        "research-priorities.html",
+        "Research priorities",
+        "اولویت‌های پژوهشی"
+      ],
+      [
+        "researchers",
+        "researchers.html",
+        "Researchers",
+        "پژوهشگران"
+      ],
+      [
+        "sources",
+        "sources.html",
+        "Source registry",
+        "بانک منابع"
+      ],
+      [
+        "desk",
+        "desk.html",
+        "Research desk",
+        "میز پژوهش"
+      ],
+      [
+        "explorer",
+        "research-explorer.html",
+        "Research explorer",
+        "کاوشگر پژوهش"
+      ],
+      [
+        "review",
+        "desk.html#review",
+        "Peer review & submissions",
+        "داوری علمی و ارسال مقاله"
+      ],
+      [
+        "academic",
+        "academic-register.html",
+        "Research integrity",
+        "اعتبار پژوهشی"
+      ],
+      [
+        "management",
+        "management.html",
+        "Editorial workspace",
+        "محیط مدیریت و نشر"
+      ]
     ]
-  };
+  },
+  {
+    "key": "collections",
+    "en": "Library & collections",
+    "fa": "کتابخانه و مجموعه‌ها",
+    "links": [
+      [
+        "library",
+        "library.html",
+        "Digital library",
+        "کتابخانه دیجیتال"
+      ],
+      [
+        "manuscripts",
+        "ismaili-manuscripts.html",
+        "Manuscript catalogue",
+        "فهرست نسخه‌های خطی"
+      ],
+      [
+        "archives",
+        "archives.html",
+        "Digital archive",
+        "آرشیف دیجیتال"
+      ],
+      [
+        "media",
+        "collections.html#media",
+        "Media & manuscripts",
+        "رسانه و نسخه‌های خطی"
+      ],
+      [
+        "museum",
+        "museum.html",
+        "Digital museum",
+        "موزیم دیجیتال"
+      ],
+      [
+        "av",
+        "audiovisual.html",
+        "Audiovisual archive",
+        "آرشیف صوتی و ویدیویی"
+      ]
+    ]
+  },
+  {
+    "key": "heritage",
+    "en": "History & heritage",
+    "fa": "تاریخ و میراث",
+    "links": [
+      [
+        "entries",
+        "entries.html",
+        "Encyclopaedic entries",
+        "مدخل‌های دانشنامه‌ای"
+      ],
+      [
+        "knowledge",
+        "alamut-knowledge-base.html",
+        "Alamut knowledge base",
+        "پایگاه دانش الموت"
+      ],
+      [
+        "fatimids",
+        "fatimids.html",
+        "Fatimid era",
+        "دورهٔ فاطمیان"
+      ],
+      [
+        "afghanistan",
+        "afghanistan-ismaili-heritage.html",
+        "Afghanistan heritage",
+        "میراث افغانستان"
+      ],
+      [
+        "scientificHeritage",
+        "ismaili-scientific-heritage.html",
+        "Scientific heritage",
+        "میراث علمی اسماعیلیان"
+      ],
+      [
+        "fortresses",
+        "ismaili-fortresses.html",
+        "Historical fortresses",
+        "قلعه‌های تاریخی"
+      ],
+      [
+        "heritage",
+        "heritage-map.html",
+        "Map & timeline",
+        "نقشه و خط زمانی"
+      ],
+      [
+        "people",
+        "people.html",
+        "Historical figures",
+        "شخصیت‌های تاریخی"
+      ],
+      [
+        "imams",
+        "imams-ismaili.html",
+        "Imams",
+        "امامان"
+      ],
+      [
+        "women",
+        "women-ismaili.html",
+        "Women",
+        "زنان"
+      ],
+      [
+        "men",
+        "men-ismaili.html",
+        "Men",
+        "مردان"
+      ]
+    ]
+  },
+  {
+    "key": "news",
+    "en": "News",
+    "fa": "اخبار",
+    "links": [
+      [
+        "statements",
+        "official-statements.html",
+        "Official statements",
+        "بیانیه‌های رسمی"
+      ],
+      [
+        "monthly",
+        "collections.html#monthly",
+        "Monthly digest",
+        "خبرنامهٔ ماهانه"
+      ]
+    ]
+  },
+  {
+    "key": "about",
+    "en": "About & community",
+    "fa": "درباره و جامعه",
+    "links": [
+      [
+        "about",
+        "about.html",
+        "Mission & about HSKRC",
+        "مأموریت و معرفی مرکز"
+      ],
+      [
+        "founder",
+        "founder.html",
+        "Founder & CEO",
+        "بنیان‌گذار و مدیرعامل"
+      ],
+      [
+        "board",
+        "collections.html#board",
+        "Academic board",
+        "هیئت علمی"
+      ],
+      [
+        "impact",
+        "community-impact.html",
+        "Community impact",
+        "تأثیر اجتماعی"
+      ],
+      [
+        "sustainability",
+        "sustainability-learning.html",
+        "Sustainability & learning",
+        "پایداری و آموزش"
+      ],
+      [
+        "finance",
+        "collections.html#finance",
+        "Public reports",
+        "گزارش‌های عمومی"
+      ],
+      [
+        "standards",
+        "editorial-policy.html",
+        "Editorial standards",
+        "معیارهای نشر"
+      ],
+      [
+        "transparency",
+        "research-transparency.html",
+        "Research transparency",
+        "شفافیت پژوهشی"
+      ],
+      [
+        "involved",
+        "get-involved.html",
+        "Ways to participate",
+        "راه‌های مشارکت"
+      ],
+      [
+        "participation",
+        "contribute.html",
+        "Contribute a source",
+        "ارسال منبع"
+      ],
+      [
+        "community",
+        "research-community.html",
+        "Research community",
+        "جامعه پژوهشی"
+      ],
+      [
+        "join",
+        "desk.html#join",
+        "Research collaboration",
+        "همکاری پژوهشی"
+      ],
+      [
+        "support",
+        "support.html",
+        "Support",
+        "حمایت"
+      ],
+      [
+        "contact",
+        "contact.html",
+        "Contact & feedback",
+        "تماس و بازخورد"
+      ]
+    ]
+  }
+];
+  const NAV_SECTIONS = {
+  "research": [
+    {
+      "en": "Research resources",
+      "fa": "منابع پژوهشی",
+      "keys": [
+        "articles",
+        "priorities",
+        "researchers",
+        "sources",
+        "desk",
+        "explorer"
+      ]
+    },
+    {
+      "en": "Publishing & review",
+      "fa": "نشر و داوری",
+      "keys": [
+        "review",
+        "academic",
+        "management"
+      ]
+    }
+  ],
+  "collections": [
+    {
+      "en": "Library & manuscripts",
+      "fa": "کتابخانه و نسخه‌های خطی",
+      "keys": [
+        "library",
+        "manuscripts",
+        "archives",
+        "media"
+      ]
+    },
+    {
+      "en": "Digital collections",
+      "fa": "مجموعه‌های دیجیتال",
+      "keys": [
+        "museum",
+        "av"
+      ]
+    }
+  ],
+  "heritage": [
+    {
+      "en": "Historical studies",
+      "fa": "مطالعات تاریخی",
+      "keys": [
+        "entries",
+        "knowledge",
+        "fatimids",
+        "afghanistan",
+        "scientificHeritage",
+        "fortresses",
+        "heritage"
+      ]
+    },
+    {
+      "en": "People",
+      "fa": "شخصیت‌ها",
+      "keys": [
+        "people",
+        "imams",
+        "women",
+        "men"
+      ]
+    }
+  ],
+  "news": [
+    {
+      "en": "Updates",
+      "fa": "تازه‌ها",
+      "keys": [
+        "statements",
+        "monthly"
+      ]
+    }
+  ],
+  "about": [
+    {
+      "en": "The centre",
+      "fa": "درباره مرکز",
+      "keys": [
+        "about",
+        "founder",
+        "board",
+        "impact",
+        "sustainability"
+      ]
+    },
+    {
+      "en": "Governance",
+      "fa": "اداره و شفافیت",
+      "keys": [
+        "finance",
+        "standards",
+        "transparency"
+      ]
+    },
+    {
+      "en": "Get involved",
+      "fa": "مشارکت",
+      "keys": [
+        "involved",
+        "participation",
+        "community",
+        "join",
+        "support",
+        "contact"
+      ]
+    }
+  ]
+};
 
   function renderNavPanel(group, language){
     const linkMarkup=([key,href,en,fa])=>navLink(key,href,language==="fa"?fa:en);
@@ -243,13 +580,23 @@
     });
   }
 
+  // Scoped, compact site navigation.
+  function installMinimalNavigationStyle(){
+    if(document.getElementById('hskrcMinimalNavStyle')) return;
+    const style=document.createElement('style');
+    style.id='hskrcMinimalNavStyle';
+    style.textContent="\nhtml:root[data-theme] body.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header.hskrc-minimal-header{--ih-surface:#fff;--ih-text:#183b34;--ih-muted:#5e7069;--ih-line:#e1e7e3;--ih-nav:#fff;--ih-nav-text:#183b34;--ih-nav-hover:#edf5f1;--ih-gold:#96733a;border-top:2px solid #a88a54!important;border-bottom:1px solid #dfe6e1!important;box-shadow:none!important}\nhtml:root[data-theme] body.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header.hskrc-minimal-header .hskrc-masthead{min-height:78px!important;padding:9px 0!important;width:min(1320px,calc(100% - 64px))!important}\nhtml:root[data-theme] body.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header.hskrc-minimal-header .hskrc-global-emblem{width:44px!important;height:44px!important;flex-basis:44px!important}\nhtml:root[data-theme] body.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header.hskrc-minimal-header .hskrc-global-brandcopy strong{font-size:21px!important;letter-spacing:.07em!important}\nhtml:root[data-theme] body.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header.hskrc-minimal-header .hskrc-global-brandcopy small{font-size:12px!important}\nhtml:root[data-theme] body.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header.hskrc-minimal-header .hskrc-global-actions :is(a,button){border:0!important;border-radius:0!important;font-size:14px!important;font-weight:500!important;padding:8px 12px!important}\nhtml:root[data-theme] body.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header.hskrc-minimal-header .hskrc-global-actions :is(a,button):hover{background:#edf5f1!important}\nhtml:root[data-theme] body.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header.hskrc-minimal-header .hskrc-global-actions .hskrc-global-lang{border-inline-start:1px solid #dfe6e1!important}\nhtml:root[data-theme] body.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header.hskrc-minimal-header .hskrc-institution-navband{background:#fff!important;border-top:1px solid #e5ebe7!important;border-bottom:0!important}\nhtml:root[data-theme] body.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header.hskrc-minimal-header .hskrc-institution-navrow{width:min(1320px,calc(100% - 64px));min-height:49px;gap:16px}\nhtml:root[data-theme] body.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header.hskrc-minimal-header #hskrcPrimaryNav.hskrc-grouped-nav{gap:0!important;--hskrc-nav-selected:#edf5f1;--hskrc-nav-line:#e1e7e3;--hskrc-nav-accent:#96733a}\nhtml:root[data-theme] body.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header.hskrc-minimal-header #hskrcPrimaryNav .hskrc-nav-group > summary{min-height:49px!important;padding:10px clamp(10px,1.65vw,24px)!important;font:550 15px/1.4 system-ui,Tahoma,sans-serif!important;color:#183b34!important}\nhtml:root[data-theme] body.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header.hskrc-minimal-header #hskrcPrimaryNav .hskrc-nav-group:is([open],.is-current) > summary,html:root[data-theme] body.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header.hskrc-minimal-header #hskrcPrimaryNav .hskrc-nav-group > summary:hover{background:#f1f6f3!important;box-shadow:inset 0 -2px #96733a!important}\nhtml:root[data-theme] body.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header.hskrc-minimal-header #hskrcPrimaryNav .hskrc-nav-panel{padding:24px 28px!important;border:1px solid #dfe6e1!important;border-top:2px solid #96733a!important;box-shadow:0 14px 28px #17382f16!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:32px!important;max-height:min(65vh,550px)!important;background:#fff!important}\nhtml:root[data-theme] body.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header.hskrc-minimal-header #hskrcPrimaryNav [data-nav-group=\"about\"] .hskrc-nav-panel{grid-template-columns:repeat(3,minmax(0,1fr))!important}\nhtml:root[data-theme] body.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header.hskrc-minimal-header #hskrcPrimaryNav [data-nav-group=\"news\"] .hskrc-nav-panel{grid-template-columns:minmax(0,1fr)!important;width:min(100%,420px)!important;inset-inline-start:auto!important;inset-inline-end:0!important}\nhtml:root[data-theme] body.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header.hskrc-minimal-header #hskrcPrimaryNav .hskrc-nav-section-label{font:650 13px/1.5 system-ui,Tahoma,sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:#65766f!important;padding:0 10px 10px!important;margin-bottom:7px!important}\nhtml:root[data-theme] body.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header.hskrc-minimal-header #hskrcPrimaryNav .hskrc-nav-section + .hskrc-nav-section{padding-inline-start:24px!important}\nhtml:root[data-theme] body.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header.hskrc-minimal-header #hskrcPrimaryNav .hskrc-nav-panel a.hskrc-global-navlink{font:500 15px/1.45 system-ui,Tahoma,sans-serif!important;min-height:42px!important;border:0!important;padding:8px 10px!important}\nhtml:root[data-theme] body.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header.hskrc-minimal-header #hskrcPrimaryNav .hskrc-nav-panel a.hskrc-global-navlink:is(:hover,.is-active){background:#edf5f1!important;color:#183b34!important}\nhtml:root[data-theme] body.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header.hskrc-minimal-header .hskrc-institution-search{color:#183b34!important;border-inline-start:1px solid #e1e7e3!important;padding:8px 10px 8px 18px!important;font-weight:550!important;background:transparent!important}\nhtml:root[data-theme] body.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header.hskrc-minimal-header .hskrc-institution-search:hover{background:#edf5f1!important}\n@media(max-width:1060px){html:root[data-theme] body.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header.hskrc-minimal-header .hskrc-masthead,html:root[data-theme] body.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header.hskrc-minimal-header .hskrc-institution-navrow{width:calc(100% - 32px)!important}html:root[data-theme] body.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header.hskrc-minimal-header #hskrcPrimaryNav .hskrc-nav-group > summary{padding-inline:10px!important;font-size:14px!important}}\n@media(max-width:900px){\nhtml:root[data-theme] body.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header.hskrc-minimal-header .hskrc-masthead{width:calc(100% - 24px)!important;min-height:66px!important;gap:8px!important;flex-wrap:nowrap!important}\nhtml:root[data-theme] body.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header.hskrc-minimal-header .hskrc-global-brand{gap:8px!important}\nhtml:root[data-theme] body.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header.hskrc-minimal-header .hskrc-global-brandcopy strong{font-size:18px!important}\nhtml:root[data-theme] body.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header.hskrc-minimal-header .hskrc-global-brandcopy small{display:none!important}\nhtml:root[data-theme] body.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header.hskrc-minimal-header .hskrc-global-emblem{width:36px!important;height:36px!important;flex-basis:36px!important}\nhtml:root[data-theme] body.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header.hskrc-minimal-header .hskrc-global-actions .hskrc-utility-link{display:none!important}\nhtml:root[data-theme] body.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header.hskrc-minimal-header .hskrc-global-actions :is(a,button){padding:6px 8px!important;font-size:13px!important;min-height:44px!important}\nhtml:root[data-theme] body.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header.hskrc-minimal-header .hskrc-institution-navrow{width:calc(100% - 24px)!important;min-height:46px;gap:0;flex-wrap:wrap}\nhtml:root[data-theme] body.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header.hskrc-minimal-header .hskrc-menu-toggle{display:flex!important;color:#183b34!important;background:transparent!important;border:0!important;margin:0!important;min-height:46px!important;font:550 15px/1.4 system-ui,Tahoma,sans-serif!important;order:0!important;align-items:center!important;gap:10px!important;box-shadow:none!important}\nhtml:root[data-theme] body.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header.hskrc-minimal-header .hskrc-institution-search{order:1!important;border:0!important}\nhtml:root[data-theme] body.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header.hskrc-minimal-header #hskrcPrimaryNav.hskrc-grouped-nav{display:none!important;width:100%!important;flex:1 0 100%!important;order:2!important;overflow:auto!important;max-height:65dvh!important}\nhtml:root[data-theme] body.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header.hskrc-minimal-header #hskrcPrimaryNav.hskrc-grouped-nav.is-open{display:grid!important;grid-template-columns:1fr!important;gap:0!important;padding:0 0 10px!important}\nhtml:root[data-theme] body.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header.hskrc-minimal-header #hskrcPrimaryNav .hskrc-nav-group > summary{justify-content:space-between!important;width:100%!important;height:auto!important;min-height:46px!important;padding:10px 8px!important}\nhtml:root[data-theme] body.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header.hskrc-minimal-header #hskrcPrimaryNav .hskrc-nav-group[open] .hskrc-nav-panel{display:grid!important;position:static!important;width:100%!important;max-width:100%!important;grid-template-columns:1fr!important;gap:12px!important;padding:12px!important;max-height:none!important;overflow:visible!important;border:0!important;border-inline-start:2px solid #96733a!important;box-shadow:none!important}\nhtml:root[data-theme] body.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header.hskrc-minimal-header #hskrcPrimaryNav .hskrc-nav-section + .hskrc-nav-section{border-inline-start:0!important;border-block-start:1px solid #e1e7e3!important;padding-inline-start:0!important;padding-block-start:12px!important}\n}\n@media(max-width:360px){html:root[data-theme] body.hskrc-shared-ready > .hskrc-global-header.hskrc-institution-header.hskrc-minimal-header .hskrc-global-actions :is(a,button){padding:6px!important;font-size:12px!important}}\n";
+    document.head.appendChild(style);
+  }
+
   function renderHeader(){
     const L=LABELS[lang()];
     const loggedIn=storedSessionActive();
     const accountText=loggedIn ? L.myAccount : L.account;
     const accountHref=loggedIn ? sitePath("account.html") : sitePath("auth.html");
     const header=document.createElement("header");
-    header.className="hskrc-global-header hskrc-institution-header";
+    header.className="hskrc-global-header hskrc-institution-header hskrc-minimal-header";
+    installMinimalNavigationStyle();
     header.innerHTML=`
       <div class="hskrc-global-shell hskrc-masthead">
         <a class="hskrc-global-brand" href="${sitePath("index.html")}" aria-label="HSKRC Home">
@@ -270,7 +617,6 @@
         <div class="hskrc-institution-navrow">
           <button class="hskrc-menu-toggle" id="hskrcMenuToggle" aria-expanded="false" aria-controls="hskrcPrimaryNav" type="button">${lang()==="fa"?"منو":"Menu"} <span aria-hidden="true">☰</span></button>
           <nav id="hskrcPrimaryNav" class="hskrc-global-nav hskrc-grouped-nav" dir="${lang()==="fa"?"rtl":"ltr"}" aria-label="${lang()==="fa"?"منوی اصلی":"Primary navigation"}">
-            ${navLink("home","index.html",L.home)}
             ${NAV_GROUPS.map(renderNavGroup).join("")}
           </nav>
           <a class="hskrc-institution-search" href="${sitePath("research-explorer.html")}" aria-label="${lang()==="fa"?"جست‌وجو":"Search"}"><span class="hskrc-search-glyph" aria-hidden="true"></span><span data-en="Search" data-fa="جست‌وجو">${lang()==="fa"?"جست‌وجو":"Search"}</span></a>
@@ -450,7 +796,7 @@
     const primaryNav=document.getElementById("hskrcPrimaryNav");
     const closeMenu=()=>{menuToggle.setAttribute("aria-expanded","false");primaryNav.classList.remove("is-open");closeGroups();};
     primaryNav.addEventListener("click",e=>{if(e.target.closest("a[href]")) closeMenu();});
-    window.matchMedia("(max-width: 760px)").addEventListener("change",closeMenu);
+    window.matchMedia("(max-width: 900px)").addEventListener("change",closeMenu);
     menuToggle.addEventListener("click",()=>{
       const open=menuToggle.getAttribute("aria-expanded")!=="true";
       menuToggle.setAttribute("aria-expanded",String(open));primaryNav.classList.toggle("is-open",open);
