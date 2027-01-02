@@ -13,10 +13,26 @@
   function numeric(v){return (typeof v==="number"||(typeof v==="string"&&v.trim()!==""))&&Number.isSafeInteger(Number(v))&&Number(v)>=0;}
   function validDate(v){return typeof v==="string"&&Number.isFinite(Date.parse(v));}
   function validPayload(v){return v&&numeric(v.visits)&&numeric(v.pageViews)&&validDate(v.analyticsStartDate)&&validDate(v.updatedAt);}
+  function renderGrowthGoal(fa,locale,number){
+    const panel=document.querySelector("[data-hskrc-growth-target]");
+    if(!panel)return;
+    const target=Number(panel.dataset.hskrcGrowthTarget);
+    const goal=panel.querySelector("#hskrcGrowthTargetNumber"), bar=panel.querySelector("#hskrcGrowthProgress"), note=panel.querySelector("#hskrcGrowthProgressText");
+    if(!goal||!bar||!note||!Number.isSafeInteger(target)||target<=0)return;
+    goal.textContent=number.format(target);
+    bar.setAttribute("aria-label",fa?"پیشرفت به سوی هدف بازدید صفحات":"Progress toward the page-view growth target");
+    if(!data){bar.removeAttribute("value");note.textContent=fa?"در انتظار آمار اندازه‌گیری‌شدهٔ Cloudflare…":"Awaiting measured Cloudflare statistics…";return;}
+    const measured=Number(data.pageViews), ratio=measured/target;
+    bar.value=Math.min(target,measured);
+    const percentage=new Intl.NumberFormat(locale,{style:"percent",maximumFractionDigits:1}).format(ratio);
+    note.textContent=fa?number.format(measured)+" بازدید اندازه‌گیری‌شدهٔ Cloudflare · "+percentage+" از هدف":number.format(measured)+" measured Cloudflare page views · "+percentage+" of target";
+    if(requestFailed||data.stale===true||Date.now()-Date.parse(data.updatedAt)>15*60*1000)note.textContent+=fa?" (آخرین آمار موجود)":" (last available figures)";
+  }
   function render(){
     const fa=getLang()==="fa";
     const locale=fa?"fa-AF":"en-AU";
     const number=new Intl.NumberFormat(locale,{maximumFractionDigits:0});
+    renderGrowthGoal(fa,locale,number);
     if(!data){
       visits.textContent="—";
       views.textContent=number.format(historicalPageViewMinimum);

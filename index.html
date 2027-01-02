@@ -442,7 +442,15 @@ html[data-theme] body.hskrc-research-home #mainContent .catalog-section{padding-
 html[data-theme] body.hskrc-research-home #mainContent #afghanistan-heritage{border-block:1px solid var(--home-line);scroll-margin-top:100px}
 #mainContent :is(a,button,input):focus-visible{outline:3px solid #28604f;outline-offset:3px}
 @media(max-width:760px){#mainContent .home-index,#mainContent .home-end{width:calc(100% - 32px);gap:8px;margin:14px auto}#mainContent .home-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#mainContent .home-index a{font-size:14px;padding:8px 4px}html[data-theme] body.hskrc-research-home #mainContent .catalog-hero-copy{padding:25px 18px!important}}
-</style></head><body class="hskrc-unified hskrc-compact-page">
+</style>
+<style id="hskrc-growth-target-style">
+.hskrc-growth-target{margin-block:16px 0;padding:15px 17px;border:1px solid #ceded1;border-radius:8px;background:#f7faf7;color:#29483c}
+.hskrc-growth-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:14px;font-weight:650}
+.hskrc-growth-head strong{font-size:clamp(24px,4vw,32px);line-height:1.2;font-variant-numeric:tabular-nums;color:#214c3c}
+.hskrc-growth-target progress{display:block;appearance:auto;width:100%;height:12px;margin-block:9px;accent-color:#48795a}
+.hskrc-growth-target p,.hskrc-compact-home .hskrc-growth-target p{margin:5px 0 0!important;color:#53665d!important;font-size:12px!important;line-height:1.5}
+</style>
+</head><body class="hskrc-unified hskrc-compact-page">
 <header class="catalog-fallback-header"><a href="index.html">HSKRC</a><nav><a href="library.html">Digital library</a><a href="articles.html">Research</a><a href="about.html">About</a></nav></header>
 
 <main id="mainContent" class="hskrc-compact-home"><nav class="hc-shortcuts" aria-label="Quick links"><a href="official-statements.html" data-en="Official statements" data-fa="بیانیه‌های رسمی">Official statements</a><a href="desk.html" data-en="Research desk" data-fa="میز پژوهش">Research desk</a><a href="collections.html" data-en="Media archive" data-fa="آرشیف چندرسانه‌ای">Media archive</a><a href="management.html" data-en="Peer review" data-fa="داوری علمی">Peer review</a><a href="collections.html#monthly" data-en="Monthly digest" data-fa="خبرنامه">Monthly digest</a><a href="collections.html#finance" data-en="Public reports" data-fa="گزارش‌ها">Public reports</a></nav>
@@ -478,6 +486,12 @@ html[data-theme] body.hskrc-research-home #mainContent #afghanistan-heritage{bor
     <div><span data-en="Cumulative visits (not unique people)" data-fa="مجموع مراجعه‌ها (نه افراد یکتا)">Cumulative visits (not unique people)</span><strong id="hskrcLiveVisits">—</strong></div>
   </div>
   <p id="hskrcLiveStatus" class="hskrc-stats-status" role="status">Loading Cloudflare statistics…</p>
+<div class="hskrc-growth-target" data-hskrc-growth-target="31286">
+  <div class="hskrc-growth-head"><span data-en="Page-view growth target" data-fa="هدف رشد بازدید صفحات">Page-view growth target</span><strong id="hskrcGrowthTargetNumber">31,286</strong></div>
+  <progress id="hskrcGrowthProgress" max="31286" aria-label="Progress toward the page-view growth target"></progress>
+  <p id="hskrcGrowthProgressText" role="status">Progress calculated from measured Cloudflare page views.</p>
+  <p class="hskrc-growth-note" data-en="Planning target only — not achieved or counted traffic." data-fa="تنها هدف برنامه‌ریزی‌شده است؛ نه بازدید ثبت‌شده یا تحقق‌یافته.">Planning target only — not achieved or counted traffic.</p>
+</div>
 </section>
 </main><script id="hskrc-home-gallery-script">
 (function(){
@@ -496,5 +510,5 @@ html[data-theme] body.hskrc-research-home #mainContent #afghanistan-heritage{bor
 </script><script>(function(){function localise(){const fa=document.documentElement.lang==="fa";document.title=fa?"HSKRC | مرکز مستقل دانش و پژوهش حسن صباح":"HSKRC | Independent Research & Knowledge Centre";const q=document.querySelector(".hc-search input");if(q){q.placeholder=fa?"جست‌وجو در مجموعه‌ها":"Search the collections";q.setAttribute("aria-label",fa?"جست‌وجو در مجموعه‌های پژوهشی":"Search the research collections");}}localise();new MutationObserver(localise).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});})();</script>
 <footer class="catalog-fallback-footer">© 2026 HSKRC · <a href="about.html">About the library</a></footer>
 
-<script src="hskrc-analytics-display.js?v=20270102b" defer></script>
+<script src="hskrc-analytics-display.js?v=20270102c" defer></script>
 <script>(function(){const mq=matchMedia("(max-width:600px)");function compact(){const footer=document.querySelector("body>.hskrc-global-footer");if(!footer)return;footer.querySelectorAll(".hskrc-footer-group > h3").forEach(heading=>{const group=heading.parentElement;if(group.closest(".hc-footer-details"))return;const details=document.createElement("details");details.className="hc-footer-details";details.open=!mq.matches;const summary=document.createElement("summary");summary.textContent=heading.textContent;heading.remove();group.before(details);details.append(summary,group);});}function init(){const footer=document.querySelector("body>.hskrc-global-footer");if(!footer)return;compact();new MutationObserver(compact).observe(footer,{childList:true,subtree:true});mq.addEventListener("change",()=>footer.querySelectorAll(".hc-footer-details").forEach(d=>d.open=!mq.matches));}document.addEventListener("DOMContentLoaded",init,{once:true});})();</script></body></html>

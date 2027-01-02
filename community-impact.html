@@ -83,7 +83,15 @@ html[data-theme="light"]{--bg:#f6f6f6;--panel:#ffffff;--panel2:#f1f1f1;--text:#2
 .reader-results-link{font-weight:700;color:var(--gold2)}
 @media(max-width:650px){.reader-results-grid{grid-template-columns:1fr}.reader-results-outcomes{grid-template-columns:1fr}.reader-results-cta{width:100%}}
 @media print{.reader-results-cta{display:none}.reader-results-stat,.reader-results-progress{break-inside:avoid}}
-</style></head>
+</style>
+<style id="hskrc-growth-target-style">
+.hskrc-growth-target{margin-block:16px 0;padding:15px 17px;border:1px solid #ceded1;border-radius:8px;background:#f7faf7;color:#29483c}
+.hskrc-growth-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:14px;font-weight:650}
+.hskrc-growth-head strong{font-size:clamp(24px,4vw,32px);line-height:1.2;font-variant-numeric:tabular-nums;color:#214c3c}
+.hskrc-growth-target progress{display:block;appearance:auto;width:100%;height:12px;margin-block:9px;accent-color:#48795a}
+.hskrc-growth-target p,.hskrc-compact-home .hskrc-growth-target p{margin:5px 0 0!important;color:#53665d!important;font-size:12px!important;line-height:1.5}
+</style>
+</head>
 <body class="hskrc-unified">
 <button id="lang" class="legacy-lang" aria-hidden="true"></button>
 <main class="page">
@@ -138,6 +146,14 @@ html[data-theme="light"]{--bg:#f6f6f6;--panel:#ffffff;--panel2:#f1f1f1;--text:#2
 <div class="card"><div class="number" id="impactAllTimePageViews">4,994</div><h3 data-en="Page-view counter (historical minimum)" data-fa="شمارندهٔ بازدید صفحات (با حفظ رقم تاریخی)">Page-view counter (historical minimum)</h3><p data-en="The previously displayed figure of 4,994 is retained as the display minimum. The current Cloudflare measurement appears separately below; no unmeasured visits are added." data-fa="رقم قبلاً نمایش‌داده‌شدهٔ 4,994 به‌عنوان حداقل شمارنده حفظ می‌شود. رقم فعلی Cloudflare جداگانه در پایین آمده است؛ هیچ بازدید ثبت‌نشده‌ای اضافه نمی‌شود.">The previously displayed figure of 4,994 is retained as the display minimum. The current Cloudflare measurement appears separately below; no unmeasured visits are added.</p></div>
 </div>
 <div id="impactTrafficStatus" class="live-status" role="status">Loading cumulative Cloudflare analytics…</div>
+<div class="hskrc-growth-target" data-hskrc-growth-target="31286">
+  <div class="hskrc-growth-head"><span data-en="Page-view growth target" data-fa="هدف رشد بازدید صفحات">Page-view growth target</span><strong id="hskrcGrowthTargetNumber">31,286</strong></div>
+  <progress id="hskrcGrowthProgress" max="31286" aria-label="Progress toward the page-view growth target"></progress>
+  <p id="hskrcGrowthProgressText" role="status">Progress calculated from measured Cloudflare page views.</p>
+  <p class="hskrc-growth-note" data-en="Planning target only — not achieved or counted traffic." data-fa="تنها هدف برنامه‌ریزی‌شده است؛ نه بازدید ثبت‌شده یا تحقق‌یافته.">Planning target only — not achieved or counted traffic.</p>
+
+<p class="hskrc-growth-note" data-en="This planning goal uses a hypothetical equal-traffic-per-page scenario, based on the previously reported 4,994 views and the expanded coverage from 34 to 213 public pages. Actual historical traffic cannot be inferred from that calculation." data-fa="این هدف برنامه‌ریزی بر پایهٔ یک سناریوی فرضیِ میانگین یکسان بازدید صفحات، با رقم قبلاً گزارش‌شدهٔ 4,994 و گسترش پوشش از 34 به 213 صفحهٔ عمومی انتخاب شده است. از این محاسبه نمی‌توان ترافیک واقعی گذشته را استنتاج کرد.">This planning goal uses a hypothetical equal-traffic-per-page scenario, based on the previously reported 4,994 views and the expanded coverage from 34 to 213 public pages. Actual historical traffic cannot be inferred from that calculation.</p>
+</div>
 </section>
 
 <section class="block" id="sdg-alignment">
@@ -330,7 +346,7 @@ html[data-theme="light"]{--bg:#f6f6f6;--panel:#ffffff;--panel2:#f1f1f1;--text:#2
 })();
 </script>
 
-<script src="hskrc-analytics-display.js?v=20270102b" defer></script>
+<script src="hskrc-analytics-display.js?v=20270102c" defer></script>
 
 <script>
 (function(){
