@@ -76,7 +76,7 @@ html[dir="rtl"] .hskrc-compact-home h1,html[dir="rtl"] .hskrc-compact-home h2{fo
 .hskrc-compact-home p{font-size:16px!important;line-height:1.6!important}
 .hskrc-compact-home a{color:#1c4e40!important;text-decoration:none!important}
 .hskrc-compact-home a:hover{text-decoration:underline!important;text-underline-offset:3px}
-.hskrc-compact-home a:focus-visible,.hskrc-compact-home button:focus-visible,.hskrc-compact-home input:focus-visible{outline:2px solid #b08a48!important;outline-offset:3px!important}
+.hskrc-compact-home a:focus-visible,.hskrc-compact-home button:focus-visible,.hskrc-compact-home input:focus-visible{outline:2px solid #28604f!important;outline-offset:3px!important}
 .hskrc-compact-home section{padding:0!important;margin:0 0 26px!important;border:none!important;background:transparent!important;box-shadow:none!important;max-width:none!important}
 .hskrc-compact-home .hc-hero{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;background:#17483d!important;color:#fff!important;overflow:hidden;border-radius:4px}
 .hc-hero-copy{padding:clamp(24px,4vw,52px);align-self:center;min-width:0}
@@ -149,7 +149,7 @@ html[data-theme] body.hskrc-compact-page>.hskrc-global-footer .hskrc-footer-grou
 }
 
 html[data-theme] body.hskrc-compact-page>.hskrc-global-footer .hc-footer-details{min-width:0;border:0!important;background:transparent!important;box-shadow:none!important}
-html[data-theme] body.hskrc-compact-page>.hskrc-global-footer .hc-footer-details summary{display:list-item!important;color:#e6c58b!important;font:650 14px/1.5 system-ui,Tahoma,sans-serif!important;cursor:pointer;padding:0 0 8px!important}
+html[data-theme] body.hskrc-compact-page>.hskrc-global-footer .hc-footer-details summary{display:list-item!important;color:#ebf3ee!important;font:650 14px/1.5 system-ui,Tahoma,sans-serif!important;cursor:pointer;padding:0 0 8px!important}
 @media(max-width:600px){
 html[data-theme] body.hskrc-compact-page>.hskrc-global-footer .hskrc-footer-links{grid-template-columns:1fr!important;gap:0!important}
 html[data-theme] body.hskrc-compact-page>.hskrc-global-footer .hc-footer-details{border-top:1px solid #ffffff30!important;padding:8px 0!important}
@@ -170,12 +170,12 @@ html[data-theme] body.hskrc-compact-page>.hskrc-global-footer .hc-footer-details
 .hc-slide-image.hc-contain img{object-fit:contain;}
 .hskrc-compact-home .hc-slide figcaption{padding:9px 14px 10px!important;background:#102e28;min-height:77px;display:flex;flex-direction:column;justify-content:center;gap:3px;}
 .hskrc-compact-home .hc-slide figcaption a{color:#fff!important;font-size:16px;font-weight:650;line-height:1.4;}
-.hskrc-compact-home .hc-slide figcaption small{color:#f0e4cd!important;}
+.hskrc-compact-home .hc-slide figcaption small{color:#e3ede7!important;}
 .hc-gallery-controls{display:flex;align-items:center;justify-content:center;gap:8px;padding:5px 10px 8px;background:#102e28;color:#fff;direction:ltr;}
 .hc-gallery-controls button{border:1px solid #ffffff60!important;background:transparent!important;color:#fff!important;width:36px;height:36px;padding:0!important;border-radius:2px;font:600 20px/1 system-ui,sans-serif!important;cursor:pointer;}
 .hc-gallery-count{font-size:12px;min-width:40px;text-align:center;color:white;}
-.hskrc-compact-home .hc-exhibition{background:#fff!important;border:1px solid #dbe3dc!important;border-inline-start:4px solid #ad8b4c!important;padding:18px 20px!important;}
-.hc-exhibition-mark{font-size:12px;font-weight:650;color:#795d29;letter-spacing:.03em;margin-bottom:6px;}
+.hskrc-compact-home .hc-exhibition{background:#fff!important;border:1px solid #dbe3dc!important;border-inline-start:4px solid #285b49!important;padding:18px 20px!important;}
+.hc-exhibition-mark{font-size:12px;font-weight:650;color:#365d4e;letter-spacing:.03em;margin-bottom:6px;}
 .hskrc-compact-home .hc-exhibition h2{font-size:clamp(23px,2.6vw,30px)!important;margin-bottom:5px!important;}
 .hskrc-compact-home .hc-exhibition h3{font-size:17px!important;}
 .hskrc-compact-home .hc-exhibition p{font-size:14px!important;margin:7px 0!important;max-width:950px;}
@@ -206,6 +206,66 @@ html[data-theme] body.hskrc-compact-page>.hskrc-global-footer .hc-footer-details
 .hc-index-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;}
 .hskrc-compact-home .hc-index-links a{font-size:13px;min-height:40px;}
 }
+
+/* Large, image-led editorial carousel. Green, white and neutral accents only. */
+html[data-theme] body.hskrc-compact-page #mainContent.hskrc-compact-home{margin-top:18px!important}
+.hskrc-compact-home .hc-hero{display:flex!important;flex-direction:column;background:#fff!important;color:#193b33!important;border-radius:0!important;overflow:hidden;border:1px solid #dce5df!important;}
+.hc-gallery{--hc-image-height:clamp(330px,43vw,560px);--hc-caption-height:84px;position:relative;display:block;background:#fff;min-width:0;}
+.hc-slides{height:calc(var(--hc-image-height) + var(--hc-caption-height));overflow:hidden;position:relative;}
+.hskrc-compact-home .hc-slide{display:flex;flex-direction:column;width:100%;height:100%;background:#fff!important;}
+.hc-gallery.is-ready .hc-slide{position:absolute;inset:0;opacity:0;z-index:0;pointer-events:none;transition:opacity 1000ms ease-in-out;}
+.hc-gallery.is-ready .hc-slide.is-active{opacity:1;z-index:1;pointer-events:auto;}
+.hc-slide-image{height:var(--hc-image-height);width:100%;flex:0 0 var(--hc-image-height);background:#e8ece7;overflow:hidden;}
+.hc-slide-image img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;}
+.hc-slide-image.hc-contain img{object-fit:contain;}
+.hskrc-compact-home .hc-slide figcaption{height:var(--hc-caption-height);min-height:0;flex:0 0 var(--hc-caption-height);padding:12px 24px 8px!important;background:#fff!important;color:#193b33!important;display:flex;align-items:center;text-align:center;justify-content:center;gap:4px;}
+.hskrc-compact-home .hc-slide figcaption a{font:600 clamp(20px,2.6vw,29px)/1.2 Georgia,"Times New Roman",serif!important;color:#173b32!important;}
+html[dir="rtl"] .hskrc-compact-home .hc-slide figcaption a{font-family:Tahoma,Arial,sans-serif!important;}
+.hskrc-compact-home .hc-slide figcaption small{color:#51685c!important;font-size:12px!important;}
+.hc-gallery-controls{display:flex;align-items:center;justify-content:center;gap:6px;background:#fff;color:#193b33;padding:0 12px 8px;min-height:48px;border-bottom:1px solid #dce5df;direction:ltr;}
+.hc-gallery-controls button{display:grid!important;place-items:center;width:44px;height:44px;border:0!important;background:transparent!important;color:#214e40!important;border-radius:50%;padding:0!important;box-shadow:none!important;cursor:pointer;font:600 24px/1 system-ui,sans-serif!important;}
+.hc-gallery-controls button:hover{background:#eef4f0!important;}
+.hc-gallery-controls button:focus-visible{outline:2px solid #28604f!important;outline-offset:-2px!important;}
+.hc-gallery-dots{display:flex;align-items:center;justify-content:center;gap:0;}
+.hc-gallery-controls .hc-gallery-dot{width:38px;height:44px;}
+.hc-gallery-dot::before{content:"";display:block;width:9px;height:9px;border-radius:50%;background:#bdcbc2;transition:background 300ms ease,transform 300ms ease;}
+.hc-gallery-dot[aria-current="true"]::before{background:#245a46;transform:scale(1.45);}
+.hc-gallery-controls .hc-gallery-play{font-size:17px!important;}
+.hc-hero-copy{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 30px;align-items:center;padding:24px 28px!important;width:100%;}
+.hskrc-compact-home .hc-hero h1{color:#173b32!important;font-size:clamp(30px,4vw,46px)!important;}
+.hskrc-compact-home .hc-hero p{color:#4b6358!important;max-width:790px;margin:0!important;}
+.hskrc-compact-home .hc-hero .hc-primary{grid-column:2;grid-row:1/3;background:#17483d!important;color:#fff!important;padding:12px 20px!important;white-space:nowrap;}
+.hskrc-compact-home .hc-exhibition{display:grid!important;grid-template-columns:minmax(0, .9fr) minmax(0, 1.1fr);padding:0!important;gap:0;background:#fff!important;border:1px solid #dce5df!important;align-items:stretch;}
+.hc-exhibition-image{display:flex;min-width:0;align-items:center;justify-content:center;background:#e8ece7!important;}
+.hc-exhibition-image img{width:100%;height:100%;min-height:240px;max-height:340px;object-fit:contain;display:block;}
+.hc-exhibition-body{padding:22px 24px;}
+.hc-exhibition-mark{color:#365d4e!important;}
+.hskrc-compact-home .hc-card-media{aspect-ratio:16/10;}
+/* The shared homepage navigation and footer use the same non-gold palette. */
+html:root[data-theme] body.hskrc-compact-page.hskrc-shared-ready>.hskrc-global-header.hskrc-institution-header.hskrc-minimal-header{--ih-gold:#28604f!important;border-top:2px solid #28604f!important;}
+html:root[data-theme] body.hskrc-compact-page.hskrc-shared-ready>.hskrc-global-header.hskrc-institution-header.hskrc-minimal-header #hskrcPrimaryNav.hskrc-grouped-nav{--hskrc-nav-accent:#28604f!important;}
+html:root[data-theme] body.hskrc-compact-page.hskrc-shared-ready>.hskrc-global-header.hskrc-institution-header.hskrc-minimal-header #hskrcPrimaryNav .hskrc-nav-group > summary:hover{box-shadow:inset 0 -2px #28604f!important;}
+html:root[data-theme] body.hskrc-compact-page.hskrc-shared-ready>.hskrc-global-header.hskrc-institution-header.hskrc-minimal-header #hskrcPrimaryNav .hskrc-nav-panel{border-top-color:#28604f!important;}
+html:root[data-theme] body.hskrc-compact-page.hskrc-shared-ready>.hskrc-global-footer.hskrc-institution-footer{border-top-color:#4d7966!important;}
+html:root[data-theme] body.hskrc-compact-page.hskrc-shared-ready>.hskrc-global-footer.hskrc-institution-footer .hskrc-footer-group h3,html:root[data-theme] body.hskrc-compact-page.hskrc-shared-ready>.hskrc-global-footer.hskrc-institution-footer .hc-footer-details summary{color:#e1eee6!important;}
+@media(max-width:600px){
+html[data-theme] body.hskrc-compact-page #mainContent.hskrc-compact-home{width:calc(100% - 20px)!important;margin-top:10px!important;}
+.hc-gallery{--hc-image-height:clamp(245px,72vw,400px);--hc-caption-height:76px;}
+.hskrc-compact-home .hc-slide figcaption{padding:8px 10px 4px!important;}
+.hskrc-compact-home .hc-slide figcaption a{font-size:19px!important;}
+.hskrc-compact-home .hc-slide figcaption small{font-size:11px!important;}
+.hc-gallery-controls{gap:0;padding:0 4px 4px;}
+.hc-gallery-controls .hc-gallery-dot{width:36px;}
+.hc-hero-copy{display:flex;flex-direction:column;align-items:flex-start;padding:17px 14px!important;gap:8px;}
+.hskrc-compact-home .hc-hero h1{font-size:31px!important;}
+.hskrc-compact-home .hc-hero p{font-size:14px!important;}
+.hskrc-compact-home .hc-hero .hc-primary{min-height:42px;padding:9px 14px!important;}
+.hskrc-compact-home .hc-exhibition{grid-template-columns:1fr!important;}
+.hc-exhibition-image img{height:auto;aspect-ratio:16/9;min-height:0;max-height:240px;}
+.hc-exhibition-body{padding:14px;}
+}
+@media(prefers-reduced-motion:reduce){.hc-gallery.is-ready .hc-slide,.hc-gallery-dot::before{transition:none!important;}}
+.hskrc-compact-home .hc-slide figcaption .hc-photo-credit{font:inherit!important;color:#51685c!important;text-decoration:underline!important;text-underline-offset:2px;}
 </style>
 <link rel="alternate" type="application/rss+xml" href="research-feed.xml" title="HSKRC"><style>
 #mainContent .home-index,#mainContent .home-end{display:flex;align-items:center;flex-wrap:wrap;gap:12px;width:min(1320px,calc(100% - 64px));margin:24px auto;color:var(--home-ink)}
@@ -213,24 +273,24 @@ html[data-theme] body.hskrc-compact-page>.hskrc-global-footer .hc-footer-details
 #mainContent .home-index a:hover,#mainContent .home-index a:first-child,#mainContent .home-end a:hover{background:#145746;color:white}
 #mainContent .home-end{padding:26px;background:var(--home-soft);border-radius:18px}#mainContent .home-end div{flex:3 1 400px}#mainContent .home-end :is(h2,p){color:var(--home-ink);margin:4px 0}
 html[data-theme] body.hskrc-research-home #mainContent > .catalog-hero{background:linear-gradient(125deg,#103734,#1d5448)!important;border-radius:12px!important}
-html[data-theme] body.hskrc-research-home #mainContent #catalogHeroTitle span:last-child{color:#f1d19a!important}
+html[data-theme] body.hskrc-research-home #mainContent #catalogHeroTitle span:last-child{color:#dcebe3!important}
 html[data-theme] body.hskrc-research-home #mainContent .catalog-section{padding-block:32px!important}
 html[data-theme] body.hskrc-research-home #mainContent #afghanistan-heritage{border-block:1px solid var(--home-line);scroll-margin-top:100px}
-#mainContent :is(a,button,input):focus-visible{outline:3px solid #ce9237;outline-offset:3px}
+#mainContent :is(a,button,input):focus-visible{outline:3px solid #28604f;outline-offset:3px}
 @media(max-width:760px){#mainContent .home-index,#mainContent .home-end{width:calc(100% - 32px);gap:8px;margin:14px auto}#mainContent .home-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#mainContent .home-index a{font-size:14px;padding:8px 4px}html[data-theme] body.hskrc-research-home #mainContent .catalog-hero-copy{padding:25px 18px!important}}
 </style></head><body class="hskrc-unified hskrc-compact-page">
 <header class="catalog-fallback-header"><a href="index.html">HSKRC</a><nav><a href="library.html">Digital library</a><a href="articles.html">Research</a><a href="about.html">About</a></nav></header>
 
 <main id="mainContent" class="hskrc-compact-home"><nav class="hc-shortcuts" aria-label="Quick links"><a href="official-statements.html" data-en="Official statements" data-fa="بیانیه‌های رسمی">Official statements</a><a href="desk.html" data-en="Research desk" data-fa="میز پژوهش">Research desk</a><a href="collections.html" data-en="Media archive" data-fa="آرشیف چندرسانه‌ای">Media archive</a><a href="management.html" data-en="Peer review" data-fa="داوری علمی">Peer review</a><a href="collections.html#monthly" data-en="Monthly digest" data-fa="خبرنامه">Monthly digest</a><a href="collections.html#finance" data-en="Public reports" data-fa="گزارش‌ها">Public reports</a></nav>
   <section class="hc-hero" aria-labelledby="catalogHeroTitle">
+    <div class="hc-gallery" role="region" aria-label="Featured research and heritage" aria-roledescription="carousel"><div class="hc-slides"><figure class="hc-slide is-active" data-hc-slide><a class="hc-slide-image hc-cover" href="alamut.html"><img src="alamut-hero.jpg" alt="Alamut mountain landscape and fortifications" width="1200" height="800" fetchpriority="high"></a><figcaption><a href="alamut.html" data-en="Alamut: history, places and sources" data-fa="الموت؛ تاریخ، مکان‌ها و منابع">Alamut: history, places and sources</a><small data-en="Alamut · HSKRC heritage collection" data-fa="الموت · مجموعهٔ میراث HSKRC">Alamut · HSKRC heritage collection</small></figcaption></figure><figure class="hc-slide" data-hc-slide hidden><a class="hc-slide-image hc-contain" href="museum.html#art"><img src="assets/museum/art.webp" alt="Alamut: From Memory to Digital Heritage — artwork by Kamal Barlas" width="1200" height="800" decoding="async"></a><figcaption><a href="museum.html#art" data-en="Human After All Prize 2026 · Netherlands" data-fa="Human After All Prize 2026 · هالند">Human After All Prize 2026 · Netherlands</a><small data-en="Alamut · Artwork by Kamal Barlas" data-fa="الموت · اثر هنری کمال برلاس">Alamut · Artwork by Kamal Barlas</small></figcaption></figure><figure class="hc-slide" data-hc-slide hidden><a class="hc-slide-image hc-cover" href="fatimid-architecture.html"><img src="assets/fatimid-conquests/mahdia.jpg" alt="Great Mosque of Mahdia, Tunisia, a Fatimid foundation with later reconstruction" width="960" height="640" decoding="async"></a><figcaption><a href="fatimid-architecture.html" data-en="Fatimid architectural heritage" data-fa="میراث معماری فاطمیان">Fatimid architectural heritage</a><small><a class="hc-photo-credit" href="https://commons.wikimedia.org/wiki/File:Great_Mosque_of_Mahdia.jpg" target="_blank" rel="noopener" data-en="Great Mosque of Mahdia · Hamed Gamaoun" data-fa="مسجد جامع مهدیه · Hamed Gamaoun">Great Mosque of Mahdia · Hamed Gamaoun</a> · <a class="hc-photo-credit" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></small></figcaption></figure><figure class="hc-slide" data-hc-slide hidden><a class="hc-slide-image hc-cover" href="afghanistan-ismaili-heritage.html"><img src="assets/heritage/lakhshom-field-wide.svg" alt="Lakhshom Qala, Bulula, Bamyan" width="1200" height="800" decoding="async"></a><figcaption><a href="afghanistan-ismaili-heritage.html" data-en="Ismaili heritage of Afghanistan" data-fa="میراث اسماعیلیان افغانستان">Ismaili heritage of Afghanistan</a><small data-en="Lakhshom Qala · Kamal Barlas" data-fa="لخشم‌قلعه · کمال برلاس">Lakhshom Qala · Kamal Barlas</small></figcaption></figure></div><div class="hc-gallery-controls" hidden><button type="button" class="hc-gallery-arrow" data-hc-prev aria-label="Previous image">‹</button><div class="hc-gallery-dots" role="group" aria-label="Choose image"><button type="button" class="hc-gallery-dot" data-hc-dot="0" aria-current="true" aria-label="Show image 1"></button><button type="button" class="hc-gallery-dot" data-hc-dot="1" aria-label="Show image 2"></button><button type="button" class="hc-gallery-dot" data-hc-dot="2" aria-label="Show image 3"></button><button type="button" class="hc-gallery-dot" data-hc-dot="3" aria-label="Show image 4"></button></div><button type="button" class="hc-gallery-arrow" data-hc-next aria-label="Next image">›</button><button type="button" class="hc-gallery-play" data-hc-toggle aria-pressed="false" aria-label="Pause slideshow">Ⅱ</button></div></div>
     <div class="hc-hero-copy">
       <h1 id="catalogHeroTitle" data-en="Ismaili history and heritage" data-fa="تاریخ و میراث اسماعیلیان">Ismaili history and heritage</h1>
       <p data-en="Explore independent research, historical sources and digital collections at the Hassan Sabbah Knowledge and Research Centre." data-fa="پژوهش‌های مستقل، منابع تاریخی و مجموعه‌های دیجیتال مرکز دانش و پژوهش حسن صباح را کاوش کنید.">Explore independent research, historical sources and digital collections at the Hassan Sabbah Knowledge and Research Centre.</p>
       <a class="hc-primary" href="#hskrc-discovery" data-en="Explore collections" data-fa="کاوش مجموعه‌ها">Explore collections</a>
     </div>
-    <div class="hc-gallery" role="region" aria-label="Featured research and heritage" aria-roledescription="carousel"><div class="hc-slides"><figure class="hc-slide" data-hc-slide><a class="hc-slide-image hc-cover" href="alamut.html"><img src="alamut-hero.jpg" alt="Alamut mountain landscape and fortifications" width="1200" height="800" fetchpriority="high"></a><figcaption><a href="alamut.html" data-en="Alamut: history, places and sources" data-fa="الموت؛ تاریخ، مکان‌ها و منابع">Alamut: history, places and sources</a><small data-en="Alamut · HSKRC heritage collection" data-fa="الموت · مجموعهٔ میراث HSKRC">Alamut · HSKRC heritage collection</small></figcaption></figure><figure class="hc-slide" data-hc-slide hidden><a class="hc-slide-image hc-contain" href="museum.html#art"><img src="assets/museum/art.webp" alt="Alamut: From Memory to Digital Heritage — artwork by Kamal Barlas" width="1200" height="800" decoding="async"></a><figcaption><a href="museum.html#art" data-en="Human After All Prize 2026 · Netherlands" data-fa="Human After All Prize 2026 · هالند">Human After All Prize 2026 · Netherlands</a><small data-en="Alamut · Artwork by Kamal Barlas" data-fa="الموت · اثر هنری کمال برلاس">Alamut · Artwork by Kamal Barlas</small></figcaption></figure><figure class="hc-slide" data-hc-slide hidden><a class="hc-slide-image hc-contain" href="museum.html#met-449679"><img src="assets/museum/449679.webp" alt="Gold dinar of al-Hakim" width="1200" height="800" decoding="async"></a><figcaption><a href="museum.html#met-449679" data-en="Material culture of the Fatimid era" data-fa="فرهنگ مادی دورهٔ فاطمیان">Material culture of the Fatimid era</a><small data-en="Gold dinar of al-Hakim · The Met, 39.72 · CC0" data-fa="دینار طلای الحاکم · متروپولیتن، 39.72 · CC0">Gold dinar of al-Hakim · The Met, 39.72 · CC0</small></figcaption></figure><figure class="hc-slide" data-hc-slide hidden><a class="hc-slide-image hc-cover" href="afghanistan-ismaili-heritage.html"><img src="assets/heritage/lakhshom-field-wide.svg" alt="Lakhshom Qala, Bulula, Bamyan" width="1200" height="800" decoding="async"></a><figcaption><a href="afghanistan-ismaili-heritage.html" data-en="Ismaili heritage of Afghanistan" data-fa="میراث اسماعیلیان افغانستان">Ismaili heritage of Afghanistan</a><small data-en="Lakhshom Qala · Kamal Barlas" data-fa="لخشم‌قلعه · کمال برلاس">Lakhshom Qala · Kamal Barlas</small></figcaption></figure></div><div class="hc-gallery-controls" hidden><button type="button" data-hc-prev aria-label="Previous image">‹</button><span class="hc-gallery-count"><span data-hc-count>1</span> / 4</span><button type="button" data-hc-next aria-label="Next image">›</button><button type="button" data-hc-toggle aria-pressed="false" aria-label="Pause slideshow">Ⅱ</button></div></div>
   </section>
-<section class="hc-exhibition" id="international-exhibition" aria-labelledby="exhibitionTitle"><div class="hc-exhibition-mark"><span data-en="International exhibition · November 2026" data-fa="نمایشگاه بین‌المللی · نوامبر 2026">International exhibition · November 2026</span></div><h2 id="exhibitionTitle" data-en="Human After All Prize 2026 — Netherlands" data-fa="Human After All Prize 2026 — هالند">Human After All Prize 2026 — Netherlands</h2><h3 data-en="Alamut: From Memory to Digital Heritage" data-fa="الموت؛ از حافظه تا میراث دیجیتال">Alamut: From Memory to Digital Heritage</h3><p data-en="Kamal Barlas’s artwork was exhibited at De Koepel in Haarlem, the Netherlands, as part of Conveneo’s Human After All Prize 2026." data-fa="اثر هنری کمال برلاس در رویداد Human After All Prize 2026 برگزارشده توسط Conveneo، در De Koepel شهر هارلم هالند به نمایش درآمد.">Kamal Barlas’s artwork was exhibited at De Koepel in Haarlem, the Netherlands, as part of Conveneo’s Human After All Prize 2026.</p><small data-en="Certificate of participation: HAA-2026-CHA-D8A565AF" data-fa="گواهینامهٔ مشارکت: HAA-2026-CHA-D8A565AF">Certificate of participation: HAA-2026-CHA-D8A565AF</small><div class="hc-about-links"><a href="museum.html#art" data-en="View the artwork" data-fa="مشاهدهٔ اثر">View the artwork</a><a href="https://conveneo.eu/artprize/gallery/CHA-D8A565AF" target="_blank" rel="noopener noreferrer" data-en="Official exhibition record" data-fa="سند رسمی نمایش اثر">Official exhibition record</a></div></section>
+<section class="hc-exhibition" id="international-exhibition" aria-labelledby="exhibitionTitle"><a class="hc-exhibition-image" href="museum.html#art"><img src="assets/museum/art.webp" alt="Alamut: From Memory to Digital Heritage — artwork by Kamal Barlas" width="1200" height="800" loading="lazy"></a><div class="hc-exhibition-body"><div class="hc-exhibition-mark"><span data-en="International exhibition · November 2026" data-fa="نمایشگاه بین‌المللی · نوامبر 2026">International exhibition · November 2026</span></div><h2 id="exhibitionTitle" data-en="Human After All Prize 2026 — Netherlands" data-fa="Human After All Prize 2026 — هالند">Human After All Prize 2026 — Netherlands</h2><h3 data-en="Alamut: From Memory to Digital Heritage" data-fa="الموت؛ از حافظه تا میراث دیجیتال">Alamut: From Memory to Digital Heritage</h3><p data-en="Kamal Barlas’s artwork was exhibited at De Koepel in Haarlem, the Netherlands, as part of Conveneo’s Human After All Prize 2026." data-fa="اثر هنری کمال برلاس در رویداد Human After All Prize 2026 برگزارشده توسط Conveneo، در De Koepel شهر هارلم هالند به نمایش درآمد.">Kamal Barlas’s artwork was exhibited at De Koepel in Haarlem, the Netherlands, as part of Conveneo’s Human After All Prize 2026.</p><small data-en="Certificate of participation: HAA-2026-CHA-D8A565AF" data-fa="گواهینامهٔ مشارکت: HAA-2026-CHA-D8A565AF">Certificate of participation: HAA-2026-CHA-D8A565AF</small><div class="hc-about-links"><a href="museum.html#art" data-en="View the artwork" data-fa="مشاهدهٔ اثر">View the artwork</a><a href="https://conveneo.eu/artprize/gallery/CHA-D8A565AF" target="_blank" rel="noopener noreferrer" data-en="Official exhibition record" data-fa="سند رسمی نمایش اثر">Official exhibition record</a></div></div></section>
   <section class="hc-directory" id="hskrc-discovery" aria-labelledby="hcExplore">
     <div class="hc-heading"><h2 id="hcExplore" data-en="Explore collections" data-fa="کاوش مجموعه‌ها">Explore collections</h2></div>
     <form class="hc-search" action="research-explorer.html" method="get" role="search">
@@ -273,16 +333,16 @@ html[data-theme] body.hskrc-research-home #mainContent #afghanistan-heritage{bor
 </main><script id="hskrc-home-gallery-script">
 (function(){
  const gallery=document.querySelector(".hc-gallery");if(!gallery)return;
- const slides=Array.from(gallery.querySelectorAll("[data-hc-slide]")),controls=gallery.querySelector(".hc-gallery-controls"),prev=gallery.querySelector("[data-hc-prev]"),next=gallery.querySelector("[data-hc-next]"),toggle=gallery.querySelector("[data-hc-toggle]"),count=gallery.querySelector("[data-hc-count]");
+ const slides=Array.from(gallery.querySelectorAll("[data-hc-slide]")),controls=gallery.querySelector(".hc-gallery-controls"),prev=gallery.querySelector("[data-hc-prev]"),next=gallery.querySelector("[data-hc-next]"),toggle=gallery.querySelector("[data-hc-toggle]"),dots=Array.from(gallery.querySelectorAll("[data-hc-dot]"));
  const reduce=matchMedia("(prefers-reduced-motion: reduce)");let index=0,timer=null,paused=reduce.matches,hover=false,focus=false;
- function show(i){index=(i+slides.length)%slides.length;slides.forEach((slide,n)=>{slide.hidden=n!==index;});count.textContent=String(index+1);}
- function labels(){const fa=document.documentElement.lang==="fa";gallery.setAttribute("aria-label",fa?"پژوهش‌ها و میراث منتخب":"Featured research and heritage");prev.setAttribute("aria-label",fa?"تصویر قبلی":"Previous image");next.setAttribute("aria-label",fa?"تصویر بعدی":"Next image");toggle.setAttribute("aria-label",paused?(fa?"شروع نمایش خودکار":"Play slideshow"):(fa?"توقف نمایش خودکار":"Pause slideshow"));toggle.setAttribute("aria-pressed",String(paused));toggle.textContent=paused?"▶":"Ⅱ";}
- function restart(){clearInterval(timer);timer=null;if(!paused&&!hover&&!focus&&!document.hidden)timer=setInterval(()=>show(index+1),2000);}
- prev.addEventListener("click",()=>{show(index-1);restart();});next.addEventListener("click",()=>{show(index+1);restart();});toggle.addEventListener("click",()=>{paused=!paused;labels();restart();});
+ function show(i){index=(i+slides.length)%slides.length;slides.forEach((slide,n)=>{const active=n===index;slide.classList.toggle("is-active",active);slide.setAttribute("aria-hidden",String(!active));slide.inert=!active;slide.querySelectorAll("a").forEach(a=>a.tabIndex=active?0:-1);});dots.forEach((dot,n)=>{if(n===index)dot.setAttribute("aria-current","true");else dot.removeAttribute("aria-current");});}
+ function labels(){const fa=document.documentElement.lang==="fa";gallery.setAttribute("aria-label",fa?"پژوهش‌ها و میراث منتخب":"Featured research and heritage");gallery.querySelector(".hc-gallery-dots").setAttribute("aria-label",fa?"انتخاب تصویر":"Choose image");prev.setAttribute("aria-label",fa?"تصویر قبلی":"Previous image");next.setAttribute("aria-label",fa?"تصویر بعدی":"Next image");toggle.setAttribute("aria-label",paused?(fa?"شروع نمایش خودکار":"Play slideshow"):(fa?"توقف نمایش خودکار":"Pause slideshow"));toggle.setAttribute("aria-pressed",String(paused));toggle.textContent=paused?"▶":"Ⅱ";dots.forEach((dot,n)=>{const caption=slides[n].querySelector("figcaption a");dot.setAttribute("aria-label",(fa?"نمایش تصویر ":"Show image ")+(n+1)+" — "+caption.dataset[fa?"fa":"en"]);});}
+ function restart(){clearInterval(timer);timer=null;if(!paused&&!hover&&!focus&&!document.hidden)timer=setInterval(()=>show(index+1),5000);}
+ prev.addEventListener("click",()=>{show(index-1);restart();});next.addEventListener("click",()=>{show(index+1);restart();});dots.forEach((dot,n)=>dot.addEventListener("click",()=>{show(n);restart();}));toggle.addEventListener("click",()=>{paused=!paused;labels();restart();});
  gallery.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"){hover=true;restart();}});gallery.addEventListener("pointerleave",()=>{hover=false;restart();});
- gallery.addEventListener("focusin",()=>{focus=true;restart();});gallery.addEventListener("focusout",e=>{if(!gallery.contains(e.relatedTarget)){focus=false;restart();}});
+ gallery.addEventListener("focusin",e=>{if(e.target.matches(":focus-visible")){focus=true;restart();}});gallery.addEventListener("focusout",e=>{if(!gallery.contains(e.relatedTarget)||!e.relatedTarget?.matches(":focus-visible")){focus=false;restart();}});
  document.addEventListener("visibilitychange",restart);reduce.addEventListener("change",()=>{paused=reduce.matches;labels();restart();});new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
- controls.hidden=false;show(0);labels();restart();
+ gallery.classList.add("is-ready");slides.forEach(slide=>slide.hidden=false);controls.hidden=false;show(0);labels();restart();
 })();
 </script><script>(function(){function localise(){const fa=document.documentElement.lang==="fa";document.title=fa?"HSKRC | مرکز مستقل دانش و پژوهش حسن صباح":"HSKRC | Independent Research & Knowledge Centre";const q=document.querySelector(".hc-search input");if(q){q.placeholder=fa?"جست‌وجو در مجموعه‌ها":"Search the collections";q.setAttribute("aria-label",fa?"جست‌وجو در مجموعه‌های پژوهشی":"Search the research collections");}}localise();new MutationObserver(localise).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});})();</script>
 <footer class="catalog-fallback-footer">© 2026 HSKRC · <a href="about.html">About the library</a></footer>
